@@ -1,0 +1,14 @@
+{
+  "commit": "493008b82061515aae0e04c2f1cd52933e9c4670",
+  "inputs_sha256": {
+    "authantication/app_3/app.py": "29bbef4f7d662127bb14f017975aa3a766a0100b5d82be36ea8f1e61460568e8",
+    "authantication/app_3/requirements.txt": "f1d0c930acf6e2e5d7b813dead853786a0f0d9a1a0135e9ff393001b1e6ded42",
+    "authantication/app_3/static/style.css": "e643922b2d7f5998b0ba1ea8e326f7ca720c911f4ad7318752f0808b8edac728",
+    "authantication/app_3/templates/base.html": "a3174324c440b5454277a701466b9047f81d057c6f37b29cfac1ce67e82e6d85",
+    "authantication/app_3/templates/forgot_password.html": "b3d48be8de309780168f644575908e94964c2ae3e32063eb47b27d81da32334f",
+    "authantication/app_3/templates/login.html": "bb1e03d3f304a80b6f325560ed66119cde3d2fb37e16ea3ad19b5c989f761f92",
+    "authantication/app_3/templates/register.html": "423c0d53504dd0dfbf80fc286d5f9d2bfcc2543dd3cfab6d381f6845ccd09091",
+    "authantication/app_3/templates/reset_password.html": "8e76a2cea28792bb946e7a1381fcb5010b65a1e4335032ce7db2b9a0cda1680a",
+    "authantication/app_3/templates/welcome.html": "2c1ed75856e69009e707ddf6d37dc66c464b3380465b7a47b3ac3c8626c7b762"
+  }
+}

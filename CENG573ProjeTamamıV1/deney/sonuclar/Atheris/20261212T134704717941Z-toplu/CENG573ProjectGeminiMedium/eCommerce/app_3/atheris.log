@@ -1,0 +1,36 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        6 files found in corpus
+INFO: seed corpus: files: 6 min: 3b max: 158b total: 618b rss: 72Mb
+#7	INITED cov: 54 ft: 54 corp: 4/322b exec/s: 0 rss: 74Mb
+#9	NEW    cov: 55 ft: 55 corp: 5/454b lim: 158 exec/s: 0 rss: 74Mb L: 132/158 MS: 2 InsertByte-ChangeByte-
+#11	REDUCE cov: 55 ft: 55 corp: 5/453b lim: 158 exec/s: 0 rss: 74Mb L: 2/158 MS: 2 ChangeBinInt-EraseBytes-
+#87	REDUCE cov: 55 ft: 55 corp: 5/452b lim: 158 exec/s: 0 rss: 74Mb L: 1/158 MS: 1 EraseBytes-
+#160	REDUCE cov: 55 ft: 55 corp: 5/429b lim: 158 exec/s: 0 rss: 74Mb L: 109/158 MS: 3 InsertByte-ChangeBinInt-CrossOver-
+#201	REDUCE cov: 55 ft: 55 corp: 5/415b lim: 158 exec/s: 0 rss: 74Mb L: 95/158 MS: 1 EraseBytes-
+#227	REDUCE cov: 56 ft: 56 corp: 6/416b lim: 158 exec/s: 0 rss: 74Mb L: 1/158 MS: 1 ChangeByte-
+#231	REDUCE cov: 56 ft: 56 corp: 6/413b lim: 158 exec/s: 0 rss: 74Mb L: 92/158 MS: 4 ShuffleBytes-InsertByte-CopyPart-EraseBytes-
+#257	REDUCE cov: 56 ft: 56 corp: 6/386b lim: 158 exec/s: 0 rss: 74Mb L: 131/131 MS: 1 EraseBytes-
+#264	REDUCE cov: 56 ft: 56 corp: 6/377b lim: 158 exec/s: 0 rss: 74Mb L: 83/131 MS: 2 CrossOver-EraseBytes-
+#387	REDUCE cov: 56 ft: 56 corp: 6/366b lim: 158 exec/s: 0 rss: 74Mb L: 72/131 MS: 3 CopyPart-CopyPart-EraseBytes-
+#593	REDUCE cov: 56 ft: 56 corp: 6/354b lim: 158 exec/s: 0 rss: 74Mb L: 60/131 MS: 1 EraseBytes-
+#764	REDUCE cov: 56 ft: 56 corp: 6/317b lim: 158 exec/s: 0 rss: 74Mb L: 23/131 MS: 1 CrossOver-
+#925	REDUCE cov: 56 ft: 56 corp: 6/310b lim: 158 exec/s: 0 rss: 74Mb L: 16/131 MS: 1 EraseBytes-
+#1067	REDUCE cov: 56 ft: 56 corp: 6/305b lim: 158 exec/s: 0 rss: 74Mb L: 11/131 MS: 2 ChangeByte-EraseBytes-
+#1071	REDUCE cov: 56 ft: 56 corp: 6/301b lim: 158 exec/s: 0 rss: 74Mb L: 7/131 MS: 4 ChangeBinInt-InsertByte-EraseBytes-EraseBytes-
+#1097	REDUCE cov: 56 ft: 56 corp: 6/300b lim: 158 exec/s: 0 rss: 74Mb L: 6/131 MS: 1 EraseBytes-
+#1114	REDUCE cov: 56 ft: 56 corp: 6/297b lim: 158 exec/s: 0 rss: 74Mb L: 3/131 MS: 2 ChangeBinInt-EraseBytes-
+#1126	REDUCE cov: 56 ft: 56 corp: 6/296b lim: 158 exec/s: 0 rss: 74Mb L: 2/131 MS: 2 ShuffleBytes-EraseBytes-
+#1223	REDUCE cov: 56 ft: 56 corp: 6/295b lim: 158 exec/s: 0 rss: 74Mb L: 1/131 MS: 2 ChangeBinInt-EraseBytes-
+#2631	REDUCE cov: 56 ft: 56 corp: 6/294b lim: 165 exec/s: 0 rss: 74Mb L: 29/131 MS: 3 InsertByte-ChangeByte-EraseBytes-
+#2952	REDUCE cov: 56 ft: 56 corp: 6/291b lim: 165 exec/s: 0 rss: 74Mb L: 128/131 MS: 1 EraseBytes-
+#5933	REDUCE cov: 56 ft: 56 corp: 6/286b lim: 193 exec/s: 0 rss: 74Mb L: 24/131 MS: 1 EraseBytes-
+#6667	REDUCE cov: 56 ft: 56 corp: 6/249b lim: 200 exec/s: 6667 rss: 74Mb L: 91/131 MS: 1 EraseBytes-
+#8623	REDUCE cov: 56 ft: 56 corp: 6/248b lim: 214 exec/s: 8623 rss: 74Mb L: 23/131 MS: 1 EraseBytes-
+#8949	REDUCE cov: 57 ft: 57 corp: 7/379b lim: 214 exec/s: 8949 rss: 74Mb L: 131/131 MS: 1 ChangeByte-
+#9945	REDUCE cov: 57 ft: 57 corp: 7/374b lim: 221 exec/s: 9945 rss: 74Mb L: 18/131 MS: 1 EraseBytes-
+Done 10000 in 1 second(s)

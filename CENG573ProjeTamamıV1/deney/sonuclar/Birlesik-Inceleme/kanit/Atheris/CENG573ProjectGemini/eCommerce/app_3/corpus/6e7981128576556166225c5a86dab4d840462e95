@@ -1,0 +1,8 @@
+{
+  "name": "Örnek ürün",
+  "category": "Test",
+ "price": "10",
+  "stock": "20",
+  "stocy": "20",
+  "size": 1025
+}

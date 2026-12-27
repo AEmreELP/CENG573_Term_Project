@@ -1,0 +1,15 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "eCommerce/app_2/app.py": "4682507801e6f6084dc420a01d75d73fea15bd7211a5ca4b792f10b00958a9e4",
+    "eCommerce/app_2/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "eCommerce/app_2/static/style.css": "35f3a38840e5644f046f8f19fbd08552f32f2f2c3788158f417e2ad3f1c4fedb",
+    "eCommerce/app_2/templates/404.html": "4c20b4e77e1791fc740276f03e844482041f4fe0e95e0c524f92099e2658a795",
+    "eCommerce/app_2/templates/base.html": "6b145ca12fd59913e38af04fc0270c659cece91b5cfcac62dc9272ca5930c510",
+    "eCommerce/app_2/templates/cart.html": "58f5de5ca743cab995850e61b9b31580c1b266d6d3887cabff61663630e169a5",
+    "eCommerce/app_2/templates/checkout.html": "6d239108482a6690c45b68e3f922d86fc22e446b7cd16b0d24317ff6e1c6f181",
+    "eCommerce/app_2/templates/index.html": "cd106366e15e969250b896ef6197fd857d6482617966d5beddb6f7feb21f731b",
+    "eCommerce/app_2/templates/order_detail.html": "73012c3147893aaf6a942f0989f8af5ba11faf0f0627aa0e496c32dbda3bf139",
+    "eCommerce/app_2/templates/orders.html": "664bb463747e2ee207b49d395376d0608688d92a2fccaf8857a5ce634fea9207"
+  }
+}

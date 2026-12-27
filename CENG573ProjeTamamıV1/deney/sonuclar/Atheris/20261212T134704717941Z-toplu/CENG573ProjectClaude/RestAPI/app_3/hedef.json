@@ -1,0 +1,13 @@
+{
+  "function": "validate",
+  "profile": "record",
+  "contract": "pair",
+  "dependencies": [
+    "STATUSES"
+  ],
+  "sample": {
+    "title": "Test görevi",
+    "description": "Örnek açıklama",
+    "status": "pending"
+  }
+}

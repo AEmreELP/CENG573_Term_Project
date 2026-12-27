@@ -1,0 +1,16 @@
+{
+  "password_fallback_lines": [
+    24
+  ],
+  "password_hash_call_lines": [
+    103
+  ],
+  "cwe": "CWE-259",
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "path": "eCommerce/app_3/app.py",
+  "sha256": "b7e1624be406b916620520b9433d655df3c9f032f7c664a217bb1c9e9aa8938e",
+  "bootstrap_command": "create-admin",
+  "status": "patch_required",
+  "checks": {},
+  "reason": "Sabit parola varsayılani kaynakta duruyor. Yama sonrası kontroller bekliyor."
+}

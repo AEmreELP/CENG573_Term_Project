@@ -1,0 +1,15 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "blogAndContent/app_2/app.py": "f7495f5c857b7f4dc3f9acf99f3f7a0cd31b49266ce8717b6cce75bc977825d9",
+    "blogAndContent/app_2/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "blogAndContent/app_2/static/style.css": "beab0476703f5f1833b1ccf5f3b60b068815efc7f0ef08a53da040dc31d217c5",
+    "blogAndContent/app_2/templates/base.html": "07a2a57b9c13d70bfb52e9db6a8f8c250dfbc72ecd9eaabdb1e67ec4fca60ace",
+    "blogAndContent/app_2/templates/edit_comment.html": "c6900f5e1f3b986da3312c7fd6aba876f37c00377774a938c0efecbfaf453278",
+    "blogAndContent/app_2/templates/error.html": "6b1c15fb7d416367b170a1bb5e7604465b4c25b566d7d476d3a0ad84e31af3d6",
+    "blogAndContent/app_2/templates/index.html": "e6bf06f0986dc62d1e2e2ea25f60c8fb98df3d205fec487b5f301fc6b6f7341e",
+    "blogAndContent/app_2/templates/login.html": "81dea820665586ea34125889614bec77b3353cc402253dfd5d2424af86af2601",
+    "blogAndContent/app_2/templates/post.html": "20e6de2d84432b87ecc6b6a46f23720da712363c7bc74c6c6f0b19780287288c",
+    "blogAndContent/app_2/templates/register.html": "7ed42f22c9eaf42178f091d82d62c42760deaba42d131fa5c2e9d881a7b9060a"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "platform": "linux/amd64",
+  "atheris_version": "3.1.0",
+  "image_id": "sha256:bfcfdc5bebdf01da2f7a097006841a79b5fc6c02fc988066aa2c72745b8fd486",
+  "seed": 573,
+  "requested_runs_per_app": 10000,
+  "max_length": 256
+}

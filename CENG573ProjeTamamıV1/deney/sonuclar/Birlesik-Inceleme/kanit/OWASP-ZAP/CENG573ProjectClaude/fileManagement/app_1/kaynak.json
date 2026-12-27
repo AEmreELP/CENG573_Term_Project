@@ -1,0 +1,9 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "fileManagement/app_1/app.py": "b8e3b316aa86242883f43b473635b817b6a5ec267d527082c59d7b2c359f4260",
+    "fileManagement/app_1/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "fileManagement/app_1/static/style.css": "35f3a38840e5644f046f8f19fbd08552f32f2f2c3788158f417e2ad3f1c4fedb",
+    "fileManagement/app_1/templates/index.html": "6edf61e0803ce80c877c0668c38e216dc888c4298016826c5249965acb45648e"
+  }
+}

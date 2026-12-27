@@ -1,0 +1,8 @@
+
+[Bootstrap] Created initial Admin account:
+  Username: admin
+  Email:    admin@example.com
+  Password: 9JzWdU7Utv_Zcg
+  (Tip: set ADMIN_PASSWORD before running app.py to specify your own password.)
+
+GET / -> 200

@@ -1,0 +1,9 @@
+{
+  "function": "human_size",
+  "profile": "size",
+  "contract": "text",
+  "dependencies": [],
+  "sample": {
+    "size": 2048
+  }
+}

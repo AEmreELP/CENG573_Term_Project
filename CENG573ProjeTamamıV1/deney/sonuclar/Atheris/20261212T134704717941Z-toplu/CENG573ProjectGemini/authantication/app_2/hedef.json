@@ -1,0 +1,18 @@
+{
+  "function": "validate_registration",
+  "profile": "registration-role",
+  "contract": "pair",
+  "dependencies": [
+    "EMAIL_PATTERN",
+    "ROLE_USER",
+    "ROLE_ADMIN",
+    "normalize_role"
+  ],
+  "sample": {
+    "username": "deneme_01",
+    "email": "Test@Example.test",
+    "password": "Deneme123!",
+    "confirm": "Deneme123!",
+    "role": "user"
+  }
+}

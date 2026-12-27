@@ -1,0 +1,30 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:       10 files found in corpus
+INFO: seed corpus: files: 10 min: 3b max: 92b total: 625b rss: 99Mb
+#11	INITED cov: 15 ft: 15 corp: 5/257b exec/s: 0 rss: 99Mb
+#12	NEW    cov: 16 ft: 16 corp: 6/263b lim: 92 exec/s: 0 rss: 99Mb L: 6/92 MS: 1 CopyPart-
+#57	REDUCE cov: 16 ft: 16 corp: 6/262b lim: 92 exec/s: 0 rss: 100Mb L: 5/92 MS: 5 ChangeBit-ShuffleBytes-ChangeBit-ChangeBinInt-EraseBytes-
+#84	REDUCE cov: 16 ft: 16 corp: 6/261b lim: 92 exec/s: 0 rss: 100Mb L: 4/92 MS: 2 ChangeBit-EraseBytes-
+#90	REDUCE cov: 16 ft: 16 corp: 6/260b lim: 92 exec/s: 0 rss: 100Mb L: 2/92 MS: 1 EraseBytes-
+#141	REDUCE cov: 16 ft: 16 corp: 6/259b lim: 92 exec/s: 0 rss: 100Mb L: 1/92 MS: 1 EraseBytes-
+#202	REDUCE cov: 16 ft: 16 corp: 6/257b lim: 92 exec/s: 0 rss: 100Mb L: 2/92 MS: 1 EraseBytes-
+#211	REDUCE cov: 17 ft: 17 corp: 7/262b lim: 92 exec/s: 0 rss: 100Mb L: 5/92 MS: 4 CopyPart-CopyPart-ShuffleBytes-InsertByte-
+#237	REDUCE cov: 17 ft: 17 corp: 7/261b lim: 92 exec/s: 0 rss: 100Mb L: 1/92 MS: 1 EraseBytes-
+#273	REDUCE cov: 17 ft: 17 corp: 7/259b lim: 92 exec/s: 0 rss: 100Mb L: 3/92 MS: 1 EraseBytes-
+#440	REDUCE cov: 17 ft: 17 corp: 7/258b lim: 92 exec/s: 0 rss: 100Mb L: 2/92 MS: 2 ChangeASCIIInt-EraseBytes-
+#651	REDUCE cov: 17 ft: 17 corp: 7/235b lim: 92 exec/s: 0 rss: 100Mb L: 69/89 MS: 1 EraseBytes-
+#1075	REDUCE cov: 17 ft: 17 corp: 7/234b lim: 92 exec/s: 1075 rss: 100Mb L: 1/89 MS: 1 EraseBytes-
+#1726	REDUCE cov: 17 ft: 17 corp: 7/218b lim: 98 exec/s: 1726 rss: 100Mb L: 20/89 MS: 1 EraseBytes-
+#1802	REDUCE cov: 17 ft: 17 corp: 7/193b lim: 98 exec/s: 1802 rss: 100Mb L: 64/69 MS: 1 EraseBytes-
+#2048	pulse  cov: 17 ft: 17 corp: 7/193b lim: 98 exec/s: 1024 rss: 100Mb
+#2445	REDUCE cov: 17 ft: 17 corp: 7/184b lim: 104 exec/s: 1222 rss: 100Mb L: 55/69 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+#2516	REDUCE cov: 17 ft: 17 corp: 7/180b lim: 104 exec/s: 1258 rss: 100Mb L: 65/65 MS: 1 EraseBytes-
+#3542	REDUCE cov: 17 ft: 17 corp: 7/177b lim: 110 exec/s: 1180 rss: 100Mb L: 62/62 MS: 1 EraseBytes-
+#4096	pulse  cov: 17 ft: 17 corp: 7/177b lim: 110 exec/s: 1365 rss: 100Mb
+#8192	pulse  cov: 17 ft: 17 corp: 7/177b lim: 156 exec/s: 1170 rss: 100Mb
+Done 10000 in 9 second(s)

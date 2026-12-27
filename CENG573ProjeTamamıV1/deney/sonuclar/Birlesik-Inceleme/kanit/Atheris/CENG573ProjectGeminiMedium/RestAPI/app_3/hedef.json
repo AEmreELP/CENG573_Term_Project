@@ -1,0 +1,14 @@
+{
+  "function": "validate_task_payload",
+  "profile": "payload",
+  "contract": "pair",
+  "dependencies": [
+    "VALID_STATUSES",
+    "normalize_status"
+  ],
+  "sample": {
+    "title": "Test görevi",
+    "description": "Örnek açıklama",
+    "status": "pending"
+  }
+}

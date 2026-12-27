@@ -1,0 +1,12 @@
+{
+  "function": "validate_name_value",
+  "profile": "raw-name",
+  "contract": "pair",
+  "dependencies": [],
+  "sample": {
+    "name": "Test ürünü",
+    "description": "Örnek açıklama",
+    "price": 12.5,
+    "stock_quantity": 20
+  }
+}

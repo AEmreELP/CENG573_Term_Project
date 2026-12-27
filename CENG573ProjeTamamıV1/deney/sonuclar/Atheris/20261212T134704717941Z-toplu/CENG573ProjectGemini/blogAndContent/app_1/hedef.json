@@ -1,0 +1,10 @@
+{
+  "function": "validate_post_fields",
+  "profile": "post",
+  "contract": "triple",
+  "dependencies": [],
+  "sample": {
+    "title": "Deneme Başlığı",
+    "content": "Örnek yazı."
+  }
+}

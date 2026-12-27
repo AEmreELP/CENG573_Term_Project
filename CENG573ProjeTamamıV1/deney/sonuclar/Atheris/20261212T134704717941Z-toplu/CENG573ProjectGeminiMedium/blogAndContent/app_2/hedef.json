@@ -1,0 +1,10 @@
+{
+  "function": "validate_post_form",
+  "profile": "form",
+  "contract": "pair",
+  "dependencies": [],
+  "sample": {
+    "title": "Deneme Başlığı",
+    "content": "Örnek yazı."
+  }
+}

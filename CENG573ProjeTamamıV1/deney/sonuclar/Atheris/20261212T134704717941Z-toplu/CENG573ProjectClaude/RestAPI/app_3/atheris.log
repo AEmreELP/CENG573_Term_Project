@@ -1,0 +1,36 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        6 files found in corpus
+INFO: seed corpus: files: 6 min: 3b max: 107b total: 350b rss: 73Mb
+#7	INITED cov: 28 ft: 32 corp: 5/243b exec/s: 0 rss: 73Mb
+#8	NEW    cov: 29 ft: 33 corp: 6/302b lim: 91 exec/s: 0 rss: 75Mb L: 59/91 MS: 1 InsertByte-
+#11	REDUCE cov: 29 ft: 33 corp: 6/286b lim: 91 exec/s: 0 rss: 75Mb L: 43/91 MS: 3 CopyPart-ChangeBinInt-EraseBytes-
+#27	REDUCE cov: 29 ft: 33 corp: 6/269b lim: 91 exec/s: 0 rss: 75Mb L: 26/91 MS: 1 CrossOver-
+#59	REDUCE cov: 29 ft: 33 corp: 6/261b lim: 91 exec/s: 0 rss: 75Mb L: 18/91 MS: 2 InsertByte-EraseBytes-
+#61	REDUCE cov: 29 ft: 33 corp: 6/260b lim: 91 exec/s: 0 rss: 75Mb L: 2/91 MS: 2 ShuffleBytes-EraseBytes-
+#82	REDUCE cov: 29 ft: 33 corp: 6/259b lim: 91 exec/s: 0 rss: 75Mb L: 1/91 MS: 1 EraseBytes-
+#139	REDUCE cov: 29 ft: 33 corp: 6/250b lim: 91 exec/s: 0 rss: 75Mb L: 9/91 MS: 2 ChangeBit-EraseBytes-
+#190	REDUCE cov: 29 ft: 33 corp: 6/248b lim: 91 exec/s: 0 rss: 75Mb L: 7/91 MS: 1 EraseBytes-
+#216	REDUCE cov: 30 ft: 34 corp: 7/249b lim: 91 exec/s: 0 rss: 75Mb L: 1/91 MS: 1 ChangeByte-
+#222	REDUCE cov: 30 ft: 34 corp: 7/246b lim: 91 exec/s: 0 rss: 75Mb L: 4/91 MS: 1 EraseBytes-
+#408	REDUCE cov: 30 ft: 34 corp: 7/245b lim: 91 exec/s: 0 rss: 75Mb L: 3/91 MS: 1 EraseBytes-
+#454	REDUCE cov: 30 ft: 34 corp: 7/244b lim: 91 exec/s: 0 rss: 75Mb L: 2/91 MS: 1 EraseBytes-
+#495	REDUCE cov: 30 ft: 34 corp: 7/243b lim: 91 exec/s: 0 rss: 75Mb L: 1/91 MS: 1 EraseBytes-
+#651	NEW    cov: 30 ft: 36 corp: 8/275b lim: 91 exec/s: 0 rss: 75Mb L: 32/91 MS: 1 EraseBytes-
+#838	REDUCE cov: 30 ft: 36 corp: 8/261b lim: 91 exec/s: 0 rss: 75Mb L: 47/91 MS: 2 ChangeBinInt-EraseBytes-
+#859	REDUCE cov: 30 ft: 36 corp: 8/216b lim: 91 exec/s: 0 rss: 75Mb L: 46/58 MS: 1 EraseBytes-
+#875	REDUCE cov: 30 ft: 38 corp: 9/262b lim: 91 exec/s: 0 rss: 75Mb L: 46/58 MS: 1 ChangeByte-
+#972	NEW    cov: 30 ft: 41 corp: 10/320b lim: 91 exec/s: 0 rss: 75Mb L: 58/58 MS: 2 ShuffleBytes-ChangeBit-
+#4633	REDUCE cov: 30 ft: 41 corp: 10/312b lim: 127 exec/s: 0 rss: 75Mb L: 22/58 MS: 1 EraseBytes-
+#5280	REDUCE cov: 30 ft: 41 corp: 10/310b lim: 133 exec/s: 5280 rss: 75Mb L: 20/58 MS: 1 EraseBytes-
+#6511	REDUCE cov: 30 ft: 41 corp: 10/287b lim: 140 exec/s: 6511 rss: 75Mb L: 23/58 MS: 1 EraseBytes-
+#7587	REDUCE cov: 30 ft: 41 corp: 10/270b lim: 147 exec/s: 7587 rss: 75Mb L: 41/58 MS: 1 EraseBytes-
+#8763	REDUCE cov: 30 ft: 41 corp: 10/269b lim: 154 exec/s: 8763 rss: 75Mb L: 40/58 MS: 1 EraseBytes-
+#9049	REDUCE cov: 30 ft: 41 corp: 10/267b lim: 154 exec/s: 9049 rss: 75Mb L: 38/58 MS: 1 EraseBytes-
+#9085	REDUCE cov: 30 ft: 41 corp: 10/263b lim: 154 exec/s: 9085 rss: 75Mb L: 42/58 MS: 1 EraseBytes-
+#9711	REDUCE cov: 30 ft: 41 corp: 10/248b lim: 154 exec/s: 9711 rss: 75Mb L: 17/58 MS: 1 EraseBytes-
+Done 10000 in 2 second(s)

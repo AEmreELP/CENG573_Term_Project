@@ -1,0 +1,10 @@
+{
+  "function": "like_pattern",
+  "profile": "search",
+  "contract": "text",
+  "dependencies": [],
+  "sample": {
+    "title": "Örnek ürün",
+    "size": 1200
+  }
+}

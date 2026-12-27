@@ -1,0 +1,16 @@
+{
+  "site": "http://127.0.0.1:5236",
+  "zap_version": "2.17.1",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    }
+  ],
+  "transport": "ZAP Core API sendRequest",
+  "records_to_scan": 0,
+  "report": {
+    "generate": "/Users/elp/Documents/CENG573ProjeTamam\u0131/deney/sonuclar/20261212T133127895480Z-zap-pasif-toplu/CENG573ProjectGeminiMedium/blogAndContent/app_1/zap-passive.html"
+  }
+}

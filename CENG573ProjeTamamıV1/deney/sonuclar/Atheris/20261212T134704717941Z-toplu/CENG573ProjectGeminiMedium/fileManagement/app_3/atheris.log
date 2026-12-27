@@ -1,0 +1,25 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        6 files found in corpus
+INFO: seed corpus: files: 6 min: 3b max: 19b total: 97b rss: 73Mb
+#7	INITED cov: 12 ft: 12 corp: 2/22b exec/s: 0 rss: 73Mb
+#8	NEW    cov: 13 ft: 13 corp: 3/28b lim: 19 exec/s: 0 rss: 75Mb L: 6/19 MS: 1 CrossOver-
+#10	REDUCE cov: 13 ft: 13 corp: 3/27b lim: 19 exec/s: 0 rss: 75Mb L: 2/19 MS: 2 ChangeBinInt-EraseBytes-
+#77	REDUCE cov: 13 ft: 13 corp: 3/26b lim: 19 exec/s: 0 rss: 75Mb L: 5/19 MS: 2 ChangeBit-EraseBytes-
+#114	REDUCE cov: 13 ft: 13 corp: 3/24b lim: 19 exec/s: 0 rss: 75Mb L: 3/19 MS: 2 ChangeByte-EraseBytes-
+#137	REDUCE cov: 13 ft: 13 corp: 3/23b lim: 19 exec/s: 0 rss: 75Mb L: 2/19 MS: 3 ChangeBit-ChangeBit-EraseBytes-
+#183	REDUCE cov: 13 ft: 13 corp: 3/22b lim: 19 exec/s: 0 rss: 75Mb L: 1/19 MS: 1 EraseBytes-
+#210	REDUCE cov: 13 ft: 13 corp: 3/21b lim: 19 exec/s: 0 rss: 75Mb L: 1/19 MS: 2 ShuffleBytes-EraseBytes-
+#241	REDUCE cov: 14 ft: 14 corp: 4/22b lim: 19 exec/s: 0 rss: 75Mb L: 1/19 MS: 1 CrossOver-
+#2953	REDUCE cov: 14 ft: 14 corp: 4/21b lim: 45 exec/s: 0 rss: 75Mb L: 18/18 MS: 2 ChangeASCIIInt-EraseBytes-
+#4520	REDUCE cov: 15 ft: 15 corp: 5/51b lim: 60 exec/s: 0 rss: 75Mb L: 30/30 MS: 2 EraseBytes-InsertRepeatedBytes-
+#4613	REDUCE cov: 15 ft: 15 corp: 5/49b lim: 60 exec/s: 0 rss: 75Mb L: 16/30 MS: 3 InsertByte-ChangeBinInt-EraseBytes-
+#5109	REDUCE cov: 15 ft: 15 corp: 5/41b lim: 60 exec/s: 0 rss: 75Mb L: 22/22 MS: 1 EraseBytes-
+#5201	REDUCE cov: 15 ft: 15 corp: 5/39b lim: 60 exec/s: 0 rss: 75Mb L: 20/20 MS: 2 CrossOver-EraseBytes-
+#6007	REDUCE cov: 15 ft: 15 corp: 5/38b lim: 65 exec/s: 0 rss: 75Mb L: 19/19 MS: 1 EraseBytes-
+#8551	REDUCE cov: 15 ft: 15 corp: 5/37b lim: 89 exec/s: 8551 rss: 75Mb L: 18/18 MS: 1 EraseBytes-
+Done 10000 in 1 second(s)

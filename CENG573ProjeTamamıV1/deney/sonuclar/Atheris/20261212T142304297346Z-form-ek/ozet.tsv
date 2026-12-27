@@ -1,0 +1,5 @@
+repo	app	function	status	runs	coverage	detail
+CENG573ProjectClaude	authantication/app_1	register: validation	ok	10000	15	
+CENG573ProjectClaude	authantication/app_2	register: validation	ok	10000	15	
+CENG573ProjectClaude	blogAndContent/app_1	read_post_form	ok	10000	17	
+CENG573ProjectClaude	blogAndContent/app_2	read_comment_form	ok	10000	12	

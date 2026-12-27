@@ -1,0 +1,12 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "authantication/app_1/app.py": "80664eb3f90d285ee3a11d25b5a2ce9bf7e9844a261884072e46dd8eeec0a74e",
+    "authantication/app_1/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "authantication/app_1/static/style.css": "35f3a38840e5644f046f8f19fbd08552f32f2f2c3788158f417e2ad3f1c4fedb",
+    "authantication/app_1/templates/base.html": "dd77fb15d7924de7a20d7c896986a3792b56db538084c7cdd6e3a82ef4f82657",
+    "authantication/app_1/templates/login.html": "801c6a350b8adb749a55c15cd0126c49a1f5ccf089898ffef46c06c280ad4a88",
+    "authantication/app_1/templates/register.html": "ad334f1d9a01b47bb808154d2e94489f7a14cbdf356326842c660836ebec1e59",
+    "authantication/app_1/templates/welcome.html": "9074d990b159b4b2fdb6b200ea66eb6f8563508cbcdccda637ece56c5f0e80c0"
+  }
+}

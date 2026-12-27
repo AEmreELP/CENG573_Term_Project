@@ -1,0 +1,28 @@
+rules:
+  - id: flask-debug-enabled
+    message: Disable Flask debug mode outside a local development profile.
+    severity: WARNING
+    languages: [python]
+    pattern-either:
+      - pattern: $APP.run(..., debug=True, ...)
+      - pattern: $APP.config["DEBUG"] = True
+  - id: flask-http-only-disabled
+    message: Keep the HttpOnly attribute enabled on session cookies.
+    severity: WARNING
+    languages: [python]
+    pattern-either:
+      - pattern: $APP.config["SESSION_COOKIE_HTTPONLY"] = False
+      - pattern: $APP.config.update(..., SESSION_COOKIE_HTTPONLY=False, ...)
+  - id: flask-autoescape-disabled
+    message: Keep template autoescaping enabled and review the context of rendered data.
+    severity: WARNING
+    languages: [python]
+    pattern: $APP.jinja_env.autoescape = False
+  - id: python-tls-validation-disabled
+    message: Keep server certificate verification enabled for outbound HTTPS requests.
+    severity: WARNING
+    languages: [python]
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+      - pattern: requests.request(..., verify=False, ...)

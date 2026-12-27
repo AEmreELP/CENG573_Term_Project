@@ -1,0 +1,15 @@
+{
+  "commit": "b187762af87959bd35ba7bd7ed49066eff088caa",
+  "inputs_sha256": {
+    "authantication/app_2/app.py": "1e464345af229b1c997b36b08aea52d78d4209fa3a12448a234ae051f93f6ac8",
+    "authantication/app_2/requirements.txt": "00e8b74a0993534107ad04bfb39fb32df8f23894dcb772c454c5c98df4e47700",
+    "authantication/app_2/static/style.css": "6eda1949afba18b4a5df5f9bd60acdf90d3dba174ce4d7510b3945346ddc9364",
+    "authantication/app_2/templates/403.html": "d04e344966b1b6a5a1b2deff49f449cf3c340edc52efbf922f877b2d9b7f9ae9",
+    "authantication/app_2/templates/base.html": "d9e04572a61463d8df434f33aabae995e3ad9b7c0537eeb92fec9f70467c6fef",
+    "authantication/app_2/templates/dashboard.html": "5e565c6aaeaa9cb48450ed9d639c9d38358f9e753d7ad754b586e9df2cedbb54",
+    "authantication/app_2/templates/login.html": "1e48e90de6fa7119d1e564f5914921d5122150da101f458ad7a6020a9f82fbc3",
+    "authantication/app_2/templates/profile.html": "3d13619d2beffbf982135ae5b286e03ec294c2fff893fbc399faceeb92ddbc73",
+    "authantication/app_2/templates/register.html": "d591a32ce12f2d0518f8b81852039121b1fb83f766a300a7d27615f58c5261ee",
+    "authantication/app_2/templates/users.html": "c690c4374b5f2d88a8ef464f32dfae7e484a585d7643f643d67b1ee721f12ed3"
+  }
+}

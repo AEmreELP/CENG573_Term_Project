@@ -1,0 +1,8 @@
+
+[Bootstrap] Created initial CMS Admin account:
+  Username: admin
+  Email:    admin@example.com
+  Password: 2U3wEvqV8c3BfA
+  (Tip: set ADMIN_PASSWORD before running app.py to specify your own password.)
+
+GET / -> 200

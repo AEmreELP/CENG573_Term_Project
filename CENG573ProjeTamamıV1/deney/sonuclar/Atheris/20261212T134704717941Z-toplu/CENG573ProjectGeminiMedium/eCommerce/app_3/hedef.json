@@ -1,0 +1,20 @@
+{
+  "function": "validate_product_form",
+  "profile": "form",
+  "contract": "triple",
+  "dependencies": [
+    "MAX_PRICE",
+    "MAX_STOCK",
+    "parse_price_to_cents",
+    "parse_stock_quantity"
+  ],
+  "sample": {
+    "name": "Örnek ürün",
+    "description": "Deneme",
+    "category": "Test",
+    "price": "12.50",
+    "stock": "20",
+    "stock_quantity": "20",
+    "size": 1200
+  }
+}

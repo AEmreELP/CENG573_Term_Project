@@ -1,0 +1,46 @@
+repo	app	function	status	runs	coverage	detail
+CENG573ProjectClaude	RestAPI/app_1	validate	ok	10000	31	
+CENG573ProjectClaude	RestAPI/app_2	validate	ok	10000	45	
+CENG573ProjectClaude	RestAPI/app_3	validate	ok	10000	30	
+CENG573ProjectClaude	authantication/app_1		skipped			No reviewed framework-independent target for this app.
+CENG573ProjectClaude	authantication/app_2		skipped			No reviewed framework-independent target for this app.
+CENG573ProjectClaude	authantication/app_3	check_password_rules	ok	10000	15	
+CENG573ProjectClaude	blogAndContent/app_1		skipped			No reviewed framework-independent target for this app.
+CENG573ProjectClaude	blogAndContent/app_2		skipped			No reviewed framework-independent target for this app.
+CENG573ProjectClaude	blogAndContent/app_3	slugify	ok	10000	11	
+CENG573ProjectClaude	eCommerce/app_1	like_pattern	ok	10000	11	
+CENG573ProjectClaude	eCommerce/app_2	money	ok	10000	11	
+CENG573ProjectClaude	eCommerce/app_3	money	ok	10000	11	
+CENG573ProjectClaude	fileManagement/app_1	human_size	ok	10000	18	
+CENG573ProjectClaude	fileManagement/app_2	human_size	ok	10000	18	
+CENG573ProjectClaude	fileManagement/app_3	human_size	ok	10000	18	
+CENG573ProjectGemini	RestAPI/app_1	validate_username_value	ok	10000	19	
+CENG573ProjectGemini	RestAPI/app_2	validate_name_value	ok	10000	16	
+CENG573ProjectGemini	RestAPI/app_3	validate_title_value	ok	10000	16	
+CENG573ProjectGemini	authantication/app_1	validate_registration	ok	10000	27	
+CENG573ProjectGemini	authantication/app_2	validate_registration	ok	10000	36	
+CENG573ProjectGemini	authantication/app_3	validate_registration	ok	10000	27	
+CENG573ProjectGemini	blogAndContent/app_1	validate_post_fields	ok	10000	23	
+CENG573ProjectGemini	blogAndContent/app_2	validate_post_fields	ok	10000	23	
+CENG573ProjectGemini	blogAndContent/app_3	slugify	ok	10000	11	
+CENG573ProjectGemini	eCommerce/app_1	escape_like_term	ok	10000	11	
+CENG573ProjectGemini	eCommerce/app_2	validate_checkout_fields	ok	10000	28	
+CENG573ProjectGemini	eCommerce/app_3	validate_product_form	ok	10000	37	
+CENG573ProjectGemini	fileManagement/app_1	format_file_size	ok	10000	15	
+CENG573ProjectGemini	fileManagement/app_2	format_file_size	ok	10000	15	
+CENG573ProjectGemini	fileManagement/app_3	format_file_size	ok	10000	15	
+CENG573ProjectGeminiMedium	RestAPI/app_1	validate_user_payload	ok	10000	48	
+CENG573ProjectGeminiMedium	RestAPI/app_2	validate_product_payload	ok	10000	71	
+CENG573ProjectGeminiMedium	RestAPI/app_3	validate_task_payload	ok	10000	45	
+CENG573ProjectGeminiMedium	authantication/app_1	validate_registration	ok	10000	33	
+CENG573ProjectGeminiMedium	authantication/app_2	validate_registration	ok	10000	33	
+CENG573ProjectGeminiMedium	authantication/app_3	validate_registration	ok	10000	36	
+CENG573ProjectGeminiMedium	blogAndContent/app_1	validate_post_form	ok	10000	21	
+CENG573ProjectGeminiMedium	blogAndContent/app_2	validate_post_form	ok	10000	21	
+CENG573ProjectGeminiMedium	blogAndContent/app_3	slugify_title	ok	10000	13	
+CENG573ProjectGeminiMedium	eCommerce/app_1	format_currency	ok	10000	11	
+CENG573ProjectGeminiMedium	eCommerce/app_2	validate_checkout_form	ok	10000	39	
+CENG573ProjectGeminiMedium	eCommerce/app_3	validate_product_form	ok	10000	57	
+CENG573ProjectGeminiMedium	fileManagement/app_1	format_file_size	ok	10000	15	
+CENG573ProjectGeminiMedium	fileManagement/app_2	format_file_size	ok	10000	15	
+CENG573ProjectGeminiMedium	fileManagement/app_3	format_file_size	ok	10000	15	

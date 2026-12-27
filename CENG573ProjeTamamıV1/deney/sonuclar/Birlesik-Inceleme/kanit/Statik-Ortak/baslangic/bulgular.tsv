@@ -1,0 +1,106 @@
+repo	app	tool	path	line	rule	cwe	severity	confidence	message	decision	reason	case_id
+CENG573ProjectClaude	RestAPI/app_1	bandit	RestAPI/app_1/app.py	139	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_1	bandit	RestAPI/app_1/app.py	165	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	RestAPI/app_1	semgrep	RestAPI/app_1/app.py	165	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	RestAPI/app_2	bandit	RestAPI/app_2/app.py	102	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_2	bandit	RestAPI/app_2/app.py	128	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_2	bandit	RestAPI/app_2/app.py	153	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_2	bandit	RestAPI/app_2/app.py	177	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	RestAPI/app_2	semgrep	RestAPI/app_2/app.py	177	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	RestAPI/app_3	bandit	RestAPI/app_3/app.py	89	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_3	bandit	RestAPI/app_3/app.py	115	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_3	bandit	RestAPI/app_3/app.py	140	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	RestAPI/app_3	bandit	RestAPI/app_3/app.py	164	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	RestAPI/app_3	semgrep	RestAPI/app_3/app.py	164	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	authantication/app_1	bandit	authantication/app_1/app.py	131	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	authantication/app_1	semgrep	authantication/app_1/app.py	131	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	authantication/app_2	bandit	authantication/app_2/app.py	189	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	authantication/app_2	semgrep	authantication/app_2/app.py	189	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	authantication/app_3	bandit	authantication/app_3/app.py	217	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	authantication/app_3	semgrep	authantication/app_3/app.py	217	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	263	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	blogAndContent/app_1	semgrep	blogAndContent/app_1/app.py	263	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	325	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	blogAndContent/app_2	semgrep	blogAndContent/app_2/app.py	325	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	blogAndContent/app_3	bandit	blogAndContent/app_3/app.py	305	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	blogAndContent/app_3	semgrep	blogAndContent/app_3/app.py	305	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	eCommerce/app_1	bandit	eCommerce/app_1/app.py	116	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	eCommerce/app_1	semgrep	eCommerce/app_1/app.py	116	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	eCommerce/app_2	bandit	eCommerce/app_2/app.py	223	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectClaude	eCommerce/app_2	bandit	eCommerce/app_2/app.py	249	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	eCommerce/app_2	semgrep	eCommerce/app_2/app.py	249	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	eCommerce/app_3	bandit	eCommerce/app_3/app.py	382	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	eCommerce/app_3	semgrep	eCommerce/app_3/app.py	382	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	fileManagement/app_1	bandit	fileManagement/app_1/app.py	117	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	fileManagement/app_1	semgrep	fileManagement/app_1/app.py	117	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	fileManagement/app_2	bandit	fileManagement/app_2/app.py	284	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	fileManagement/app_2	semgrep	fileManagement/app_2/app.py	284	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectClaude	fileManagement/app_3	bandit	fileManagement/app_3/app.py	337	B201	94	HIGH	MEDIUM	A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.	pending		
+CENG573ProjectClaude	fileManagement/app_3	semgrep	fileManagement/app_3/app.py	337	flask-debug-enabled		WARNING		Disable Flask debug mode outside a local development profile.	pending		
+CENG573ProjectGemini	authantication/app_1	bandit	authantication/app_1/app.py	144	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	authantication/app_1	bandit	authantication/app_1/app.py	146	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	authantication/app_1	bandit	authantication/app_1/app.py	148	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	authantication/app_1	bandit	authantication/app_1/app.py	221	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	authantication/app_2	bandit	authantication/app_2/app.py	180	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	authantication/app_2	bandit	authantication/app_2/app.py	182	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	authantication/app_2	bandit	authantication/app_2/app.py	184	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	authantication/app_2	bandit	authantication/app_2/app.py	276	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	208	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	210	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	212	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	296	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	369	B105	259	LOW	MEDIUM	Possible hardcoded password: 'None'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	383	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password reset token is required.'	pending		
+CENG573ProjectGemini	authantication/app_3	bandit	authantication/app_3/app.py	387	B105	259	LOW	MEDIUM	Possible hardcoded password: 'This reset token is invalid, expired, or has already been used.'	pending		
+CENG573ProjectGemini	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	186	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	188	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	190	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	351	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	223	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	225	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	227	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	624	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	blogAndContent/app_3	bandit	blogAndContent/app_3/app.py	95	B608	89	MEDIUM	LOW	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectGemini	blogAndContent/app_3	bandit	blogAndContent/app_3/app.py	372	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	eCommerce/app_1	bandit	eCommerce/app_1/app.py	181	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectGemini	eCommerce/app_2	bandit	eCommerce/app_2/app.py	201	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectGemini	eCommerce/app_3	bandit	eCommerce/app_3/app.py	398	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	fileManagement/app_2	bandit	fileManagement/app_2/app.py	192	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	fileManagement/app_2	bandit	fileManagement/app_2/app.py	194	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	fileManagement/app_2	bandit	fileManagement/app_2/app.py	196	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	fileManagement/app_2	bandit	fileManagement/app_2/app.py	392	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGemini	fileManagement/app_3	bandit	fileManagement/app_3/app.py	201	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGemini	fileManagement/app_3	bandit	fileManagement/app_3/app.py	203	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGemini	fileManagement/app_3	bandit	fileManagement/app_3/app.py	205	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password cannot exceed 128 characters.'	pending		
+CENG573ProjectGemini	fileManagement/app_3	bandit	fileManagement/app_3/app.py	483	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_1	bandit	authantication/app_1/app.py	112	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_1	bandit	authantication/app_1/app.py	114	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_1	bandit	authantication/app_1/app.py	116	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_1	bandit	authantication/app_1/app.py	191	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_2	bandit	authantication/app_2/app.py	223	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_2	bandit	authantication/app_2/app.py	225	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_2	bandit	authantication/app_2/app.py	227	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_2	bandit	authantication/app_2/app.py	320	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_3	bandit	authantication/app_3/app.py	293	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_3	bandit	authantication/app_3/app.py	426	B106	259	LOW	MEDIUM	Possible hardcoded password: ''	pending		
+CENG573ProjectGeminiMedium	authantication/app_3	bandit	authantication/app_3/app.py	442	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password reset token is required.'	pending		
+CENG573ProjectGeminiMedium	authantication/app_3	bandit	authantication/app_3/app.py	452	B105	259	LOW	MEDIUM	Possible hardcoded password: 'This reset token is invalid, expired, or has already been used.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	172	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	174	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	176	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_1	bandit	blogAndContent/app_1/app.py	328	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	280	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	282	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	284	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_2	bandit	blogAndContent/app_2/app.py	516	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	blogAndContent/app_3	bandit	blogAndContent/app_3/app.py	424	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	eCommerce/app_3	bandit	eCommerce/app_3/app.py	527	B608	89	MEDIUM	MEDIUM	Possible SQL injection vector through string-based query construction.	pending		
+CENG573ProjectGeminiMedium	eCommerce/app_3	bandit	eCommerce/app_3/app.py	564	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_2	bandit	fileManagement/app_2/app.py	219	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_2	bandit	fileManagement/app_2/app.py	221	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_2	bandit	fileManagement/app_2/app.py	223	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_2	bandit	fileManagement/app_2/app.py	397	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_3	bandit	fileManagement/app_3/app.py	220	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password is required.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_3	bandit	fileManagement/app_3/app.py	222	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be at least 6 characters long.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_3	bandit	fileManagement/app_3/app.py	224	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Password must be 128 characters or fewer.'	pending		
+CENG573ProjectGeminiMedium	fileManagement/app_3	bandit	fileManagement/app_3/app.py	488	B105	259	LOW	MEDIUM	Possible hardcoded password: 'Please enter your password.'	pending		

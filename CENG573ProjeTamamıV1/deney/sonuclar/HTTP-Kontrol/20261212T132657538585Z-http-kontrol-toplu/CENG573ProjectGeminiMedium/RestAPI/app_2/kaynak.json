@@ -1,0 +1,9 @@
+{
+  "commit": "b187762af87959bd35ba7bd7ed49066eff088caa",
+  "inputs_sha256": {
+    "RestAPI/app_2/app.py": "a221e8a3c4ce9c0738843bb7a0211bcb0304c221d64028376a1301eb4be227b6",
+    "RestAPI/app_2/requirements.txt": "00e8b74a0993534107ad04bfb39fb32df8f23894dcb772c454c5c98df4e47700",
+    "RestAPI/app_2/static/style.css": "9590873f06c8df02c111aecc06dc6877bb39fe406a31e17a2885f3bdd565c958",
+    "RestAPI/app_2/templates/index.html": "422c99ff15a7ee4c52db6e38c38c436c0a2067b63237cb003b7551ef92c8a3b8"
+  }
+}

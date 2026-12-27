@@ -1,0 +1,12 @@
+{
+  "function": "read_comment_form",
+  "profile": "comment-form",
+  "contract": "comment-form",
+  "dependencies": [
+    "COMMENT_MAX"
+  ],
+  "sample": {
+    "title": "Deneme Başlığı",
+    "content": "Örnek yazı."
+  }
+}

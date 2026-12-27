@@ -1,0 +1,11 @@
+{
+  "function": "validate_title_value",
+  "profile": "raw-title",
+  "contract": "pair",
+  "dependencies": [],
+  "sample": {
+    "title": "Test görevi",
+    "description": "Örnek açıklama",
+    "status": "pending"
+  }
+}

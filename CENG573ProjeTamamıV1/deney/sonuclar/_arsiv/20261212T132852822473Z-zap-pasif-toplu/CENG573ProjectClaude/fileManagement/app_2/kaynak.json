@@ -1,0 +1,13 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "fileManagement/app_2/app.py": "83dce3c5ccddae1f01da4fa465f634cc2fbb2d8a2e80e18b1a53345f17f05e81",
+    "fileManagement/app_2/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "fileManagement/app_2/static/style.css": "35f3a38840e5644f046f8f19fbd08552f32f2f2c3788158f417e2ad3f1c4fedb",
+    "fileManagement/app_2/templates/404.html": "4207035d863d795258d981913a7eeaccc739b4f6407a10dc815312ffeb364a96",
+    "fileManagement/app_2/templates/base.html": "a2f698e1e5dad9a4eaf5e32fad3e1acaa11da21d2335178f6d90e745a82283a8",
+    "fileManagement/app_2/templates/index.html": "dbfe18312b4f0af5a0cfece82da93369fecaae6003d4973a8933fb95b6140300",
+    "fileManagement/app_2/templates/login.html": "801c6a350b8adb749a55c15cd0126c49a1f5ccf089898ffef46c06c280ad4a88",
+    "fileManagement/app_2/templates/register.html": "ad334f1d9a01b47bb808154d2e94489f7a14cbdf356326842c660836ebec1e59"
+  }
+}

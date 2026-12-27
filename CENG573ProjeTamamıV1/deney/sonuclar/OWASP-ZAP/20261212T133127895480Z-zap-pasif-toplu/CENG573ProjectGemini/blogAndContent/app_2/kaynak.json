@@ -1,0 +1,17 @@
+{
+  "commit": "493008b82061515aae0e04c2f1cd52933e9c4670",
+  "inputs_sha256": {
+    "blogAndContent/app_2/app.py": "203a9af951f3dbafa60fef454fedfdb6a9e5dea13fc04a25024947db6ce5d1f7",
+    "blogAndContent/app_2/requirements.txt": "f1d0c930acf6e2e5d7b813dead853786a0f0d9a1a0135e9ff393001b1e6ded42",
+    "blogAndContent/app_2/static/style.css": "3221531c6178269385e81afbc2da422a00b9ca1513b1bd30765b3feb0e684e0b",
+    "blogAndContent/app_2/templates/_comments_block.html": "92837f0157e2e6e188d805e660fae748d90b69b8d266d370a00282e9294cc947",
+    "blogAndContent/app_2/templates/base.html": "d8cc5809ae4b190b3467395ca58cbe749e3fc49cfaf2b1300136b7b08b428140",
+    "blogAndContent/app_2/templates/edit_comment.html": "411b616db29957f744627910004eded9baf7eaaa32bc646560920b4887de56af",
+    "blogAndContent/app_2/templates/error.html": "78422681a0dfe5595141c9adefdd16718dc232752a30c8912eaaf1c0abd59c83",
+    "blogAndContent/app_2/templates/index.html": "9da94220502443744eb262e74c584831d4a8c52ba92f1e75cf1a2027aa66c8ad",
+    "blogAndContent/app_2/templates/login.html": "979a7efbda484e8329ce7cc576648064a4f0062907fd730f7460a90db1d5289f",
+    "blogAndContent/app_2/templates/new_post.html": "e9f7a437b76085f3afc9550c4c2ba65441fe5c4b388a528d4c0d12d2a297db5d",
+    "blogAndContent/app_2/templates/post_detail.html": "489a1c35e6ebf7646e47ff1cbfbecbaff4f4869a06d7f257a2996eca0021113d",
+    "blogAndContent/app_2/templates/register.html": "5534c5261ad620f98b7dcfaedd0f091dd5e11b695869fb0dac895f36b5c2c034"
+  }
+}

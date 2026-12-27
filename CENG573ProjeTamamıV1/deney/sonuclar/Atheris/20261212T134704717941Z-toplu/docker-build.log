@@ -1,0 +1,38 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 198B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 37B done
+#6 DONE 0.0s
+
+#7 [2/3] COPY requirements.txt /tmp/atheris.txt
+#7 CACHED
+
+#8 [3/3] RUN python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/atheris.txt
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:c83d108ccd9d660fb67ce4b13184983a3d59591d59c3bfafd293d3f68bf27640 done
+#9 exporting config sha256:5cb307caaed1bbe04f0a44f901c060e7d756177c85600ec5d2bd9c9cd8039724 done
+#9 exporting attestation manifest sha256:87c943eb11c9150e82a8d76c3f68e113ccee22bf57f4abe5816ea0a163310e11 done
+#9 exporting manifest list sha256:bfcfdc5bebdf01da2f7a097006841a79b5fc6c02fc988066aa2c72745b8fd486 done
+#9 naming to docker.io/library/ceng573-atheris:3.1.0 done
+#9 DONE 0.0s

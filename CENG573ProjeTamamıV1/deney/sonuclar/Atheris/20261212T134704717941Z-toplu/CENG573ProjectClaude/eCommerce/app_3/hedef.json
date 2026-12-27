@@ -1,0 +1,15 @@
+{
+  "function": "money",
+  "profile": "size",
+  "contract": "text",
+  "dependencies": [],
+  "sample": {
+    "name": "Örnek ürün",
+    "description": "Deneme",
+    "category": "Test",
+    "price": "12.50",
+    "stock": "20",
+    "stock_quantity": "20",
+    "size": 1200
+  }
+}

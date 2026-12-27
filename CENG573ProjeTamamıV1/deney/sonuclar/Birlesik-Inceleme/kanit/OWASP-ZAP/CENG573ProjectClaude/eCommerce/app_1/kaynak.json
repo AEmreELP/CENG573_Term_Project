@@ -1,0 +1,20 @@
+{
+  "commit": "bce0e1945d86f087e8ea4ba40310ffdfdeae2634",
+  "inputs_sha256": {
+    "eCommerce/app_1/app.py": "f90f73b6795b87e929d4c23422c065f1d0c5f8cfc0c7e0ec864e7e708c72a9e7",
+    "eCommerce/app_1/requirements.txt": "d2eaa345eec408e0cc882f7f0973af5d04cf3b6da531e3e50d6579e82e0d2c6a",
+    "eCommerce/app_1/static/images/blanket.svg": "26e1c1a31c3ad3f566865a05e7a37663ffdcf03813926d458a3e9f2e475cd67c",
+    "eCommerce/app_1/static/images/charger.svg": "c4f7ac763f5e65b77f3e802ff08ea10f95e8c41c1e1384ab6c47ef8793627501",
+    "eCommerce/app_1/static/images/headphones.svg": "c246c216895ffee5972c0080b93a648649af992e140247cc34cc6b91a8880816",
+    "eCommerce/app_1/static/images/keyboard.svg": "0751a51061295938311788140c453fac553af5200269678b9cefa7b730867047",
+    "eCommerce/app_1/static/images/lamp.svg": "73c2fd211717403c66605ca2e04b9ac53694ec20ccf1644f9f937c7a92731199",
+    "eCommerce/app_1/static/images/mug.svg": "5aae6ad86ff112ef250e51ed8e302bafbf2783faecea8bfe2b6b536214b25aa4",
+    "eCommerce/app_1/static/images/notebook.svg": "83e55fa80f4992260ec870ebc8bb610c6892d7bbd8746b8ba69d75f39bf4485f",
+    "eCommerce/app_1/static/images/pens.svg": "f3bfa4fb609e91abdad8a0e61c5f30f57b3123b36730725c7affe7335a5c9b96",
+    "eCommerce/app_1/static/style.css": "8cd3c318152e13325cb25abfba6e4ec4b67b446eae6a94dccf8f2af9491dccd5",
+    "eCommerce/app_1/templates/404.html": "e4685e81dae82772450baacf1c5fcd91fcd6f8fdcdd90ae1e650b5aa605bba08",
+    "eCommerce/app_1/templates/base.html": "c54a75cdb42d31cc07810e04f3a3964f017599eaaf86fff24bafbb03853a8a60",
+    "eCommerce/app_1/templates/detail.html": "85a31a1aefc23ec771681a9ae6047313e6dae6c1693323346927796c0acba01a",
+    "eCommerce/app_1/templates/index.html": "9cdfb3249b5ccabe616eb1f2121a5a1ed5d682a2ebe258475a82679cbc79ee13"
+  }
+}

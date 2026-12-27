@@ -1,0 +1,52 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 198B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 137B done
+#6 DONE 0.0s
+
+#7 [2/3] COPY requirements.txt /tmp/atheris.txt
+#7 DONE 0.0s
+
+#8 [3/3] RUN python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/atheris.txt
+#8 6.772 Collecting atheris==3.1.0 (from -r /tmp/atheris.txt (line 1))
+#8 7.201   Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36.9 MB)
+#8 46.48      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.9/36.9 MB 924.5 kB/s eta 0:00:00
+#8 46.65 Installing collected packages: atheris
+#8 48.02 Successfully installed atheris-3.1.0
+#8 48.02 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 48.39 
+#8 48.39 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#8 48.39 [notice] To update, run: pip install --upgrade pip
+#8 DONE 48.5s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.3s done
+#9 exporting manifest sha256:c83d108ccd9d660fb67ce4b13184983a3d59591d59c3bfafd293d3f68bf27640
+#9 exporting manifest sha256:c83d108ccd9d660fb67ce4b13184983a3d59591d59c3bfafd293d3f68bf27640 done
+#9 exporting config sha256:5cb307caaed1bbe04f0a44f901c060e7d756177c85600ec5d2bd9c9cd8039724 done
+#9 exporting attestation manifest sha256:3a39cb3f79a34b26d7c8d472d08bc2a490ba2854a367a3729f18ba9475adf162 done
+#9 exporting manifest list sha256:3546f95a61e314236ac71b3e9dc9830a047bacce379c6680b815eeff6c570e02 done
+#9 naming to docker.io/library/ceng573-atheris:3.1.0 done
+#9 DONE 2.3s

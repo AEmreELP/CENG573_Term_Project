@@ -1,0 +1,7 @@
+{
+  "name": "Test ürünü",
+  "description": "Örnek açıklama",
+  "price": 12.5,
+  "stock_quantity": 20,
+  "size": 1024
+}

@@ -1,0 +1,10 @@
+{
+  "function": "slugify_title",
+  "profile": "title",
+  "contract": "text",
+  "dependencies": [],
+  "sample": {
+    "title": "Deneme Başlığı",
+    "content": "Örnek yazı."
+  }
+}

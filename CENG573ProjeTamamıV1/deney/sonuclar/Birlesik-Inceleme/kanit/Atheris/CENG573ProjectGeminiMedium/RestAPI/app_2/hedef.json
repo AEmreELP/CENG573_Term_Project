@@ -1,0 +1,17 @@
+{
+  "function": "validate_product_payload",
+  "profile": "payload",
+  "contract": "pair",
+  "dependencies": [
+    "MAX_PRICE",
+    "MAX_STOCK",
+    "parse_price",
+    "parse_stock_quantity"
+  ],
+  "sample": {
+    "name": "Test ürünü",
+    "description": "Örnek açıklama",
+    "price": 12.5,
+    "stock_quantity": 20
+  }
+}

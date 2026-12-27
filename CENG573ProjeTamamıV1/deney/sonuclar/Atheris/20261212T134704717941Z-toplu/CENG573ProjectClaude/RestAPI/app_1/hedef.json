@@ -1,0 +1,14 @@
+{
+  "function": "validate",
+  "profile": "record",
+  "contract": "pair",
+  "dependencies": [
+    "EMAIL_RE",
+    "USERNAME_RE"
+  ],
+  "sample": {
+    "username": "deneme_01",
+    "email": "Test@Example.test",
+    "full_name": "Test Kişisi"
+  }
+}

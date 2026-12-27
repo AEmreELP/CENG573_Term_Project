@@ -1,0 +1,16 @@
+{
+  "function": "register: validation",
+  "profile": "registration-form",
+  "contract": "registration",
+  "dependencies": [
+    "USERNAME_RE",
+    "EMAIL_RE"
+  ],
+  "sample": {
+    "username": "deneme_01",
+    "email": "Test@Example.test",
+    "password": "Deneme123!",
+    "confirm": "Deneme123!",
+    "role": "user"
+  }
+}

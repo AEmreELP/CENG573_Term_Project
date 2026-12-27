@@ -1,0 +1,20 @@
+{
+  "commit": "493008b82061515aae0e04c2f1cd52933e9c4670",
+  "inputs_sha256": {
+    "eCommerce/app_1/app.py": "aa4885e1b86a8403db6bd2abb144cee855ccc5beca5460ec08d3a094282fb464",
+    "eCommerce/app_1/requirements.txt": "f1d0c930acf6e2e5d7b813dead853786a0f0d9a1a0135e9ff393001b1e6ded42",
+    "eCommerce/app_1/static/images/backpack.svg": "4cef1eafd7f6ed1d5438712e01a2ad0869b3105312b8fd2bc7f566f2f0961748",
+    "eCommerce/app_1/static/images/headphones.svg": "e4767756d716dd38f1086615474c388f426a973952c3d705f8194de6b3b5d701",
+    "eCommerce/app_1/static/images/keyboard.svg": "2c96dcf43298a3c7886809e50387901e8b81c250af86c3c8c1fad529f2543223",
+    "eCommerce/app_1/static/images/lamp.svg": "ae736ce08274656f3d958f235aa72eaf4c10c5d4412a9053f79cc8450fa2930d",
+    "eCommerce/app_1/static/images/laptop.svg": "7cdfa61f919231002576cfafce54ef624778fde0253bf2cb55477c60ebf53177",
+    "eCommerce/app_1/static/images/mug.svg": "5a7f5e5c8338852bd7d4a788779b123fccc0216b2d4667d322536afedfb7de6f",
+    "eCommerce/app_1/static/images/notebook.svg": "9a332be0f0481940fbc49ada522eed810f42f247dcebca0840e838cf988eacfb",
+    "eCommerce/app_1/static/images/watch.svg": "6933fcbd843b634374355616a13362d2a944197f87fbac075dbd5b9e8fe516fd",
+    "eCommerce/app_1/static/style.css": "d0faeb7ac689f2d41844bdd3233d6e178b98f184b41c87bcb04ebf943ed817c7",
+    "eCommerce/app_1/templates/404.html": "e2d59c9a0241de4dfb57c19c0af21f7bc9b3749661166e5b6703dda411b263a7",
+    "eCommerce/app_1/templates/base.html": "fd1dff69f6ebedd10f2e2fbb7e769ece473ea447d35d86db74ec97d682fd5a24",
+    "eCommerce/app_1/templates/index.html": "397c9dd4602723689b5e97cf0bc03e1ad0fcd1e506b4790360b56547aa1c6e25",
+    "eCommerce/app_1/templates/product_detail.html": "6b4449a87a243716d5346fbf6584b500fce002c7839c31d8d7f2aa3b93cd2b68"
+  }
+}

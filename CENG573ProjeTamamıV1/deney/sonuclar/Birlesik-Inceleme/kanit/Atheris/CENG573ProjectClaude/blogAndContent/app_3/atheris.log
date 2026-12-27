@@ -1,0 +1,16 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        6 files found in corpus
+INFO: seed corpus: files: 6 min: 3b max: 82b total: 263b rss: 73Mb
+#7	INITED cov: 9 ft: 9 corp: 1/3b exec/s: 0 rss: 73Mb
+#8	NEW    cov: 10 ft: 10 corp: 2/7b lim: 4 exec/s: 0 rss: 75Mb L: 4/4 MS: 1 InsertByte-
+#11	REDUCE cov: 10 ft: 10 corp: 2/5b lim: 4 exec/s: 0 rss: 75Mb L: 2/3 MS: 3 CopyPart-ChangeBinInt-EraseBytes-
+#16	REDUCE cov: 10 ft: 10 corp: 2/4b lim: 4 exec/s: 0 rss: 75Mb L: 2/2 MS: 5 ChangeByte-CrossOver-ChangeBit-ChangeByte-EraseBytes-
+#17	REDUCE cov: 10 ft: 10 corp: 2/3b lim: 4 exec/s: 0 rss: 75Mb L: 1/2 MS: 1 EraseBytes-
+#56	REDUCE cov: 10 ft: 10 corp: 2/2b lim: 4 exec/s: 0 rss: 75Mb L: 1/1 MS: 4 ShuffleBytes-ChangeBit-ChangeBinInt-EraseBytes-
+#166	REDUCE cov: 11 ft: 11 corp: 3/3b lim: 4 exec/s: 0 rss: 75Mb L: 1/1 MS: 5 CopyPart-CopyPart-ChangeBit-InsertByte-CrossOver-
+Done 10000 in 2 second(s)

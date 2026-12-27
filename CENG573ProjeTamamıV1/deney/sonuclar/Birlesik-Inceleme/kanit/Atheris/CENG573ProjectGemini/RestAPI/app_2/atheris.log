@@ -1,0 +1,24 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        6 files found in corpus
+INFO: seed corpus: files: 6 min: 3b max: 125b total: 433b rss: 71Mb
+#7	INITED cov: 14 ft: 14 corp: 2/33b exec/s: 0 rss: 73Mb
+#8	NEW    cov: 15 ft: 15 corp: 3/58b lim: 30 exec/s: 0 rss: 73Mb L: 25/30 MS: 1 CrossOver-
+#10	REDUCE cov: 15 ft: 15 corp: 3/57b lim: 30 exec/s: 0 rss: 73Mb L: 2/30 MS: 2 ChangeBinInt-EraseBytes-
+#24	REDUCE cov: 15 ft: 15 corp: 3/48b lim: 30 exec/s: 0 rss: 73Mb L: 16/30 MS: 4 CrossOver-CopyPart-ChangeByte-EraseBytes-
+#132	REDUCE cov: 15 ft: 15 corp: 3/41b lim: 30 exec/s: 0 rss: 73Mb L: 9/30 MS: 3 ChangeBit-ChangeBit-EraseBytes-
+#180	REDUCE cov: 15 ft: 15 corp: 3/38b lim: 30 exec/s: 0 rss: 73Mb L: 6/30 MS: 3 ChangeBinInt-ShuffleBytes-EraseBytes-
+#207	REDUCE cov: 15 ft: 15 corp: 3/37b lim: 30 exec/s: 0 rss: 73Mb L: 1/30 MS: 2 ShuffleBytes-EraseBytes-
+#218	REDUCE cov: 15 ft: 15 corp: 3/34b lim: 30 exec/s: 0 rss: 73Mb L: 3/30 MS: 1 EraseBytes-
+#266	REDUCE cov: 15 ft: 15 corp: 3/33b lim: 30 exec/s: 0 rss: 73Mb L: 2/30 MS: 3 InsertByte-ShuffleBytes-EraseBytes-
+#367	REDUCE cov: 15 ft: 15 corp: 3/32b lim: 30 exec/s: 0 rss: 73Mb L: 29/29 MS: 1 EraseBytes-
+#403	REDUCE cov: 15 ft: 15 corp: 3/31b lim: 30 exec/s: 0 rss: 73Mb L: 1/29 MS: 1 EraseBytes-
+#479	REDUCE cov: 16 ft: 16 corp: 4/32b lim: 30 exec/s: 0 rss: 73Mb L: 1/29 MS: 1 ChangeByte-
+#990	REDUCE cov: 16 ft: 16 corp: 4/23b lim: 34 exec/s: 0 rss: 73Mb L: 20/20 MS: 1 EraseBytes-
+#4617	REDUCE cov: 16 ft: 16 corp: 4/21b lim: 64 exec/s: 0 rss: 73Mb L: 18/18 MS: 2 ChangeByte-EraseBytes-
+#6590	REDUCE cov: 16 ft: 16 corp: 4/19b lim: 82 exec/s: 0 rss: 73Mb L: 16/16 MS: 3 ChangeBit-ChangeByte-EraseBytes-
+Done 10000 in 2 second(s)

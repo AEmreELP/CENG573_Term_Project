@@ -1,0 +1,15 @@
+{
+  "function": "validate_checkout_fields",
+  "profile": "checkout",
+  "contract": "errors",
+  "dependencies": [
+    "EMAIL_PATTERN"
+  ],
+  "sample": {
+    "customer_name": "Test Kişisi",
+    "customer_email": "Test@Example.test",
+    "shipping_address": "Örnek Cadde 1",
+    "payment_method": "Cash on Delivery (Demo)",
+    "size": 1200
+  }
+}

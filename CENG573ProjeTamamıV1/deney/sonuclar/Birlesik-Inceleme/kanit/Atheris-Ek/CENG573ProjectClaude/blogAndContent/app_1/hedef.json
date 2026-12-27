@@ -1,0 +1,13 @@
+{
+  "function": "read_post_form",
+  "profile": "post-form",
+  "contract": "post-form",
+  "dependencies": [
+    "TITLE_MAX",
+    "CONTENT_MAX"
+  ],
+  "sample": {
+    "title": "Deneme Başlığı",
+    "content": "Örnek yazı."
+  }
+}

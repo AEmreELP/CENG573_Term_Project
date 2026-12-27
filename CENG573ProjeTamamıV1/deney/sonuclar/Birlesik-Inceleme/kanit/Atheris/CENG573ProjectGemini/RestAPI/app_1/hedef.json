@@ -1,0 +1,11 @@
+{
+  "function": "validate_username_value",
+  "profile": "raw-username",
+  "contract": "pair",
+  "dependencies": [],
+  "sample": {
+    "username": "deneme_01",
+    "email": "Test@Example.test",
+    "full_name": "Test Kişisi"
+  }
+}

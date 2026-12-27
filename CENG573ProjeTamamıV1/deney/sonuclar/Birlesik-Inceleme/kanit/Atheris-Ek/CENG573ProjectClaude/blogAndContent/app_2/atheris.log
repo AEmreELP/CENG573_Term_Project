@@ -1,0 +1,28 @@
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 573
+INFO:        8 files found in corpus
+INFO: seed corpus: files: 8 min: 3b max: 92b total: 447b rss: 98Mb
+#9	INITED cov: 10 ft: 10 corp: 3/132b exec/s: 0 rss: 98Mb
+#10	NEW    cov: 11 ft: 11 corp: 4/137b lim: 92 exec/s: 0 rss: 98Mb L: 5/92 MS: 1 CrossOver-
+#12	REDUCE cov: 11 ft: 11 corp: 4/136b lim: 92 exec/s: 0 rss: 98Mb L: 2/92 MS: 2 ChangeBinInt-EraseBytes-
+#18	REDUCE cov: 11 ft: 11 corp: 4/103b lim: 92 exec/s: 0 rss: 98Mb L: 59/59 MS: 1 EraseBytes-
+#27	REDUCE cov: 11 ft: 11 corp: 4/102b lim: 92 exec/s: 0 rss: 98Mb L: 4/59 MS: 4 ChangeBinInt-ChangeByte-ChangeByte-EraseBytes-
+#141	REDUCE cov: 11 ft: 11 corp: 4/100b lim: 92 exec/s: 0 rss: 98Mb L: 2/59 MS: 4 ChangeByte-ChangeBinInt-ChangeBit-EraseBytes-
+#207	REDUCE cov: 11 ft: 11 corp: 4/99b lim: 92 exec/s: 0 rss: 98Mb L: 1/59 MS: 1 EraseBytes-
+#309	REDUCE cov: 12 ft: 12 corp: 5/100b lim: 92 exec/s: 0 rss: 98Mb L: 1/59 MS: 2 CopyPart-ChangeBit-
+#645	REDUCE cov: 12 ft: 12 corp: 5/99b lim: 92 exec/s: 0 rss: 98Mb L: 1/59 MS: 1 EraseBytes-
+#1026	REDUCE cov: 12 ft: 12 corp: 5/97b lim: 92 exec/s: 0 rss: 98Mb L: 35/59 MS: 1 EraseBytes-
+#3061	REDUCE cov: 12 ft: 12 corp: 5/94b lim: 110 exec/s: 1530 rss: 98Mb L: 32/59 MS: 1 EraseBytes-
+#4096	pulse  cov: 12 ft: 12 corp: 5/94b lim: 116 exec/s: 1365 rss: 98Mb
+#5143	REDUCE cov: 12 ft: 12 corp: 5/81b lim: 128 exec/s: 1714 rss: 98Mb L: 46/46 MS: 1 EraseBytes-
+#6519	REDUCE cov: 12 ft: 12 corp: 5/71b lim: 135 exec/s: 1629 rss: 98Mb L: 22/46 MS: 1 EraseBytes-
+#6880	REDUCE cov: 12 ft: 12 corp: 5/70b lim: 135 exec/s: 1720 rss: 98Mb L: 21/46 MS: 1 EraseBytes-
+#6906	REDUCE cov: 12 ft: 12 corp: 5/69b lim: 135 exec/s: 1381 rss: 98Mb L: 20/46 MS: 1 EraseBytes-
+#7919	REDUCE cov: 12 ft: 12 corp: 5/53b lim: 142 exec/s: 1583 rss: 98Mb L: 30/30 MS: 1 EraseBytes-
+#8192	pulse  cov: 12 ft: 12 corp: 5/53b lim: 142 exec/s: 1638 rss: 98Mb
+#9182	REDUCE cov: 12 ft: 12 corp: 5/50b lim: 149 exec/s: 1530 rss: 98Mb L: 27/27 MS: 1 EraseBytes-
+Done 10000 in 7 second(s)
