@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found - Campus CMS{% endblock %}
+
+{% block content %}
+<div class="reading-shell">
+  <div class="card panel-card shadow-sm bg-white">
+    <div class="card-body p-4">
+      <h1 class="h4 text-danger mb-2">Page Not Found (404)</h1>
+      <p class="mb-4">{{ message }}</p>
+      <a href="{{ url_for('public_home') }}" class="btn btn-primary btn-touch">Back to Public Site</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

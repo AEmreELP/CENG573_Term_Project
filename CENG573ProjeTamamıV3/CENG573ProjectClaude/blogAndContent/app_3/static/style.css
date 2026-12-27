@@ -1,0 +1,9 @@
+.card {
+  border-radius: 0.75rem;
+}
+
+/* Keep the line breaks the author typed, and wrap very long words. */
+.page-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

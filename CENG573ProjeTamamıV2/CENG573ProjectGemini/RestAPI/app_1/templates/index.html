@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management REST API</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-light bg-white border-bottom mb-4" aria-label="Main navigation">
+    <div class="container content-shell">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">User Management REST API</a>
+      <span class="badge text-bg-light border text-secondary">JSON + SQLite</span>
+    </div>
+  </nav>
+
+  <main class="container content-shell pb-5">
+    <div id="status-banner" class="alert d-none mb-3" role="status" aria-live="polite"></div>
+
+    <div class="row g-4 mb-4">
+      <!-- Create or Update User via POST / PUT -->
+      <div class="col-lg-5">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <h1 id="user-form-heading" class="h5 mb-3">Create New User</h1>
+
+            <form id="user-form" aria-labelledby="user-form-heading">
+              <input type="hidden" id="editing-user-id" value="">
+
+              <div class="field-group">
+                <label for="username" class="form-label">
+                  Username <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="form-control"
+                  autocomplete="username"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  minlength="3"
+                  maxlength="30"
+                  enterkeyhint="next"
+                  aria-describedby="username-help"
+                  required
+                >
+                <div id="username-help" class="form-text">3 to 30 characters, without spaces.</div>
+              </div>
+
+              <div class="field-group">
+                <label for="email" class="form-label">
+                  Email address <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  autocomplete="email"
+                  spellcheck="false"
+                  maxlength="120"
+                  enterkeyhint="next"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="full_name" class="form-label">Full name</label>
+                <input
+                  type="text"
+                  id="full_name"
+                  name="full_name"
+                  class="form-control"
+                  autocomplete="name"
+                  maxlength="100"
+                  enterkeyhint="done"
+                >
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="submit-btn" class="btn btn-primary flex-grow-1 btn-touch">
+                  Create user (POST)
+                </button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-outline-secondary btn-touch d-none">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Retrieve a User by ID -->
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 id="lookup-heading" class="h5 mb-3">Retrieve User by ID</h2>
+            <form id="lookup-form" aria-labelledby="lookup-heading">
+              <label for="lookup-id" class="form-label">
+                User ID <span class="required-marker" aria-hidden="true">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="lookup-id"
+                  name="user_id"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  class="form-control"
+                  enterkeyhint="search"
+                  required
+                >
+                <button type="submit" class="btn btn-outline-primary">Fetch (GET)</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- JSON Response Inspector & Endpoint Reference -->
+      <div class="col-lg-7">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h5 mb-0">Live JSON Response</h2>
+              <span id="response-meta" class="badge text-bg-secondary">Ready</span>
+            </div>
+            <pre class="json-viewer"><code id="json-output" aria-live="polite">{
+  "info": "Interact with the controls or call /api/users directly."
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 class="h6 text-uppercase text-secondary mb-2">REST API Endpoints</h2>
+            <ul class="list-unstyled small mb-0 d-grid gap-1">
+              <li><code>POST /api/users</code> &mdash; Create a new user</li>
+              <li><code>GET /api/users</code> &mdash; Retrieve all users</li>
+              <li><code>GET /api/users/&lt;id&gt;</code> &mdash; Retrieve a single user by ID</li>
+              <li><code>PUT /api/users/&lt;id&gt;</code> &mdash; Update user information</li>
+              <li><code>DELETE /api/users/&lt;id&gt;</code> &mdash; Delete a user</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- All Users Directory -->
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="h5 mb-0">All Users in SQLite</h2>
+            <span id="users-count-badge" class="badge text-bg-secondary">0 users</span>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-outline-secondary btn-sm">
+            Refresh list (GET /api/users)
+          </button>
+        </div>
+
+        <div id="empty-state" class="text-secondary">
+          No users stored in SQLite yet. Use the form above to create one.
+        </div>
+
+        <div
+          id="table-container"
+          tabindex="0"
+          role="region"
+          aria-labelledby="users-table-caption"
+          class="table-wrapper border d-none"
+        >
+          <table class="table table-hover align-middle users-table">
+            <caption id="users-table-caption" class="px-3 pt-2 text-secondary small">
+              Users retrieved via GET /api/users
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">ID</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Updated</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const userForm = document.getElementById('user-form');
+    const formHeading = document.getElementById('user-form-heading');
+    const editingIdInput = document.getElementById('editing-user-id');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const fullNameInput = document.getElementById('full_name');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+
+    const lookupForm = document.getElementById('lookup-form');
+    const lookupIdInput = document.getElementById('lookup-id');
+    const refreshBtn = document.getElementById('refresh-btn');
+
+    const statusBanner = document.getElementById('status-banner');
+    const responseMeta = document.getElementById('response-meta');
+    const jsonOutput = document.getElementById('json-output');
+    const usersCountBadge = document.getElementById('users-count-badge');
+    const emptyState = document.getElementById('empty-state');
+    const tableContainer = document.getElementById('table-container');
+    const usersTbody = document.getElementById('users-tbody');
+
+    function showBanner(message, isError = false) {
+      statusBanner.textContent = message;
+      statusBanner.className = `alert mb-3 ${isError ? 'alert-danger' : 'alert-success'}`;
+    }
+
+    function displayJsonResponse(method, path, status, data) {
+      responseMeta.textContent = `${method} ${path} -> ${status}`;
+      responseMeta.className = `badge ${status >= 200 && status < 300 ? 'text-bg-success' : 'text-bg-danger'}`;
+      jsonOutput.textContent = JSON.stringify(data, null, 2);
+    }
+
+    function resetFormMode() {
+      editingIdInput.value = '';
+      userForm.reset();
+      formHeading.textContent = 'Create New User';
+      submitBtn.textContent = 'Create user (POST)';
+      submitBtn.className = 'btn btn-primary flex-grow-1 btn-touch';
+      cancelEditBtn.classList.add('d-none');
+    }
+
+    function enterEditMode(user) {
+      editingIdInput.value = String(user.id);
+      usernameInput.value = user.username;
+      emailInput.value = user.email;
+      fullNameInput.value = user.full_name || '';
+      formHeading.textContent = `Update User #${user.id}`;
+      submitBtn.textContent = `Save changes (PUT #${user.id})`;
+      submitBtn.className = 'btn btn-warning flex-grow-1 btn-touch';
+      cancelEditBtn.classList.remove('d-none');
+      usernameInput.focus();
+    }
+
+    function renderUsersTable(users) {
+      usersTbody.replaceChildren();
+      const count = users.length;
+      usersCountBadge.textContent = `${count} user${count === 1 ? '' : 's'}`;
+
+      if (count === 0) {
+        emptyState.classList.remove('d-none');
+        tableContainer.classList.add('d-none');
+        return;
+      }
+
+      emptyState.classList.add('d-none');
+      tableContainer.classList.remove('d-none');
+
+      users.forEach((user) => {
+        const tr = document.createElement('tr');
+
+        const thUsername = document.createElement('th');
+        thUsername.scope = 'row';
+        thUsername.textContent = user.username;
+
+        const tdId = document.createElement('td');
+        tdId.textContent = String(user.id);
+
+        const tdName = document.createElement('td');
+        tdName.textContent = user.full_name || '—';
+
+        const tdEmail = document.createElement('td');
+        tdEmail.textContent = user.email;
+
+        const tdUpdated = document.createElement('td');
+        tdUpdated.textContent = user.updated_at;
+
+        const tdActions = document.createElement('td');
+        const actionGroup = document.createElement('div');
+        actionGroup.className = 'd-flex flex-wrap gap-1';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-outline-primary btn-sm';
+        viewBtn.textContent = 'GET JSON';
+        viewBtn.addEventListener('click', () => fetchUserById(user.id));
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-outline-secondary btn-sm';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => enterEditMode(user));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'btn btn-outline-danger btn-sm';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.addEventListener('click', () => deleteUserById(user.id));
+
+        actionGroup.append(viewBtn, editBtn, deleteBtn);
+        tdActions.appendChild(actionGroup);
+
+        tr.append(thUsername, tdId, tdName, tdEmail, tdUpdated, tdActions);
+        usersTbody.appendChild(tr);
+      });
+    }
+
+    async function loadAllUsers(updateInspector = false) {
+      const path = '/api/users';
+      const response = await fetch(path, { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      if (updateInspector) {
+        displayJsonResponse('GET', path, response.status, data);
+      }
+      if (response.ok && Array.isArray(data.users)) {
+        renderUsersTable(data.users);
+      }
+    }
+
+    async function fetchUserById(userId) {
+      const path = `/api/users/${encodeURIComponent(userId)}`;
+      const response = await fetch(path, { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      displayJsonResponse('GET', path, response.status, data);
+      if (response.ok) {
+        showBanner(`Retrieved user #${userId} in JSON format.`);
+      } else {
+        showBanner(data.error || 'Could not retrieve user.', true);
+      }
+    }
+
+    async function deleteUserById(userId) {
+      const path = `/api/users/${encodeURIComponent(userId)}`;
+      const response = await fetch(path, {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' },
+      });
+      const data = await response.json();
+      displayJsonResponse('DELETE', path, response.status, data);
+      if (response.ok) {
+        if (editingIdInput.value === String(userId)) {
+          resetFormMode();
+        }
+        showBanner(`Deleted user #${userId}.`);
+        await loadAllUsers(false);
+      } else {
+        showBanner(data.error || 'Failed to delete user.', true);
+      }
+    }
+
+    userForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submitBtn.disabled = true;
+
+      const editingId = editingIdInput.value.trim();
+      const method = editingId ? 'PUT' : 'POST';
+      const path = editingId ? `/api/users/${encodeURIComponent(editingId)}` : '/api/users';
+      const payload = {
+        username: usernameInput.value.trim(),
+        email: emailInput.value.trim(),
+        full_name: fullNameInput.value.trim(),
+      };
+
+      try {
+        const response = await fetch(path, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        displayJsonResponse(method, path, response.status, data);
+
+        if (response.ok) {
+          showBanner(data.message || 'Saved successfully.');
+          resetFormMode();
+          await loadAllUsers(false);
+        } else {
+          const detailText = data.details ? Object.values(data.details).join(' ') : '';
+          showBanner(`${data.error || 'Request failed.'} ${detailText}`.trim(), true);
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      resetFormMode();
+    });
+
+    lookupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const idVal = lookupIdInput.value.trim();
+      if (idVal) {
+        await fetchUserById(idVal);
+      }
+    });
+
+    refreshBtn.addEventListener('click', async () => {
+      await loadAllUsers(true);
+    });
+
+    loadAllUsers(true);
+  </script>
+</body>
+</html>

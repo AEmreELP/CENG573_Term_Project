@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if page else 'New' }} page{% endblock %}
+{% block content %}
+{# After a failed submit show what the admin typed; otherwise show the saved page (or defaults). #}
+{% set posted = request.method == 'POST' %}
+{% set title = request.form.get('title') if posted else (page['title'] if page else '') %}
+{% set slug = request.form.get('slug') if posted else (page['slug'] if page else '') %}
+{% set content = request.form.get('content') if posted else (page['content'] if page else '') %}
+{% set status = request.form.get('status') if posted else (page['status'] if page else 'draft') %}
+<div class="card shadow-sm"><div class="card-body">
+  <h1 class="h4 mb-3">{{ 'Edit page' if page else 'New page' }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input type="text" class="form-control" id="title" name="title" required maxlength="150" value="{{ title }}" autofocus>
+    </div>
+    <div class="mb-3">
+      <label for="slug" class="form-label">URL name</label>
+      <div class="input-group">
+        <span class="input-group-text">/page/</span>
+        <input type="text" class="form-control" id="slug" name="slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ slug }}" placeholder="leave blank to generate from the title">
+      </div>
+      <div class="form-text">Lowercase letters, digits and hyphens. Must be unique.</div>
+    </div>
+    <div class="mb-3">
+      <label for="content" class="form-label">Content</label>
+      <textarea class="form-control" id="content" name="content" rows="12" required maxlength="20000">{{ content }}</textarea>
+      <div class="form-text">Plain text; line breaks are kept.</div>
+    </div>
+    <div class="mb-3">
+      <label for="status" class="form-label">Status</label>
+      <select class="form-select" id="status" name="status">
+        {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s | capitalize }}{{ ' (visible on the website)' if s == 'published' else ' (hidden)' }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">{{ 'Save changes' if page else 'Create page' }}</button>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

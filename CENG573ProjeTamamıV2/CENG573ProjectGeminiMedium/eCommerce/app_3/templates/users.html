@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Registered Users - Store Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 id="users-heading" class="h2 mb-1">Registered Users</h1>
+    <p class="text-secondary mb-0">All registered customer and administrator accounts stored in SQLite.</p>
+  </div>
+  <span class="badge text-bg-secondary">{{ users | length }} total account{% if (users | length) != 1 %}s{% endif %}</span>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div tabindex="0" role="region" aria-labelledby="users-heading" class="table-wrapper">
+      <table class="table table-hover align-middle mb-0 admin-users-table">
+        <caption class="visually-hidden">All registered users and order counts</caption>
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Username</th>
+            <th scope="col">ID</th>
+            <th scope="col">Full Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Role</th>
+            <th scope="col">Orders</th>
+            <th scope="col">Registered</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for account in users %}
+            <tr>
+              <th scope="row" class="fw-semibold">{{ account.username }}</th>
+              <td>#{{ account.id }}</td>
+              <td>{{ account.full_name or "—" }}</td>
+              <td>{{ account.email }}</td>
+              <td>
+                <span class="badge {% if account.role == 'Admin' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+                  {{ account.role }}
+                </span>
+              </td>
+              <td>{{ account.order_count }}</td>
+              <td class="small">{{ account.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

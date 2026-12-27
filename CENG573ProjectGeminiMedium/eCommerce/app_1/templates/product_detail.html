@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Online Product Catalog{% endblock %}
+
+{% block content %}
+<nav aria-label="Breadcrumb" class="mb-4">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a href="{{ url_for('catalog') }}">All Products</a></li>
+    <li class="breadcrumb-item">
+      <a href="{{ url_for('catalog', category=product.category) }}">{{ product.category }}</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="card shadow-sm border-0 mb-5 overflow-hidden">
+  <div class="row g-0 align-items-center">
+    <div class="col-12 col-lg-6 bg-white">
+      <img
+        src="{{ url_for('static', filename='images/' ~ product.image_filename) }}"
+        alt="{{ product.name }}"
+        class="img-fluid w-100 product-hero-img"
+        width="640"
+        height="420"
+        fetchpriority="high"
+      >
+    </div>
+    <div class="col-12 col-lg-6">
+      <div class="card-body p-4 p-lg-5">
+        <a
+          href="{{ url_for('catalog', category=product.category) }}"
+          class="badge text-bg-secondary text-decoration-none mb-2"
+        >{{ product.category }}</a>
+        <h1 class="h2 mb-2">{{ product.name }}</h1>
+        <p class="display-6 fw-bold text-primary mb-3">{{ product.price | currency }}</p>
+        <p class="lead fs-6 text-secondary mb-3">{{ product.short_description }}</p>
+        <hr class="my-3">
+        <h2 class="h6 text-uppercase text-secondary mb-2">Product Description</h2>
+        <p class="mb-4">{{ product.description }}</p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('catalog') }}" class="btn btn-outline-secondary">
+            Back to All Products
+          </a>
+          <a
+            href="{{ url_for('catalog', category=product.category) }}"
+            class="btn btn-primary"
+          >More in {{ product.category }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if related_products %}
+  <section aria-labelledby="related-heading">
+    <h2 id="related-heading" class="h4 mb-3">More in {{ product.category }}</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for rel in related_products %}
+        <div class="col">
+          <article class="card h-100 shadow-sm border-0 product-card">
+            <a href="{{ url_for('product_detail', product_id=rel.id) }}">
+              <img
+                src="{{ url_for('static', filename='images/' ~ rel.image_filename) }}"
+                alt="{{ rel.name }}"
+                class="card-img-top product-thumb"
+                width="640"
+                height="420"
+                loading="lazy"
+              >
+            </a>
+            <div class="card-body d-flex flex-column p-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge text-bg-light border text-dark">{{ rel.category }}</span>
+                <span class="fw-bold text-primary">{{ rel.price | currency }}</span>
+              </div>
+              <h3 class="h6 mb-2">
+                <a
+                  href="{{ url_for('product_detail', product_id=rel.id) }}"
+                  class="text-dark text-decoration-none product-title-link"
+                >{{ rel.name }}</a>
+              </h3>
+              <p class="small text-secondary flex-grow-1 mb-2">{{ rel.short_description }}</p>
+              <a
+                href="{{ url_for('product_detail', product_id=rel.id) }}"
+                class="btn btn-sm btn-outline-primary w-100"
+              >View Details</a>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

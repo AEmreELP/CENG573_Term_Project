@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post['title'] }} - Community Blog{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to all posts</a>
+</div>
+
+<article class="card post-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-2">{{ post['title'] }}</h1>
+
+    <div class="small text-secondary pb-3 mb-4 border-bottom">
+      By <strong>{{ post['author_username'] }}</strong>
+      &middot; Published <time>{{ post['published_at'] }}</time>
+    </div>
+
+    <div class="post-body mb-4">{{ post['content'] }}</div>
+
+    <div id="comments">
+      {% with
+        post_comments = comments,
+        return_context = 'post',
+        inline_comment_error = comment_error,
+        inline_draft_comment = draft_comment
+      %}
+        {% include "_comments_block.html" %}
+      {% endwith %}
+    </div>
+  </div>
+</article>
+{% endblock %}

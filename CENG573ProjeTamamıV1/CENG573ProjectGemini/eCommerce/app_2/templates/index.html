@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Products - Shop &amp; Order Management{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Available Products</h1>
+    <p class="text-secondary mb-0">Add items to your shopping cart and place a simulated order.</p>
+  </div>
+  {% if cart_summary.total_quantity > 0 %}
+    <a href="{{ url_for('view_cart') }}" class="btn btn-primary btn-touch">
+      View Cart ({{ cart_summary.total_quantity }} item{{ '' if cart_summary.total_quantity == 1 else 's' }} &middot; {{ format_price(cart_summary.total_price) }})
+    </a>
+  {% endif %}
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  {% for product in products %}
+    {% set in_cart = cart_quantities.get(product['id'] | string, 0) %}
+    <div class="col">
+      <article class="card product-card shadow-sm bg-white h-100 d-flex flex-column">
+        <img
+          src="{{ url_for('static', filename='images/' ~ product['image_filename']) }}"
+          alt="{{ product['name'] }}"
+          width="480"
+          height="320"
+          class="product-thumb"
+          {% if loop.index == 1 %}
+            fetchpriority="high"
+          {% elif loop.index > 3 %}
+            loading="lazy"
+          {% endif %}
+        >
+        <div class="card-body d-flex flex-column p-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h2 class="h5 mb-0">{{ product['name'] }}</h2>
+            {% if product['stock'] > 0 %}
+              <span class="badge text-bg-light border text-secondary">{{ product['stock'] }} in stock</span>
+            {% else %}
+              <span class="badge text-bg-danger">Out of stock</span>
+            {% endif %}
+          </div>
+
+          <p class="text-secondary small flex-grow-1 mb-3">{{ product['description'] }}</p>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="price-tag">{{ format_price(product['price']) }}</span>
+            {% if in_cart > 0 %}
+              <span class="badge text-bg-primary">{{ in_cart }} in cart</span>
+            {% endif %}
+          </div>
+
+          {% if product['stock'] > 0 %}
+            <form
+              action="{{ url_for('add_to_cart') }}"
+              method="POST"
+              class="d-flex align-items-center gap-2 pt-2 border-top"
+              aria-label="Add {{ product['name'] }} to cart"
+            >
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="product_id" value="{{ product['id'] }}">
+
+              <label for="add-qty-{{ product['id'] }}" class="small fw-medium mb-0">Qty</label>
+              <input
+                type="text"
+                id="add-qty-{{ product['id'] }}"
+                name="quantity"
+                value="1"
+                inputmode="numeric"
+                pattern="[1-9][0-9]*"
+                class="form-control qty-input"
+                required
+              >
+              <button type="submit" class="btn btn-primary btn-action flex-grow-1">Add to cart</button>
+            </form>
+          {% else %}
+            <div class="pt-2 border-top text-danger small fw-medium">Currently unavailable</div>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

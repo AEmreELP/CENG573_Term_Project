@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}All Users - User Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <span class="badge text-bg-warning mb-1">Admin Only</span>
+        <h1 id="all-users-heading" class="h3 mb-0">All Registered Users</h1>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div tabindex="0" role="region" aria-labelledby="all-users-heading" class="table-wrapper">
+          <table class="table table-hover align-middle mb-0 users-table">
+            <caption class="visually-hidden">Complete list of registered users</caption>
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">ID</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Registered</th>
+                <th scope="col">Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for account in users %}
+                <tr>
+                  <th scope="row" class="fw-semibold">{{ account.username }}</th>
+                  <td>#{{ account.id }}</td>
+                  <td>{{ account.email }}</td>
+                  <td>
+                    <span class="badge {% if account.role == 'Admin' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+                      {{ account.role }}
+                    </span>
+                  </td>
+                  <td>{{ account.created_at }}</td>
+                  <td>
+                    <a href="{{ url_for('view_profile', user_id=account.id) }}" class="btn btn-sm btn-outline-primary">
+                      View Profile
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

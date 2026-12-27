@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found - Campus Shop{% endblock %}
+
+{% block content %}
+<div class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <h1 class="h4 text-danger mb-2">Not Found (404)</h1>
+    <p class="mb-4">{{ message }}</p>
+    <a href="{{ url_for('store_index') }}" class="btn btn-primary btn-touch">Return to Shop</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - User Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <span class="badge text-bg-danger mb-2">403 Forbidden</span>
+        <h1 class="h3 mb-2">Access Denied</h1>
+        <p class="text-secondary mb-4">
+          Your current role does not have permission to view this resource. Regular users may only view their own profile.
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Return to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

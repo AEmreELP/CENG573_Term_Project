@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Registered users</h1>
+{% if users %}
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Registered</th><th>Orders</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['id'] }}</td>
+        <td>{{ u['username'] }}</td>
+        <td>{{ u['email'] }}</td>
+        <td>{{ u['created_at'] }}</td>
+        <td>{{ u['order_count'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% else %}
+<div class="alert alert-info">No registered users yet.</div>
+{% endif %}
+{% endblock %}

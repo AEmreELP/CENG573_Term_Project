@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Your cart</h1>
+{% if items %}
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Product</th><th>Price</th><th class="col-qty">Quantity</th><th class="text-end">Subtotal</th><th></th></tr></thead>
+      <tbody>
+        {% for i in items %}
+        <tr>
+          <td>{{ i['name'] }}</td>
+          <td>{{ i['price_cents'] | money }}</td>
+          <td>
+            <form method="post" action="{{ url_for('update_cart', product_id=i['id']) }}" class="d-flex gap-2">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="number" name="quantity" value="{{ i['quantity'] }}" min="1" max="99" class="form-control form-control-sm" aria-label="Quantity">
+              <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+            </form>
+          </td>
+          <td class="text-end">{{ i['line_cents'] | money }}</td>
+          <td class="text-end">
+            <form method="post" action="{{ url_for('remove_from_cart', product_id=i['id']) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="table-light"><th colspan="3" class="text-end">Total</th><th class="text-end">{{ total | money }}</th><th></th></tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+<div class="d-flex justify-content-between mt-3">
+  <a href="{{ url_for('index') }}" class="btn btn-outline-primary">&larr; Continue shopping</a>
+  <a href="{{ url_for('checkout') }}" class="btn btn-success">Proceed to checkout</a>
+</div>
+{% else %}
+<div class="alert alert-info">Your cart is empty. <a href="{{ url_for('index') }}">Browse products</a></div>
+{% endif %}
+{% endblock %}

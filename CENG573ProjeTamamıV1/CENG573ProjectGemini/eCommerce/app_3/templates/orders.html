@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Orders - Store Admin Panel{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Customer Orders</h1>
+    <p class="text-secondary mb-0">Inspect orders and update fulfillment statuses.</p>
+  </div>
+  <span class="badge text-bg-secondary">{{ orders | length }} order{{ '' if orders | length == 1 else 's' }}</span>
+</div>
+
+<section class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    {% if orders %}
+      <div tabindex="0" role="region" aria-labelledby="orders-table-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle data-table orders-table">
+          <caption id="orders-table-caption" class="px-3 pt-2 text-secondary small">
+            Customer orders ({{ orders | length }} total)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Order #</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Items</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
+              <th scope="col">Update Status</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+              <tr>
+                <th scope="row">#{{ o['id'] }}</th>
+                <td>
+                  <div>{{ o['full_name'] }} ({{ o['username'] }})</div>
+                  <div class="small text-secondary">{{ o['email'] }}</div>
+                </td>
+                <td>{{ o['total_units'] }}</td>
+                <td class="fw-semibold text-success">{{ format_price(o['total_price']) }}</td>
+                <td>
+                  <span class="badge {{ status_badge_class(o['status']) }}">{{ o['status'] }}</span>
+                </td>
+                <td>
+                  <form
+                    action="{{ url_for('update_order_status', order_id=o['id']) }}"
+                    method="POST"
+                    class="d-flex align-items-center gap-1"
+                    aria-label="Update status for Order #{{ o['id'] }}"
+                  >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="return_to" value="orders">
+                    <label for="status-{{ o['id'] }}" class="visually-hidden">
+                      Status for Order #{{ o['id'] }}
+                    </label>
+                    <select
+                      id="status-{{ o['id'] }}"
+                      name="status"
+                      class="form-select form-select-sm status-select"
+                    >
+                      {% for st in order_statuses %}
+                        <option value="{{ st }}" {% if o['status'] == st %}selected{% endif %}>
+                          {{ st }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-outline-primary btn-sm btn-action">Update</button>
+                  </form>
+                </td>
+                <td>
+                  <a href="{{ url_for('order_detail', order_id=o['id']) }}" class="btn btn-outline-secondary btn-sm">
+                    View items
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">No customer orders stored in SQLite.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

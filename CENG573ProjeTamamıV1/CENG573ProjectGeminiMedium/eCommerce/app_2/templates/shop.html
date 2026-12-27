@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Products - Campus Store{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h2 mb-1">Available Products</h1>
+    <p class="text-secondary mb-0">Select quantities and add items to your shopping cart.</p>
+  </div>
+  <a href="{{ url_for('view_cart') }}" class="btn btn-outline-primary">
+    View Cart ({{ nav_cart_units }})
+  </a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  {% for item in products %}
+    <div class="col">
+      <article class="card h-100 shadow-sm border-0">
+        <div class="card-body d-flex flex-column p-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            {% if item.stock_quantity > 0 %}
+              <span class="badge text-bg-success">{{ item.stock_quantity }} in stock</span>
+            {% else %}
+              <span class="badge text-bg-secondary">Out of stock</span>
+            {% endif %}
+            <span class="fs-5 fw-bold text-primary">{{ item.price_cents | cents }}</span>
+          </div>
+
+          <h2 class="h5 card-title mb-2">{{ item.name }}</h2>
+          <p class="card-text text-secondary flex-grow-1 mb-3">{{ item.description }}</p>
+
+          {% if item.stock_quantity > 0 %}
+            <form
+              method="post"
+              action="{{ url_for('add_to_cart') }}"
+              aria-label="Add {{ item.name }} to cart"
+              class="mt-auto"
+            >
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="product_id" value="{{ item.id }}">
+
+              <div class="d-flex gap-2 align-items-end">
+                <div class="qty-field">
+                  <label for="qty-{{ item.id }}" class="form-label small fw-medium mb-1">Quantity</label>
+                  <input
+                    type="number"
+                    id="qty-{{ item.id }}"
+                    name="quantity"
+                    class="form-control"
+                    value="1"
+                    min="1"
+                    max="{{ item.stock_quantity }}"
+                    step="1"
+                    required
+                  >
+                </div>
+                <button type="submit" class="btn btn-primary flex-grow-1">Add to Cart</button>
+              </div>
+            </form>
+          {% else %}
+            <button type="button" class="btn btn-secondary w-100 mt-auto" disabled>
+              Unavailable
+            </button>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

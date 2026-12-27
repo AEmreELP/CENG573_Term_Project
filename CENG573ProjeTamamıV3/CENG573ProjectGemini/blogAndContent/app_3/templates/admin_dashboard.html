@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Content Dashboard - Campus CMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">CMS Content Dashboard</h1>
+    <p class="text-secondary mb-0">Create, edit, publish, unpublish, and delete content pages.</p>
+  </div>
+  <a href="{{ url_for('create_page') }}" class="btn btn-primary btn-touch">Create New Page</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-4">
+    <div class="card panel-card shadow-sm bg-white h-100">
+      <div class="card-body">
+        <div class="text-secondary small fw-medium">Total Pages</div>
+        <div class="display-6 fw-semibold mt-1">{{ counts.total }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card panel-card shadow-sm bg-white h-100">
+      <div class="card-body">
+        <div class="text-secondary small fw-medium">Published Pages</div>
+        <div class="display-6 fw-semibold mt-1 text-success">{{ counts.published }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="card panel-card shadow-sm bg-white h-100">
+      <div class="card-body">
+        <div class="text-secondary small fw-medium">Draft Pages</div>
+        <div class="display-6 fw-semibold mt-1 text-secondary">{{ counts.draft }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <nav aria-label="Filter pages by status" class="d-flex flex-wrap gap-2 mb-3">
+      <a
+        href="{{ url_for('admin_dashboard', status='all') }}"
+        class="btn btn-sm {{ 'btn-dark' if status_filter == 'all' else 'btn-outline-secondary' }}"
+        {% if status_filter == 'all' %}aria-current="page"{% endif %}
+      >All ({{ counts.total }})</a>
+      <a
+        href="{{ url_for('admin_dashboard', status='published') }}"
+        class="btn btn-sm {{ 'btn-dark' if status_filter == 'published' else 'btn-outline-secondary' }}"
+        {% if status_filter == 'published' %}aria-current="page"{% endif %}
+      >Published ({{ counts.published }})</a>
+      <a
+        href="{{ url_for('admin_dashboard', status='draft') }}"
+        class="btn btn-sm {{ 'btn-dark' if status_filter == 'draft' else 'btn-outline-secondary' }}"
+        {% if status_filter == 'draft' %}aria-current="page"{% endif %}
+      >Draft ({{ counts.draft }})</a>
+    </nav>
+
+    {% if pages %}
+      <div tabindex="0" role="region" aria-labelledby="cms-pages-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle cms-table">
+          <caption id="cms-pages-caption" class="px-3 pt-2 text-secondary small">
+            CMS content pages ({{ pages | length }} shown)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Slug</th>
+              <th scope="col">Status</th>
+              <th scope="col">Updated</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in pages %}
+              <tr>
+                <th scope="row">{{ p['title'] }}</th>
+                <td><code>/page/{{ p['slug'] }}</code></td>
+                <td>
+                  <span class="badge {{ 'text-bg-success' if p['status'] == 'published' else 'text-bg-warning' }}">
+                    {{ p['status'] | capitalize }}
+                  </span>
+                </td>
+                <td>{{ p['updated_at'] }}</td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1">
+                    <a
+                      href="{{ url_for('view_public_page', slug=p['slug']) }}"
+                      class="btn btn-outline-primary btn-sm"
+                    >{{ 'View' if p['status'] == 'published' else 'Preview' }}</a>
+
+                    <a
+                      href="{{ url_for('edit_page', page_id=p['id']) }}"
+                      class="btn btn-outline-secondary btn-sm"
+                    >Edit</a>
+
+                    <form
+                      action="{{ url_for('toggle_page_status', page_id=p['id']) }}"
+                      method="POST"
+                      class="m-0"
+                      aria-label="Toggle status for {{ p['title'] }}"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input
+                        type="hidden"
+                        name="status"
+                        value="{{ 'draft' if p['status'] == 'published' else 'published' }}"
+                      >
+                      <button
+                        type="submit"
+                        class="btn btn-sm {{ 'btn-outline-warning' if p['status'] == 'published' else 'btn-outline-success' }}"
+                      >{{ 'Move to Draft' if p['status'] == 'published' else 'Publish' }}</button>
+                    </form>
+
+                    <form
+                      action="{{ url_for('delete_page', page_id=p['id']) }}"
+                      method="POST"
+                      class="m-0"
+                      aria-label="Delete {{ p['title'] }}"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">No pages match this filter.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

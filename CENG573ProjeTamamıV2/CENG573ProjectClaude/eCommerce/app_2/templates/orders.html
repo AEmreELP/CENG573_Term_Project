@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">My orders</h1>
+{% if orders %}
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead><tr><th>Order #</th><th>Placed</th><th>Status</th><th class="text-end">Total</th><th></th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td>{{ o['id'] }}</td>
+        <td>{{ o['created_at'] }}</td>
+        <td><span class="badge text-bg-success">{{ o['status'] }}</span></td>
+        <td class="text-end">{{ o['total_cents'] | money }}</td>
+        <td class="text-end"><a href="{{ url_for('order_detail', order_id=o['id']) }}" class="btn btn-sm btn-outline-primary">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% else %}
+<div class="alert alert-info">You haven't placed any orders in this browser session yet. <a href="{{ url_for('index') }}">Browse products</a></div>
+{% endif %}
+{% endblock %}

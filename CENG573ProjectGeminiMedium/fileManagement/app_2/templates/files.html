@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Files - File Share{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-11">
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+        <h1 id="upload-heading" class="h4 mb-2">Upload a File</h1>
+        <p class="text-secondary mb-3">
+          Upload a file to your personal library, then share it with any registered user.
+        </p>
+
+        <form
+          method="post"
+          action="{{ url_for('upload_file') }}"
+          enctype="multipart/form-data"
+          aria-labelledby="upload-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="form-group-item">
+            <label for="file" class="form-label fw-medium">
+              Choose File <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <span id="file-hint" class="field-hint">
+              Maximum size: {{ max_size_label }}. Allowed extensions: {{ allowed_extensions | join(', ') }}.
+            </span>
+            <input
+              type="file"
+              id="file"
+              name="file"
+              class="form-control{% if upload_error %} is-invalid{% endif %}"
+              required
+              accept=".{{ allowed_extensions | join(',.') }}"
+              aria-describedby="file-hint{% if upload_error %} file-error{% endif %}"
+              {% if upload_error %}aria-invalid="true"{% endif %}
+              data-error="file-error"
+            >
+            <div id="file-error" class="error-msg{% if upload_error %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ upload_error or "Please choose a valid file to upload." }}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Upload File</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 id="shared-with-me-heading" class="h4 mb-0">Files Shared With Me</h2>
+          <span class="badge text-bg-primary">{{ shared_with_me | length }} shared</span>
+        </div>
+
+        {% if shared_with_me %}
+          <div tabindex="0" role="region" aria-labelledby="shared-with-me-heading" class="table-wrapper">
+            <table class="table table-hover align-middle mb-0 shared-table">
+              <caption class="visually-hidden">Files shared with {{ g.user.username }}</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">File Name</th>
+                  <th scope="col">Shared By</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Shared Date</th>
+                  <th scope="col">Download</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in shared_with_me %}
+                  <tr>
+                    <th scope="row" class="fw-medium text-break">{{ item.original_filename }}</th>
+                    <td>{{ item.owner_username }}</td>
+                    <td>{{ item.size_bytes | filesize }}</td>
+                    <td>{{ item.shared_at }}</td>
+                    <td>
+                      <a
+                        href="{{ url_for('download_file', file_id=item.id) }}"
+                        class="btn btn-sm btn-outline-primary"
+                      >Download</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 bg-light rounded border">
+            <p class="text-secondary mb-0">No files have been shared with you yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 id="my-files-heading" class="h4 mb-0">My Uploaded Files</h2>
+          <span class="badge text-bg-secondary">{{ my_files | length }} uploaded</span>
+        </div>
+
+        {% if share_error %}
+          <div class="alert alert-danger" role="alert">
+            <span role="img" aria-label="Error">&#9888;</span> {{ share_error }}
+          </div>
+        {% endif %}
+
+        {% if other_users %}
+          <datalist id="registered-users-list">
+            {% for uname in other_users %}
+              <option value="{{ uname }}"></option>
+            {% endfor %}
+          </datalist>
+        {% endif %}
+
+        {% if my_files %}
+          <div tabindex="0" role="region" aria-labelledby="my-files-heading" class="table-wrapper">
+            <table class="table table-hover align-middle mb-0 my-files-table">
+              <caption class="visually-hidden">Files uploaded by {{ g.user.username }}</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">File Name</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Uploaded</th>
+                  <th scope="col">Shared With</th>
+                  <th scope="col">Share With User</th>
+                  <th scope="col">Download</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in my_files %}
+                  {% set recipients = shares_by_file.get(item.id, []) %}
+                  <tr>
+                    <th scope="row" class="fw-medium text-break">{{ item.original_filename }}</th>
+                    <td>{{ item.size_bytes | filesize }}</td>
+                    <td>{{ item.uploaded_at }}</td>
+                    <td>
+                      {% if recipients %}
+                        {% for recipient_name in recipients %}
+                          <span class="badge text-bg-info me-1 mb-1">{{ recipient_name }}</span>
+                        {% endfor %}
+                      {% else %}
+                        <span class="text-secondary small">Private</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      <form
+                        method="post"
+                        action="{{ url_for('share_file', file_id=item.id) }}"
+                        class="d-flex gap-2 align-items-center"
+                        aria-label="Share {{ item.original_filename }}"
+                      >
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <label for="recipient-{{ item.id }}" class="visually-hidden">
+                          Recipient username or email for {{ item.original_filename }}
+                        </label>
+                        <input
+                          type="text"
+                          id="recipient-{{ item.id }}"
+                          name="recipient"
+                          class="form-control form-control-sm share-input{% if share_file_id == item.id and share_error %} is-invalid{% endif %}"
+                          {% if other_users %}list="registered-users-list"{% endif %}
+                          placeholder="Username or email"
+                          required
+                          autocorrect="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                        >
+                        <button type="submit" class="btn btn-sm btn-primary">Share</button>
+                      </form>
+                    </td>
+                    <td>
+                      <a
+                        href="{{ url_for('download_file', file_id=item.id) }}"
+                        class="btn btn-sm btn-outline-secondary"
+                      >Download</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 bg-light rounded border">
+            <p class="text-secondary mb-0">You have not uploaded any files yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

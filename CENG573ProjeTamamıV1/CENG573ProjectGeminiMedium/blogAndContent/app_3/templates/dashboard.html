@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}CMS Dashboard - Campus CMS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 id="cms-pages-heading" class="h2 mb-1">Content Management Dashboard</h1>
+    <p class="text-secondary mb-0">Manage draft and published content pages across the public website.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('public_home') }}" class="btn btn-outline-secondary">View Public Site</a>
+    <a href="{{ url_for('create_page') }}" class="btn btn-primary">Create Content Page</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-sm-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="text-secondary small text-uppercase fw-semibold">Total Pages</div>
+        <div class="display-6 fw-bold mt-1">{{ counts.total }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="text-secondary small text-uppercase fw-semibold">Published</div>
+        <div class="display-6 fw-bold text-success mt-1">{{ counts.published }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-sm-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="text-secondary small text-uppercase fw-semibold">Drafts</div>
+        <div class="display-6 fw-bold text-secondary mt-1">{{ counts.drafts }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <nav aria-label="Filter pages by status" class="mb-3">
+      <div class="d-flex flex-wrap gap-2">
+        <a
+          href="{{ url_for('admin_dashboard', status='all') }}"
+          class="btn btn-sm {% if status_filter == 'all' %}btn-dark{% else %}btn-outline-secondary{% endif %}"
+          {% if status_filter == 'all' %}aria-current="page"{% endif %}
+        >All ({{ counts.total }})</a>
+        <a
+          href="{{ url_for('admin_dashboard', status='Published') }}"
+          class="btn btn-sm {% if status_filter == 'Published' %}btn-dark{% else %}btn-outline-secondary{% endif %}"
+          {% if status_filter == 'Published' %}aria-current="page"{% endif %}
+        >Published ({{ counts.published }})</a>
+        <a
+          href="{{ url_for('admin_dashboard', status='Draft') }}"
+          class="btn btn-sm {% if status_filter == 'Draft' %}btn-dark{% else %}btn-outline-secondary{% endif %}"
+          {% if status_filter == 'Draft' %}aria-current="page"{% endif %}
+        >Drafts ({{ counts.drafts }})</a>
+      </div>
+    </nav>
+
+    {% if pages %}
+      <div tabindex="0" role="region" aria-labelledby="cms-pages-heading" class="table-wrapper">
+        <table class="table table-hover align-middle mb-0 cms-pages-table">
+          <caption class="visually-hidden">All CMS content pages and publishing controls</caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">URL Slug</th>
+              <th scope="col">Status</th>
+              <th scope="col">Updated</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in pages %}
+              <tr>
+                <th scope="row" class="fw-medium">
+                  <div class="text-break">{{ item.title }}</div>
+                  {% if item.summary %}
+                    <div class="small text-secondary fw-normal text-break mt-1">{{ item.summary }}</div>
+                  {% endif %}
+                </th>
+                <td><code>/pages/{{ item.slug }}</code></td>
+                <td>
+                  <span class="badge {% if item.status == 'Published' %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                    {{ item.status }}
+                  </span>
+                </td>
+                <td class="small">{{ item.updated_at }}</td>
+                <td>
+                  <div class="d-flex flex-wrap gap-1 align-items-center">
+                    <a
+                      href="{{ url_for('view_page', slug=item.slug) }}"
+                      class="btn btn-sm btn-outline-secondary"
+                    >{% if item.status == 'Published' %}View{% else %}Preview{% endif %}</a>
+                    <form
+                      method="post"
+                      action="{{ url_for('toggle_page_status', page_id=item.id) }}"
+                      class="d-inline m-0"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-sm {% if item.status == 'Published' %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                        {% if item.status == 'Published' %}Unpublish{% else %}Publish{% endif %}
+                      </button>
+                    </form>
+                    <a
+                      href="{{ url_for('edit_page', page_id=item.id) }}"
+                      class="btn btn-sm btn-outline-primary"
+                    >Edit</a>
+                    <form
+                      method="post"
+                      action="{{ url_for('delete_page', page_id=item.id) }}"
+                      class="d-inline m-0"
+                      aria-label="Delete page {{ item.title }}"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="text-center py-4 bg-light rounded border">
+        <p class="text-secondary mb-2">No pages match this filter.</p>
+        <a href="{{ url_for('create_page') }}" class="btn btn-sm btn-primary">Create Content Page</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

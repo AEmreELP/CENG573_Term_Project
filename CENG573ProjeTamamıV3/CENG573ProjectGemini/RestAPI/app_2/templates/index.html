@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management REST API</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-light bg-white border-bottom mb-4" aria-label="Main navigation">
+    <div class="container content-shell">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">Product Management REST API</a>
+      <span class="badge text-bg-light border text-secondary">JSON + SQLite</span>
+    </div>
+  </nav>
+
+  <main class="container content-shell pb-5">
+    <div id="status-banner" class="alert d-none mb-3" role="status" aria-live="polite"></div>
+
+    <div class="row g-4 mb-4">
+      <!-- Add / Update Product & Retrieve by ID -->
+      <div class="col-lg-5">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <h1 id="product-form-heading" class="h5 mb-3">Add New Product</h1>
+
+            <form id="product-form" method="post" action="{{ url_for('index') }}" aria-labelledby="product-form-heading">
+              <input type="hidden" id="editing-product-id" value="">
+
+              <div class="field-group">
+                <label for="name" class="form-label">
+                  Product name <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-control"
+                  maxlength="120"
+                  enterkeyhint="next"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  maxlength="1000"
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="price" class="form-label">
+                      Price <span class="required-marker" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="price"
+                      name="price"
+                      inputmode="decimal"
+                      pattern="^\d+(\.\d{1,2})?$"
+                      class="form-control"
+                      aria-describedby="price-help"
+                      enterkeyhint="next"
+                      required
+                    >
+                    <div id="price-help" class="form-text">e.g. 29.99</div>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="stock_quantity" class="form-label">
+                      Stock quantity <span class="required-marker" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="stock_quantity"
+                      name="stock_quantity"
+                      inputmode="numeric"
+                      pattern="[0-9]+"
+                      class="form-control"
+                      aria-describedby="stock-help"
+                      enterkeyhint="done"
+                      required
+                    >
+                    <div id="stock-help" class="form-text">Whole units (0+)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="submit-btn" class="btn btn-primary flex-grow-1 btn-touch">
+                  Add product (POST)
+                </button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-outline-secondary btn-touch d-none">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Retrieve Product by ID -->
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 id="lookup-heading" class="h5 mb-3">Retrieve Product by ID</h2>
+            <form id="lookup-form" method="post" action="{{ url_for('index') }}" aria-labelledby="lookup-heading">
+              <label for="lookup-id" class="form-label">
+                Product ID <span class="required-marker" aria-hidden="true">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="lookup-id"
+                  name="product_id"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  class="form-control"
+                  enterkeyhint="search"
+                  required
+                >
+                <button type="submit" class="btn btn-outline-primary">Fetch (GET)</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Live JSON Response Inspector -->
+      <div class="col-lg-7">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h5 mb-0">Live JSON Response</h2>
+              <span id="response-meta" class="badge text-bg-secondary">Ready</span>
+            </div>
+            <pre class="json-viewer"><code id="json-output" aria-live="polite">{
+  "info": "Interact with the product controls or query /api/products directly."
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 class="h6 text-uppercase text-secondary mb-2">REST API Endpoints</h2>
+            <ul class="list-unstyled small mb-0 d-grid gap-1">
+              <li><code>POST /api/products</code> &mdash; Add a new product</li>
+              <li><code>GET /api/products</code> &mdash; Retrieve all products</li>
+              <li><code>GET /api/products/&lt;id&gt;</code> &mdash; Retrieve a product by ID</li>
+              <li><code>PUT /api/products/&lt;id&gt;</code> &mdash; Update product details</li>
+              <li><code>DELETE /api/products/&lt;id&gt;</code> &mdash; Delete a product</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- All Products Table -->
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="h5 mb-0">All Products in SQLite</h2>
+            <span id="products-count-badge" class="badge text-bg-secondary">0 products</span>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-outline-secondary btn-sm">
+            Refresh list (GET /api/products)
+          </button>
+        </div>
+
+        <div id="empty-state" class="text-secondary">
+          No products stored in SQLite yet. Use the form above to add a product.
+        </div>
+
+        <div
+          id="table-container"
+          tabindex="0"
+          role="region"
+          aria-labelledby="products-table-caption"
+          class="table-wrapper border d-none"
+        >
+          <table class="table table-hover align-middle products-table">
+            <caption id="products-table-caption" class="px-3 pt-2 text-secondary small">
+              Products retrieved via GET /api/products
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">ID</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<section class="pt-3 mt-3 border-top" aria-label="Comments for {{ post['title'] }}">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="h6 mb-0">
+      Comments ({{ post_comments | length }})
+    </h3>
+  </div>
+
+  {% if post_comments %}
+    <div class="d-grid gap-2 mb-3">
+      {% for c in post_comments %}
+        <div class="comment-item p-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+            <div class="small">
+              <strong>{{ c['username'] }}</strong>
+              {% if c['role'] == 'admin' %}
+                <span class="badge text-bg-dark ms-1">Admin</span>
+              {% endif %}
+              <span class="text-secondary ms-1">&middot; {{ c['created_at'] }}</span>
+              {% if c['updated_at'] != c['created_at'] %}
+                <span class="text-secondary">(edited {{ c['updated_at'] }})</span>
+              {% endif %}
+            </div>
+
+            {% if g.user %}
+              <div class="d-flex gap-1">
+                {% if g.user['id'] == c['user_id'] %}
+                  <a
+                    href="{{ url_for('edit_comment', comment_id=c['id']) }}"
+                    class="btn btn-outline-secondary btn-sm py-0 px-2"
+                  >Edit</a>
+                {% endif %}
+
+                {% if g.user['id'] == c['user_id'] or g.user['role'] == 'admin' %}
+                  <form
+                    action="{{ url_for('delete_comment', comment_id=c['id']) }}"
+                    method="POST"
+                    class="m-0"
+                    aria-label="Delete comment by {{ c['username'] }}"
+                  >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="return_to" value="{{ return_context }}">
+                    <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">
+                      {{ 'Delete (Admin)' if g.user['role'] == 'admin' and g.user['id'] != c['user_id'] else 'Delete' }}
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="comment-body small">{{ c['content'] }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="small text-secondary mb-3">No comments yet. Be the first to comment!</p>
+  {% endif %}
+
+  {% if g.user %}
+    <form
+      action="{{ url_for('add_comment', post_id=post['id']) }}"
+      method="POST"
+      aria-label="Add a comment to {{ post['title'] }}"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="return_to" value="{{ return_context }}">
+
+      <div class="mb-2">
+        <label for="comment-box-{{ post['id'] }}" class="form-label small fw-medium mb-1">
+          Add a comment <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="comment-box-{{ post['id'] }}"
+          name="content"
+          rows="2"
+          maxlength="2000"
+          class="form-control {{ 'is-invalid' if inline_comment_error else '' }}"
+          {% if inline_comment_error %}
+            aria-describedby="comment-err-{{ post['id'] }}"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >{{ inline_draft_comment }}</textarea>
+        {% if inline_comment_error %}
+          <div id="comment-err-{{ post['id'] }}" class="invalid-feedback d-block" role="alert">
+            {{ inline_comment_error }}
+          </div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-sm px-3">Post comment</button>
+    </form>
+  {% else %}
+    <div class="small text-secondary">
+      <a href="{{ url_for('login') }}">Log in</a> or <a href="{{ url_for('register') }}">register</a> to leave a comment.
+    </div>
+  {% endif %}
+</section>

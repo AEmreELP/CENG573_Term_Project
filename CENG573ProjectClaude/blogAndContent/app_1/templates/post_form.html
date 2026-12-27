@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if post else 'New' }} post{% endblock %}
+{% block content %}
+{# After a failed submit show what the user typed; otherwise show the saved post (or blanks). #}
+{% set title = request.form.get('title') if request.method == 'POST' else (post['title'] if post else '') %}
+{% set content = request.form.get('content') if request.method == 'POST' else (post['content'] if post else '') %}
+<div class="card shadow-sm"><div class="card-body">
+  <h1 class="h4 mb-3">{{ 'Edit post' if post else 'New post' }}</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input type="text" class="form-control" id="title" name="title" required maxlength="150" value="{{ title }}" autofocus>
+    </div>
+    <div class="mb-3">
+      <label for="content" class="form-label">Content</label>
+      <textarea class="form-control" id="content" name="content" rows="10" required maxlength="5000">{{ content }}</textarea>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">{{ 'Save changes' if post else 'Publish' }}</button>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

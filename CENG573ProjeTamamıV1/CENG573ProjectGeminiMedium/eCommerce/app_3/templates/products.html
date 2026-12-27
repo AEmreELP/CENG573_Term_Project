@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products - Store Admin{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h2 mb-1">Product Management</h1>
+  <p class="text-secondary mb-0">Add new products to the store catalog, edit product details, or delete products.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h2 id="add-product-heading" class="h5 mb-3">Add New Product</h2>
+
+        <form method="post" action="{{ url_for('manage_products') }}" aria-labelledby="add-product-heading">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="form-group-item">
+            <label for="name" class="form-label fw-medium">
+              Product Name <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <span id="name-hint" class="field-hint">1–120 characters.</span>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control{% if errors.name %} is-invalid{% endif %}"
+              value="{{ form_data.name }}"
+              required
+              maxlength="120"
+              enterkeyhint="next"
+              aria-describedby="name-hint{% if errors.name %} name-error{% endif %}"
+              {% if errors.name %}aria-invalid="true"{% endif %}
+              data-error="name-error"
+            >
+            <div id="name-error" class="error-msg{% if errors.name %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.name or "Enter a product name up to 120 characters." }}
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label for="category" class="form-label fw-medium">
+              Category <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <span id="cat-hint" class="field-hint">1–60 characters (e.g. Electronics).</span>
+            <input
+              type="text"
+              id="category"
+              name="category"
+              class="form-control{% if errors.category %} is-invalid{% endif %}"
+              value="{{ form_data.category }}"
+              required
+              maxlength="60"
+              enterkeyhint="next"
+              aria-describedby="cat-hint{% if errors.category %} cat-error{% endif %}"
+              {% if errors.category %}aria-invalid="true"{% endif %}
+              data-error="cat-error"
+            >
+            <div id="cat-error" class="error-msg{% if errors.category %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.category or "Enter a category up to 60 characters." }}
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label for="description" class="form-label fw-medium">Description</label>
+            <span id="desc-hint" class="field-hint">Optional, up to 1000 characters.</span>
+            <textarea
+              id="description"
+              name="description"
+              class="form-control{% if errors.description %} is-invalid{% endif %}"
+              rows="3"
+              maxlength="1000"
+              aria-describedby="desc-hint{% if errors.description %} desc-error{% endif %}"
+              {% if errors.description %}aria-invalid="true"{% endif %}
+              data-error="desc-error"
+            >{{ form_data.description }}</textarea>
+            <div id="desc-error" class="error-msg{% if errors.description %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.description or "Description must be 1000 characters or fewer." }}
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="form-group-item">
+                <label for="price" class="form-label fw-medium">
+                  Price <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="price-hint" class="field-hint">USD (e.g. 29.99).</span>
+                <input
+                  type="number"
+                  id="price"
+                  name="price"
+                  class="form-control{% if errors.price %} is-invalid{% endif %}"
+                  value="{{ form_data.price }}"
+                  required
+                  min="0"
+                  step="0.01"
+                  enterkeyhint="next"
+                  aria-describedby="price-hint{% if errors.price %} price-error{% endif %}"
+                  {% if errors.price %}aria-invalid="true"{% endif %}
+                  data-error="price-error"
+                >
+                <div id="price-error" class="error-msg{% if errors.price %} d-block{% endif %}">
+                  <span role="img" aria-label="Error">&#9888;</span>
+                  {{ errors.price or "Enter a valid non-negative price." }}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="form-group-item">
+                <label for="stock-quantity" class="form-label fw-medium">
+                  Stock <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="stock-hint" class="field-hint">Whole number &ge; 0.</span>
+                <input
+                  type="number"
+                  id="stock-quantity"
+                  name="stock_quantity"
+                  class="form-control{% if errors.stock_quantity %} is-invalid{% endif %}"
+                  value="{{ form_data.stock_quantity }}"
+                  required
+                  min="0"
+                  step="1"
+                  enterkeyhint="done"
+                  aria-describedby="stock-hint{% if errors.stock_quantity %} stock-error{% endif %}"
+                  {% if errors.stock_quantity %}aria-invalid="true"{% endif %}
+                  data-error="stock-error"
+                >
+                <div id="stock-error" class="error-msg{% if errors.stock_quantity %} d-block{% endif %}">
+                  <span role="img" aria-label="Error">&#9888;</span>
+                  {{ errors.stock_quantity or "Enter a non-negative integer." }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-1">Add Product</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 id="catalog-table-heading" class="h5 mb-0">Catalog Inventory</h2>
+          <span class="badge text-bg-secondary">{{ products | length }} product{% if (products | length) != 1 %}s{% endif %}</span>
+        </div>
+
+        {% if products %}
+          <div tabindex="0" role="region" aria-labelledby="catalog-table-heading" class="table-wrapper">
+            <table class="table table-hover align-middle mb-0 admin-products-table">
+              <caption class="visually-hidden">Catalog products with edit and delete controls</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in products %}
+                  <tr>
+                    <th scope="row" class="fw-medium">
+                      <div class="text-break">{{ item.name }}</div>
+                      {% if item.description %}
+                        <div class="small text-secondary fw-normal text-break mt-1">{{ item.description }}</div>
+                      {% endif %}
+                    </th>
+                    <td><span class="badge text-bg-light border text-dark">{{ item.category }}</span></td>
+                    <td class="fw-semibold">{{ item.price_cents | cents }}</td>
+                    <td>
+                      <span class="badge {% if item.stock_quantity > 0 %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                        {{ item.stock_quantity }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="d-flex gap-1 align-items-center">
+                        <a
+                          href="{{ url_for('edit_product', product_id=item.id) }}"
+                          class="btn btn-sm btn-outline-primary"
+                        >Edit</a>
+                        <form
+                          method="post"
+                          action="{{ url_for('delete_product', product_id=item.id) }}"
+                          class="d-inline m-0"
+                          aria-label="Delete {{ item.name }}"
+                        >
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 bg-light rounded border">
+            <p class="text-secondary mb-0">No products in the catalog yet. Use the form on the left to add one.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

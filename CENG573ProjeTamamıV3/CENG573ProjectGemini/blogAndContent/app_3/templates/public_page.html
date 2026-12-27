@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page['title'] }} - Campus CMS{% endblock %}
+
+{% block content %}
+<div class="reading-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <a href="{{ url_for('public_home') }}" class="btn btn-outline-secondary btn-sm">&larr; All Published Pages</a>
+    {% if g.admin %}
+      <a href="{{ url_for('edit_page', page_id=page['id']) }}" class="btn btn-outline-dark btn-sm">
+        Edit in CMS
+      </a>
+    {% endif %}
+  </div>
+
+  {% if is_draft_preview %}
+    <div class="alert alert-warning mb-3" role="status">
+      <strong>Draft Preview:</strong> This page is currently saved as a <strong>draft</strong> and is hidden from public visitors.
+    </div>
+  {% endif %}
+
+  <article class="card page-card shadow-sm bg-white">
+    <div class="card-body p-4">
+      <h1 class="h2 mb-2">{{ page['title'] }}</h1>
+
+      <div class="small text-secondary pb-3 mb-4 border-bottom">
+        {% if page['status'] == 'published' %}
+          Published {{ page['published_at'] or page['updated_at'] }}
+        {% else %}
+          Draft &middot; Last saved {{ page['updated_at'] }}
+        {% endif %}
+        &middot; Author: <strong>{{ page['author_username'] }}</strong>
+      </div>
+
+      {% if page['summary'] %}
+        <p class="lead fs-6 text-secondary mb-4">{{ page['summary'] }}</p>
+      {% endif %}
+
+      <div class="page-content">{{ page['content'] }}</div>
+    </div>
+  </article>
+</div>
+{% endblock %}

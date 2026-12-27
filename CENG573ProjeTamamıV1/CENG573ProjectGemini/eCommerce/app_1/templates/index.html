@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Online Product Catalog{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 mb-1">Browse Products</h1>
+  <p class="text-secondary mb-0">Explore items across categories or search by product name and description.</p>
+</div>
+
+{% if validation_errors %}
+  {% for err in validation_errors %}
+    <div class="alert alert-danger mb-3" role="alert">{{ err }}</div>
+  {% endfor %}
+{% endif %}
+
+<!-- Search and Category Filter -->
+<section class="card panel-card shadow-sm bg-white mb-4">
+  <div class="card-body p-4">
+    <search>
+      <form action="{{ url_for('catalog') }}" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label for="q" class="form-label">Search products</label>
+          <input
+            type="search"
+            id="q"
+            name="q"
+            value="{{ search_query }}"
+            class="form-control"
+            maxlength="100"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-describedby="search-help"
+          >
+          <div id="search-help" class="form-text">Matches product names and descriptions.</div>
+        </div>
+
+        <div class="col-md-4">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" name="category" class="form-select" aria-describedby="category-help">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>
+                {{ cat }}
+              </option>
+            {% endfor %}
+          </select>
+          <div id="category-help" class="form-text">Filter results by product category.</div>
+        </div>
+
+        <div class="col-md-2 d-grid">
+          <button type="submit" class="btn btn-primary btn-touch">Apply</button>
+          <div class="form-text invisible" aria-hidden="true">Spacer</div>
+        </div>
+      </form>
+    </search>
+
+    <!-- Quick category filter links -->
+    <nav aria-label="Category shortcuts" class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top">
+      <span class="small text-secondary me-1">Quick filter:</span>
+      <a
+        href="{{ url_for('catalog', q=search_query) if search_query else url_for('catalog') }}"
+        class="btn btn-sm {{ 'btn-dark' if not selected_category else 'btn-outline-secondary' }}"
+        {% if not selected_category %}aria-current="page"{% endif %}
+      >All</a>
+      {% for cat in categories %}
+        <a
+          href="{{ url_for('catalog', category=cat, q=search_query) if search_query else url_for('catalog', category=cat) }}"
+          class="btn btn-sm {{ 'btn-dark' if selected_category == cat else 'btn-outline-secondary' }}"
+          {% if selected_category == cat %}aria-current="page"{% endif %}
+        >{{ cat }}</a>
+      {% endfor %}
+
+      {% if search_query or selected_category %}
+        <a href="{{ url_for('catalog') }}" class="btn btn-link btn-sm ms-auto">Clear filters</a>
+      {% endif %}
+    </nav>
+  </div>
+</section>
+
+<!-- Results Summary -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h2 class="h5 mb-0">
+    {% if selected_category and search_query %}
+      {{ selected_category }} matching "{{ search_query }}"
+    {% elif selected_category %}
+      {{ selected_category }}
+    {% elif search_query %}
+      Search results for "{{ search_query }}"
+    {% else %}
+      All Catalog Products
+    {% endif %}
+  </h2>
+  <span class="badge text-bg-secondary">
+    {{ products | length }} product{{ '' if products | length == 1 else 's' }}
+  </span>
+</div>
+
+<!-- Product Grid -->
+{% if products %}
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    {% for product in products %}
+      <div class="col">
+        <article class="card product-card shadow-sm bg-white h-100 d-flex flex-column">
+          <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="text-decoration-none">
+            <img
+              src="{{ url_for('static', filename='images/' ~ product['image_filename']) }}"
+              alt="{{ product['name'] }}"
+              width="480"
+              height="320"
+              class="product-thumb"
+              {% if loop.index == 1 %}
+                fetchpriority="high"
+              {% elif loop.index > 3 %}
+                loading="lazy"
+              {% endif %}
+            >
+          </a>
+          <div class="card-body d-flex flex-column p-4">
+            <div class="mb-2">
+              <span class="badge text-bg-light border text-secondary">{{ product['category'] }}</span>
+            </div>
+            <h3 class="h5 mb-2">
+              <a
+                href="{{ url_for('product_detail', product_id=product['id']) }}"
+                class="text-dark text-decoration-none"
+              >{{ product['name'] }}</a>
+            </h3>
+            <p class="text-secondary small flex-grow-1 mb-3">{{ product['description'] }}</p>
+
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="price-tag">{{ format_price(product['price']) }}</span>
+              <a
+                href="{{ url_for('product_detail', product_id=product['id']) }}"
+                class="btn btn-outline-primary btn-sm"
+              >View details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card panel-card shadow-sm bg-white">
+    <div class="card-body p-4 text-center">
+      <p class="mb-3">No products matched your current search or category filter.</p>
+      <a href="{{ url_for('catalog') }}" class="btn btn-primary btn-touch">Show all products</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Campus Store{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 id="orders-heading" class="h2 mb-1">Placed Orders</h1>
+    <p class="text-secondary mb-0">Orders stored in SQLite via simulated checkout.</p>
+  </div>
+  <a href="{{ url_for('shop') }}" class="btn btn-primary">Shop Products</a>
+</div>
+
+{% if orders %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+      <div tabindex="0" role="region" aria-labelledby="orders-heading" class="table-wrapper">
+        <table class="table table-hover align-middle mb-0 orders-table">
+          <caption class="visually-hidden">All orders recorded in SQLite</caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Units</th>
+              <th scope="col">Payment</th>
+              <th scope="col">Total</th>
+              <th scope="col">Placed</th>
+              <th scope="col">Receipt</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+              <tr>
+                <th scope="row" class="fw-semibold">#{{ order.id }}</th>
+                <td>
+                  <div class="fw-medium">{{ order.customer_name }}</div>
+                  <div class="small text-secondary">{{ order.customer_email }}</div>
+                </td>
+                <td>{{ order.total_units }}</td>
+                <td><span class="badge text-bg-light border text-dark">{{ order.payment_method }}</span></td>
+                <td class="fw-bold text-primary">{{ order.total_cents | cents }}</td>
+                <td class="small">{{ order.created_at }}</td>
+                <td>
+                  <a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn btn-sm btn-outline-primary">
+                    View Order
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body text-center py-5">
+      <h2 class="h5 mb-2">No orders have been placed yet</h2>
+      <p class="text-secondary mb-3">Add products to your cart and complete simulated checkout to create an order.</p>
+      <a href="{{ url_for('shop') }}" class="btn btn-primary">Browse Products</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

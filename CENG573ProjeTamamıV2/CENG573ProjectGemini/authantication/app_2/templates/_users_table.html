@@ -1,0 +1,42 @@
+<div tabindex="0" role="region" aria-labelledby="users-table-caption" class="table-wrapper border">
+  <table class="table table-hover align-middle users-table">
+    <caption id="users-table-caption" class="px-3 pt-2 text-secondary small">
+      All registered users ({{ users | length }} total)
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Username</th>
+        <th scope="col">ID</th>
+        <th scope="col">Email</th>
+        <th scope="col">Role</th>
+        <th scope="col">Registered</th>
+        <th scope="col">Profile</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <th scope="row">
+            {{ u['username'] }}
+            {% if u['id'] == g.user['id'] %}
+              <span class="badge text-bg-light border ms-1">You</span>
+            {% endif %}
+          </th>
+          <td>{{ u['id'] }}</td>
+          <td>{{ u['email'] }}</td>
+          <td>
+            <span class="badge {{ 'text-bg-primary' if u['role'] == 'admin' else 'text-bg-secondary' }}">
+              {{ role_label(u['role']) }}
+            </span>
+          </td>
+          <td>{{ u['created_at'] }}</td>
+          <td>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('view_user_profile', user_id=u['id']) }}">
+              View profile
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

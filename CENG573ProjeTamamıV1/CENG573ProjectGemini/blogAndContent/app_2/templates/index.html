@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Community Blog &amp; Comments{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Blog Posts &amp; Discussions</h1>
+    <p class="text-secondary mb-0">Read articles and join the discussion below each post.</p>
+  </div>
+  {% if g.user %}
+    <a href="{{ url_for('create_post') }}" class="btn btn-primary btn-touch">Write a Post</a>
+  {% endif %}
+</div>
+
+<div class="d-grid gap-4">
+  {% for post in posts %}
+    <article id="post-{{ post['id'] }}" class="card post-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-1">
+          <a
+            href="{{ url_for('view_post', post_id=post['id']) }}"
+            class="text-dark text-decoration-none"
+          >{{ post['title'] }}</a>
+        </h2>
+
+        <div class="small text-secondary mb-3">
+          By <strong>{{ post['author_username'] }}</strong>
+          &middot; Published <time>{{ post['published_at'] }}</time>
+        </div>
+
+        <div class="post-body mb-2">{{ post['content'] }}</div>
+
+        {% with
+          post_comments = comments_by_post.get(post['id'], []),
+          return_context = 'home',
+          inline_comment_error = None,
+          inline_draft_comment = ''
+        %}
+          {% include "_comments_block.html" %}
+        {% endwith %}
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

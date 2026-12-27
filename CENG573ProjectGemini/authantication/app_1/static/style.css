@@ -1,0 +1,66 @@
+body {
+  background-color: #f6f8fb;
+  color: #1f2328;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.auth-card {
+  max-width: 27.5rem;
+  margin-inline: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+}
+
+.welcome-card {
+  max-width: 34rem;
+  margin-inline: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+}
+
+.field-group {
+  margin-block-end: 1.25rem;
+}
+
+.field-group .form-label {
+  display: inline-block;
+  font-weight: 500;
+  margin-block-end: 0.25rem;
+}
+
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  border-color: #767676;
+}
+
+.btn-touch,
+.input-group .btn {
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  .form-control,
+  .btn-touch,
+  .input-group .btn {
+    min-height: 52px;
+  }
+}
+
+.form-control:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:user-invalid {
+  border-color: #dc3545;
+}
+
+.required-marker {
+  color: #b02a37;
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}My Files{% endblock %}
+{% block col %}col-lg-11{% endblock %}
+{% block content %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h1 class="h5 mb-3">Upload a file</h1>
+    <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="row g-2">
+      <div class="col-sm-9"><input type="file" class="form-control" name="file" required></div>
+      <div class="col-sm-3 d-grid"><button type="submit" class="btn btn-primary">Upload</button></div>
+    </form>
+    <div class="form-text">Maximum size 10 MB.</div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h2 class="h5 mb-3">My files</h2>
+    {% if my_files %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Name</th><th>Size</th><th>Uploaded</th><th>Shared with</th><th>Share with user</th><th></th></tr></thead>
+        <tbody>
+          {% for f in my_files %}
+          <tr>
+            <td class="text-break">{{ f['original_name'] }}</td>
+            <td>{{ f['size'] | human_size }}</td>
+            <td>{{ f['uploaded_at'] }}</td>
+            <td>{{ shared_with.get(f['id'], []) | join(', ') or '-' }}</td>
+            <td>
+              <form method="post" action="{{ url_for('share', file_id=f['id']) }}" class="d-flex gap-1">
+                <input type="text" name="username" class="form-control form-control-sm" placeholder="username" required>
+                <button type="submit" class="btn btn-sm btn-success">Share</button>
+              </form>
+            </td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('download', file_id=f['id']) }}">Download</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">You haven't uploaded any files yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Shared with me</h2>
+    {% if shared_to_me %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead><tr><th>Name</th><th>Size</th><th>From</th><th>Shared on</th><th></th></tr></thead>
+        <tbody>
+          {% for f in shared_to_me %}
+          <tr>
+            <td class="text-break">{{ f['original_name'] }}</td>
+            <td>{{ f['size'] | human_size }}</td>
+            <td>{{ f['owner'] }}</td>
+            <td>{{ f['shared_at'] }}</td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('download', file_id=f['id']) }}">Download</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No files have been shared with you yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

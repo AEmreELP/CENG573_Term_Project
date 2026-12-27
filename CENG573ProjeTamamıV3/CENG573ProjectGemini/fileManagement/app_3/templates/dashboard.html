@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Personal File Manager{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Personal File Dashboard</h1>
+
+<div class="row g-4">
+  <!-- Left Sidebar: Folders & Upload -->
+  <div class="col-lg-4">
+    <section class="card panel-card shadow-sm bg-white mb-4">
+      <div class="card-body p-4">
+        <h2 class="h5 mb-3">Folders</h2>
+
+        <nav aria-label="Personal folders" class="list-group mb-4">
+          <a
+            href="{{ url_for('dashboard', folder='all') }}"
+            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{ 'active' if active_filter == 'all' else '' }}"
+            {% if active_filter == 'all' %}aria-current="page"{% endif %}
+          >
+            <span>All Personal Files</span>
+            <span class="badge {{ 'text-bg-light' if active_filter == 'all' else 'text-bg-secondary' }} rounded-pill">
+              {{ total_files }}
+            </span>
+          </a>
+
+          <a
+            href="{{ url_for('dashboard', folder='root') }}"
+            class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{ 'active' if active_filter == 'root' else '' }}"
+            {% if active_filter == 'root' %}aria-current="page"{% endif %}
+          >
+            <span>Root (Unfiled)</span>
+            <span class="badge {{ 'text-bg-light' if active_filter == 'root' else 'text-bg-secondary' }} rounded-pill">
+              {{ root_files }}
+            </span>
+          </a>
+
+          {% for fd in folders %}
+            {% set is_selected = (active_filter == (fd['id'] | string)) %}
+            <a
+              href="{{ url_for('dashboard', folder=fd['id']) }}"
+              class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{ 'active' if is_selected else '' }}"
+              {% if is_selected %}aria-current="page"{% endif %}
+            >
+              <span class="text-truncate me-2">{{ fd['name'] }}</span>
+              <span class="badge {{ 'text-bg-light' if is_selected else 'text-bg-secondary' }} rounded-pill">
+                {{ fd['file_count'] }}
+              </span>
+            </a>
+          {% endfor %}
+        </nav>
+
+        <h3 id="create-folder-heading" class="h6 mb-2">Create a New Folder</h3>
+        <form action="{{ url_for('create_folder') }}" method="POST" aria-labelledby="create-folder-heading">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="return_folder" value="{{ active_filter }}">
+
+          <div class="field-group">
+            <label for="folder-name" class="form-label">
+              Folder name <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="folder-name"
+              name="name"
+              maxlength="50"
+              class="form-control {{ 'is-invalid' if folder_error else '' }}"
+              enterkeyhint="done"
+              {% if folder_error %}
+                aria-describedby="folder-error"
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+            {% if folder_error %}
+              <div id="folder-error" class="invalid-feedback d-block" role="alert">{{ folder_error }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-outline-primary w-100 btn-touch">Create folder</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <h2 id="upload-file-heading" class="h5 mb-3">Upload a File</h2>
+
+        <form
+          action="{{ url_for('upload_file') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          aria-labelledby="upload-file-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="return_folder" value="{{ active_filter }}">
+
+          <div class="field-group">
+            <label for="file" class="form-label">
+              Choose file <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="file"
+              id="file"
+              name="file"
+              class="form-control {{ 'is-invalid' if upload_error else '' }}"
+              aria-describedby="file-help{{ ' file-error' if upload_error else '' }}"
+              {% if upload_error %}aria-invalid="true"{% endif %}
+              required
+            >
+            <div id="file-help" class="form-text">Non-empty files up to {{ max_upload_mb }} MB.</div>
+            {% if upload_error %}
+              <div id="file-error" class="invalid-feedback d-block" role="alert">{{ upload_error }}</div>
+            {% endif %}
+          </div>
+
+          <div class="field-group">
+            <label for="upload-folder" class="form-label">Destination folder</label>
+            <select id="upload-folder" name="folder_id" class="form-select">
+              <option value="root">Root (Unfiled)</option>
+              {% for fd in folders %}
+                <option
+                  value="{{ fd['id'] }}"
+                  {% if selected_folder and selected_folder['id'] == fd['id'] %}selected{% endif %}
+                >
+                  {{ fd['name'] }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-touch">Upload file</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Main Column: Files & Actions -->
+  <div class="col-lg-8">
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="h5 mb-0">{{ heading_label }}</h2>
+          <span class="badge text-bg-secondary">
+            {{ files | length }} file{{ '' if files | length == 1 else 's' }}
+          </span>
+        </div>
+
+        {% if files %}
+          <div class="d-grid gap-3">
+            {% for f in files %}
+              <article class="file-item p-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h3 class="h6 mb-1 fw-semibold">{{ f['original_name'] }}</h3>
+                    <div class="small text-secondary">
+                      <span class="badge text-bg-light border text-dark me-1">
+                        {{ f['folder_name'] or 'Root (Unfiled)' }}
+                      </span>
+                      <span title="{{ f['file_size'] }} bytes">{{ format_file_size(f['file_size']) }}</span>
+                      &middot; Uploaded {{ f['uploaded_at'] }}
+                    </div>
+                  </div>
+                  <a
+                    href="{{ url_for('download_file', file_id=f['id']) }}"
+                    class="btn btn-outline-primary btn-sm"
+                  >Download</a>
+                </div>
+
+                <div class="row g-2 align-items-center">
+                  <!-- Rename file -->
+                  <div class="col-md-5">
+                    <form
+                      action="{{ url_for('rename_file', file_id=f['id']) }}"
+                      method="POST"
+                      aria-label="Rename {{ f['original_name'] }}"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="return_folder" value="{{ active_filter }}">
+                      <label for="rename-{{ f['id'] }}" class="visually-hidden">
+                        New file name for {{ f['original_name'] }}
+                      </label>
+                      <div class="input-group input-group-sm">
+                        <input
+                          type="text"
+                          id="rename-{{ f['id'] }}"
+                          name="new_name"
+                          value="{{ f['original_name'] }}"
+                          maxlength="200"
+                          class="form-control action-input"
+                          required
+                        >
+                        <button type="submit" class="btn btn-outline-secondary btn-action">Rename</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- Move file between folders -->
+                  <div class="col-md-5">
+                    <form
+                      action="{{ url_for('move_file', file_id=f['id']) }}"
+                      method="POST"
+                      aria-label="Move {{ f['original_name'] }} to another folder"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="return_folder" value="{{ active_filter }}">
+                      <label for="move-{{ f['id'] }}" class="visually-hidden">
+                        Target folder for {{ f['original_name'] }}
+                      </label>
+                      <div class="input-group input-group-sm">
+                        <select
+                          id="move-{{ f['id'] }}"
+                          name="folder_id"
+                          class="form-select action-input"
+                        >
+                          <option value="root" {% if f['folder_id'] is none %}selected{% endif %}>
+                            Root (Unfiled)
+                          </option>
+                          {% for fd in folders %}
+                            <option
+                              value="{{ fd['id'] }}"
+                              {% if f['folder_id'] == fd['id'] %}selected{% endif %}
+                            >
+                              {{ fd['name'] }}
+                            </option>
+                          {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-outline-secondary btn-action">Move</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <!-- Delete file -->
+                  <div class="col-md-2 d-grid">
+                    <form
+                      action="{{ url_for('delete_file', file_id=f['id']) }}"
+                      method="POST"
+                      aria-label="Delete {{ f['original_name'] }}"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="return_folder" value="{{ active_filter }}">
+                      <button type="submit" class="btn btn-outline-danger btn-action w-100">Delete</button>
+                    </form>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-secondary mb-0">
+            No files found in this view. Upload a file or select another folder on the left.
+          </p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

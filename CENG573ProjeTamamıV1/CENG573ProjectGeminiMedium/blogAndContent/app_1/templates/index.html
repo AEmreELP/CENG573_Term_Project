@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Published Posts - Personal Blog{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h2 mb-1">Published Posts</h1>
+    <p class="text-secondary mb-0">Read recent entries or sign in to publish your own blog posts.</p>
+  </div>
+  {% if g.user %}
+    <a href="{{ url_for('create_post') }}" class="btn btn-primary">Write a Post</a>
+  {% else %}
+    <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Sign In to Write</a>
+  {% endif %}
+</div>
+
+{% if posts %}
+  <div class="d-flex flex-column gap-4">
+    {% for post in posts %}
+      <article class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-2">
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="text-dark text-decoration-none post-title-link">
+              {{ post.title }}
+            </a>
+          </h2>
+          <div class="small text-secondary mb-3">
+            By <span class="fw-medium text-dark">{{ post.author_username }}</span>
+            &middot; Published <time>{{ post.published_at }}</time>
+            {% if post.updated_at != post.published_at %}
+              &middot; Edited <time>{{ post.updated_at }}</time>
+            {% endif %}
+          </div>
+
+          <div class="post-content mb-3">{{ post.content }}</div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top">
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="btn btn-sm btn-outline-secondary">
+              Permalink
+            </a>
+            {% if g.user and g.user.id == post.author_id %}
+              <div class="d-flex gap-2 align-items-center">
+                <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-sm btn-outline-primary">
+                  Edit
+                </a>
+                <form
+                  method="post"
+                  action="{{ url_for('delete_post', post_id=post.id) }}"
+                  class="d-inline m-0"
+                  aria-label="Delete post {{ post.title }}"
+                >
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body text-center py-5">
+      <h2 class="h5 mb-2">No blog posts published yet</h2>
+      <p class="text-secondary mb-3">Be the first to write and publish a post.</p>
+      {% if g.user %}
+        <a href="{{ url_for('create_post') }}" class="btn btn-primary">Create First Post</a>
+      {% else %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Create an Account</a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

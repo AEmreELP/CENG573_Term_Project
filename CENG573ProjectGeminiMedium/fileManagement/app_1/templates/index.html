@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}File Upload Manager{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body p-4">
+    <h1 id="upload-heading" class="h4 mb-2">Upload a File</h1>
+    <p class="text-secondary mb-3">Select a file from your computer to store locally and add to the directory below.</p>
+
+    <form
+      method="post"
+      action="{{ url_for('upload_file') }}"
+      enctype="multipart/form-data"
+      aria-labelledby="upload-heading"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group-item">
+        <label for="file" class="form-label fw-medium">
+          Choose File <span class="text-danger" aria-hidden="true">*</span>
+        </label>
+        <span id="file-hint" class="field-hint">
+          Maximum size: {{ max_size_label }}. Allowed extensions: {{ allowed_extensions | join(', ') }}.
+        </span>
+        <input
+          type="file"
+          id="file"
+          name="file"
+          class="form-control{% if error %} is-invalid{% endif %}"
+          required
+          accept=".{{ allowed_extensions | join(',.') }}"
+          aria-describedby="file-hint{% if error %} file-error{% endif %}"
+          {% if error %}aria-invalid="true"{% endif %}
+          data-error="file-error"
+        >
+        <div id="file-error" class="error-msg{% if error %} d-block{% endif %}">
+          <span role="img" aria-label="Error">&#9888;</span>
+          {{ error or "Please select a valid file to upload." }}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Upload File</button>
+    </form>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 id="files-heading" class="h4 mb-0">Uploaded Files</h2>
+      <span class="badge text-bg-secondary">{{ files | length }} total</span>
+    </div>
+
+    {% if files %}
+      <div tabindex="0" role="region" aria-labelledby="files-heading" class="table-wrapper">
+        <table class="table table-hover align-middle mb-0 files-table">
+          <caption class="visually-hidden">Uploaded files with names, sizes, upload dates, and download links</caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col">File Name</th>
+              <th scope="col">Size</th>
+              <th scope="col">Upload Date</th>
+              <th scope="col">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in files %}
+              <tr>
+                <th scope="row" class="fw-medium text-break">{{ item.original_filename }}</th>
+                <td>{{ item.size_bytes | filesize }}</td>
+                <td>{{ item.uploaded_at }}</td>
+                <td>
+                  <a
+                    href="{{ url_for('download_file', file_id=item.id) }}"
+                    class="btn btn-sm btn-outline-primary"
+                  >Download</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="text-center py-4 bg-light rounded border">
+        <p class="text-secondary mb-0">No files have been uploaded yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

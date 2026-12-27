@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management REST API</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-light bg-white border-bottom mb-4" aria-label="Main navigation">
+    <div class="container content-shell">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">Product Management REST API</a>
+      <span class="badge text-bg-light border text-secondary">JSON + SQLite</span>
+    </div>
+  </nav>
+
+  <main class="container content-shell pb-5">
+    <div id="status-banner" class="alert d-none mb-3" role="status" aria-live="polite"></div>
+
+    <div class="row g-4 mb-4">
+      <!-- Add / Update Product & Retrieve by ID -->
+      <div class="col-lg-5">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <h1 id="product-form-heading" class="h5 mb-3">Add New Product</h1>
+
+            <form id="product-form" aria-labelledby="product-form-heading">
+              <input type="hidden" id="editing-product-id" value="">
+
+              <div class="field-group">
+                <label for="name" class="form-label">
+                  Product name <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-control"
+                  maxlength="120"
+                  enterkeyhint="next"
+                  required
+                >
+              </div>
+
+              <div class="field-group">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  maxlength="1000"
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="price" class="form-label">
+                      Price <span class="required-marker" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="price"
+                      name="price"
+                      inputmode="decimal"
+                      pattern="^\d+(\.\d{1,2})?$"
+                      class="form-control"
+                      aria-describedby="price-help"
+                      enterkeyhint="next"
+                      required
+                    >
+                    <div id="price-help" class="form-text">e.g. 29.99</div>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="field-group">
+                    <label for="stock_quantity" class="form-label">
+                      Stock quantity <span class="required-marker" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="stock_quantity"
+                      name="stock_quantity"
+                      inputmode="numeric"
+                      pattern="[0-9]+"
+                      class="form-control"
+                      aria-describedby="stock-help"
+                      enterkeyhint="done"
+                      required
+                    >
+                    <div id="stock-help" class="form-text">Whole units (0+)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="submit-btn" class="btn btn-primary flex-grow-1 btn-touch">
+                  Add product (POST)
+                </button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-outline-secondary btn-touch d-none">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Retrieve Product by ID -->
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 id="lookup-heading" class="h5 mb-3">Retrieve Product by ID</h2>
+            <form id="lookup-form" aria-labelledby="lookup-heading">
+              <label for="lookup-id" class="form-label">
+                Product ID <span class="required-marker" aria-hidden="true">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="lookup-id"
+                  name="product_id"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  class="form-control"
+                  enterkeyhint="search"
+                  required
+                >
+                <button type="submit" class="btn btn-outline-primary">Fetch (GET)</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Live JSON Response Inspector -->
+      <div class="col-lg-7">
+        <section class="card panel-card shadow-sm bg-white mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h5 mb-0">Live JSON Response</h2>
+              <span id="response-meta" class="badge text-bg-secondary">Ready</span>
+            </div>
+            <pre class="json-viewer"><code id="json-output" aria-live="polite">{
+  "info": "Interact with the product controls or query /api/products directly."
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="card panel-card shadow-sm bg-white">
+          <div class="card-body p-4">
+            <h2 class="h6 text-uppercase text-secondary mb-2">REST API Endpoints</h2>
+            <ul class="list-unstyled small mb-0 d-grid gap-1">
+              <li><code>POST /api/products</code> &mdash; Add a new product</li>
+              <li><code>GET /api/products</code> &mdash; Retrieve all products</li>
+              <li><code>GET /api/products/&lt;id&gt;</code> &mdash; Retrieve a product by ID</li>
+              <li><code>PUT /api/products/&lt;id&gt;</code> &mdash; Update product details</li>
+              <li><code>DELETE /api/products/&lt;id&gt;</code> &mdash; Delete a product</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- All Products Table -->
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="h5 mb-0">All Products in SQLite</h2>
+            <span id="products-count-badge" class="badge text-bg-secondary">0 products</span>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-outline-secondary btn-sm">
+            Refresh list (GET /api/products)
+          </button>
+        </div>
+
+        <div id="empty-state" class="text-secondary">
+          No products stored in SQLite yet. Use the form above to add a product.
+        </div>
+
+        <div
+          id="table-container"
+          tabindex="0"
+          role="region"
+          aria-labelledby="products-table-caption"
+          class="table-wrapper border d-none"
+        >
+          <table class="table table-hover align-middle products-table">
+            <caption id="products-table-caption" class="px-3 pt-2 text-secondary small">
+              Products retrieved via GET /api/products
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">ID</th>
+                <th scope="col">Description</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const productForm = document.getElementById('product-form');
+    const formHeading = document.getElementById('product-form-heading');
+    const editingIdInput = document.getElementById('editing-product-id');
+    const nameInput = document.getElementById('name');
+    const descriptionInput = document.getElementById('description');
+    const priceInput = document.getElementById('price');
+    const stockInput = document.getElementById('stock_quantity');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+
+    const lookupForm = document.getElementById('lookup-form');
+    const lookupIdInput = document.getElementById('lookup-id');
+    const refreshBtn = document.getElementById('refresh-btn');
+
+    const statusBanner = document.getElementById('status-banner');
+    const responseMeta = document.getElementById('response-meta');
+    const jsonOutput = document.getElementById('json-output');
+    const productsCountBadge = document.getElementById('products-count-badge');
+    const emptyState = document.getElementById('empty-state');
+    const tableContainer = document.getElementById('table-container');
+    const productsTbody = document.getElementById('products-tbody');
+
+    function showBanner(message, isError = false) {
+      statusBanner.textContent = message;
+      statusBanner.className = `alert mb-3 ${isError ? 'alert-danger' : 'alert-success'}`;
+    }
+
+    function displayJsonResponse(method, path, status, data) {
+      responseMeta.textContent = `${method} ${path} -> ${status}`;
+      responseMeta.className = `badge ${status >= 200 && status < 300 ? 'text-bg-success' : 'text-bg-danger'}`;
+      jsonOutput.textContent = JSON.stringify(data, null, 2);
+    }
+
+    function resetFormMode() {
+      editingIdInput.value = '';
+      productForm.reset();
+      formHeading.textContent = 'Add New Product';
+      submitBtn.textContent = 'Add product (POST)';
+      submitBtn.className = 'btn btn-primary flex-grow-1 btn-touch';
+      cancelEditBtn.classList.add('d-none');
+    }
+
+    function enterEditMode(product) {
+      editingIdInput.value = String(product.id);
+      nameInput.value = product.name;
+      descriptionInput.value = product.description || '';
+      priceInput.value = Number(product.price).toFixed(2);
+      stockInput.value = String(product.stock_quantity);
+      formHeading.textContent = `Update Product #${product.id}`;
+      submitBtn.textContent = `Save changes (PUT #${product.id})`;
+      submitBtn.className = 'btn btn-warning flex-grow-1 btn-touch';
+      cancelEditBtn.classList.remove('d-none');
+      nameInput.focus();
+    }
+
+    function renderProductsTable(products) {
+      productsTbody.replaceChildren();
+      const count = products.length;
+      productsCountBadge.textContent = `${count} product${count === 1 ? '' : 's'}`;
+
+      if (count === 0) {
+        emptyState.classList.remove('d-none');
+        tableContainer.classList.add('d-none');
+        return;
+      }
+
+      emptyState.classList.add('d-none');
+      tableContainer.classList.remove('d-none');
+
+      products.forEach((product) => {
+        const tr = document.createElement('tr');
+
+        const thName = document.createElement('th');
+        thName.scope = 'row';
+        thName.textContent = product.name;
+
+        const tdId = document.createElement('td');
+        tdId.textContent = String(product.id);
+
+        const tdDesc = document.createElement('td');
+        tdDesc.textContent = product.description || '—';
+
+        const tdPrice = document.createElement('td');
+        tdPrice.textContent = `$${Number(product.price).toFixed(2)}`;
+
+        const tdStock = document.createElement('td');
+        tdStock.textContent = String(product.stock_quantity);
+
+        const tdActions = document.createElement('td');
+        const actionGroup = document.createElement('div');
+        actionGroup.className = 'd-flex flex-wrap gap-1';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-outline-primary btn-sm';
+        viewBtn.textContent = 'GET JSON';
+        viewBtn.addEventListener('click', () => fetchProductById(product.id));
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn btn-outline-secondary btn-sm';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => enterEditMode(product));
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'btn btn-outline-danger btn-sm';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.addEventListener('click', () => deleteProductById(product.id));
+
+        actionGroup.append(viewBtn, editBtn, deleteBtn);
+        tdActions.appendChild(actionGroup);
+
+        tr.append(thName, tdId, tdDesc, tdPrice, tdStock, tdActions);
+        productsTbody.appendChild(tr);
+      });
+    }
+
+    async function loadAllProducts(updateInspector = false) {
+      const path = '/api/products';
+      const response = await fetch(path, { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      if (updateInspector) {
+        displayJsonResponse('GET', path, response.status, data);
+      }
+      if (response.ok && Array.isArray(data.products)) {
+        renderProductsTable(data.products);
+      }
+    }
+
+    async function fetchProductById(productId) {
+      const path = `/api/products/${encodeURIComponent(productId)}`;
+      const response = await fetch(path, { headers: { Accept: 'application/json' } });
+      const data = await response.json();
+      displayJsonResponse('GET', path, response.status, data);
+      if (response.ok) {
+        showBanner(`Retrieved product #${productId} in JSON format.`);
+      } else {
+        showBanner(data.error || 'Could not retrieve product.', true);
+      }
+    }
+
+    async function deleteProductById(productId) {
+      const path = `/api/products/${encodeURIComponent(productId)}`;
+      const response = await fetch(path, {
+        method: 'DELETE',
+        headers: { Accept: 'application/json' },
+      });
+      const data = await response.json();
+      displayJsonResponse('DELETE', path, response.status, data);
+      if (response.ok) {
+        if (editingIdInput.value === String(productId)) {
+          resetFormMode();
+        }
+        showBanner(`Deleted product #${productId}.`);
+        await loadAllProducts(false);
+      } else {
+        showBanner(data.error || 'Failed to delete product.', true);
+      }
+    }
+
+    productForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submitBtn.disabled = true;
+
+      const editingId = editingIdInput.value.trim();
+      const method = editingId ? 'PUT' : 'POST';
+      const path = editingId ? `/api/products/${encodeURIComponent(editingId)}` : '/api/products';
+      const payload = {
+        name: nameInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        price: Number(priceInput.value.trim()),
+        stock_quantity: Number.parseInt(stockInput.value.trim(), 10),
+      };
+
+      try {
+        const response = await fetch(path, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json();
+        displayJsonResponse(method, path, response.status, data);
+
+        if (response.ok) {
+          showBanner(data.message || 'Saved successfully.');
+          resetFormMode();
+          await loadAllProducts(false);
+        } else {
+          const detailText = data.details ? Object.values(data.details).join(' ') : '';
+          showBanner(`${data.error || 'Request failed.'} ${detailText}`.trim(), true);
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      resetFormMode();
+    });
+
+    lookupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const idVal = lookupIdInput.value.trim();
+      if (idVal) {
+        await fetchProductById(idVal);
+      }
+    });
+
+    refreshBtn.addEventListener('click', async () => {
+      await loadAllProducts(true);
+    });
+
+    loadAllProducts(true);
+  </script>
+</body>
+</html>

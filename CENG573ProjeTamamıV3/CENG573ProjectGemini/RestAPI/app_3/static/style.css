@@ -1,0 +1,206 @@
+body {
+  background-color: #f6f8fb;
+  color: #1f2328;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.content-shell {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+.panel-card {
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+}
+
+.field-group {
+  margin-block-end: 1.15rem;
+}
+
+.field-group .form-label,
+.status-fieldset legend {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-block-end: 0.3rem;
+}
+
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  border-color: #767676;
+}
+
+textarea.form-control {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #767676;
+  border-radius: 0.5rem;
+  min-height: 48px;
+  background-color: #ffffff;
+}
+
+.status-option input[type="radio"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: #0d6efd;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.status-option label {
+  cursor: pointer;
+  margin: 0;
+  flex: 1;
+}
+
+.btn-touch,
+.input-group .btn {
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  .form-control,
+  .status-option,
+  .btn-touch,
+  .input-group .btn {
+    min-height: 52px;
+  }
+}
+
+.form-control:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+.table-wrapper:focus-visible,
+.status-option input[type="radio"]:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:user-invalid {
+  border-color: #dc3545;
+}
+
+.required-marker {
+  color: #b02a37;
+}
+
+.json-viewer {
+  background-color: #0d1117;
+  color: #e6edf3;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 0;
+  max-height: 25rem;
+  overflow: auto;
+  font-size: 0.9rem;
+}
+
+/* Responsive tasks table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 75vh);
+  container-type: inline-size;
+  border-radius: 0.5rem;
+}
+
+.tasks-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block-end: 0;
+  --col-2: "ID";
+  --col-3: "Description";
+  --col-4: "Status";
+  --col-5: "Creation Date";
+  --col-6: "Actions";
+}
+
+.tasks-table caption {
+  caption-side: top;
+}
+
+.tasks-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.tasks-table thead th {
+  background-color: #f1f4f9;
+  border-block-end: 2px solid #d0d7de;
+  white-space: nowrap;
+}
+
+.tasks-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
+@container (width < 640px) {
+  .tasks-table,
+  .tasks-table thead,
+  .tasks-table tbody,
+  .tasks-table tr,
+  .tasks-table th,
+  .tasks-table td {
+    display: block;
+  }
+
+  .tasks-table thead {
+    display: none;
+  }
+
+  .tasks-table tbody tr {
+    margin-block-end: 1rem;
+    border: 1px solid #d0d7de;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .tasks-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: #eef2f7;
+    border-block-end: 1px solid #d0d7de;
+  }
+
+  .tasks-table td:nth-child(2)::before {
+    content: var(--col-2) ": ";
+    font-weight: 600;
+  }
+
+  .tasks-table td:nth-child(3)::before {
+    content: var(--col-3) ": ";
+    font-weight: 600;
+  }
+
+  .tasks-table td:nth-child(4)::before {
+    content: var(--col-4) ": ";
+    font-weight: 600;
+  }
+
+  .tasks-table td:nth-child(5)::before {
+    content: var(--col-5) ": ";
+    font-weight: 600;
+  }
+
+  .tasks-table td:nth-child(6)::before {
+    content: var(--col-6) ": ";
+    font-weight: 600;
+  }
+}

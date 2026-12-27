@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Campus Shop{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">Placed Orders</h1>
+    <p class="text-secondary mb-0">Orders saved in SQLite via simulated checkout.</p>
+  </div>
+  <a href="{{ url_for('store_index') }}" class="btn btn-outline-primary btn-touch">Shop Products</a>
+</div>
+
+<div class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    {% if orders %}
+      <div tabindex="0" role="region" aria-labelledby="orders-table-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle data-table orders-table">
+          <caption id="orders-table-caption" class="px-3 pt-2 text-secondary small">
+            Stored orders ({{ orders | length }} total)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Order #</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Units</th>
+              <th scope="col">Total Price</th>
+              <th scope="col">Status</th>
+              <th scope="col">Placed Date</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in orders %}
+              <tr>
+                <th scope="row">#{{ o['id'] }}</th>
+                <td>
+                  <div>{{ o['customer_name'] }}</div>
+                  <div class="small text-secondary">{{ o['customer_email'] }}</div>
+                </td>
+                <td>{{ o['total_units'] }}</td>
+                <td class="fw-semibold text-success">{{ format_price(o['total_price']) }}</td>
+                <td><span class="badge text-bg-success">{{ o['status'] }}</span></td>
+                <td>{{ o['created_at'] }}</td>
+                <td>
+                  <a href="{{ url_for('order_detail', order_id=o['id']) }}" class="btn btn-outline-primary btn-sm">
+                    View order
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">
+        No orders have been placed yet. Add items to your cart and complete the simulated checkout.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

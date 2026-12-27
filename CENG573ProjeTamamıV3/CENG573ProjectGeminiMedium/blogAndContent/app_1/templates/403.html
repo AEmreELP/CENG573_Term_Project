@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - Personal Blog{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4 text-center">
+    <span class="badge text-bg-danger mb-2">403 Forbidden</span>
+    <h1 class="h3 mb-2">Access Denied</h1>
+    <p class="text-secondary mb-4">You may only edit or delete blog posts that you created.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Homepage</a>
+  </div>
+</div>
+{% endblock %}

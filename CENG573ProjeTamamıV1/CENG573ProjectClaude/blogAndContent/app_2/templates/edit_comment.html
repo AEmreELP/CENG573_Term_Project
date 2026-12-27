@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Edit comment{% endblock %}
+{% block content %}
+{# After a failed submit show what the user typed; otherwise show the saved comment. #}
+{% set content = request.form.get('content') if request.method == 'POST' else comment['content'] %}
+<div class="card shadow-sm"><div class="card-body">
+  <h1 class="h4 mb-3">Edit comment</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+      <textarea class="form-control" name="content" rows="4" required maxlength="1000" aria-label="Comment" autofocus>{{ content }}</textarea>
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Save changes</button>
+      <a href="{{ url_for('post_detail', post_id=comment['post_id']) }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

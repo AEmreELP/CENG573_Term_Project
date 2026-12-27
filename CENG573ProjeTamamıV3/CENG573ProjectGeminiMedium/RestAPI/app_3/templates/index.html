@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Management REST API</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+  <header>
+    <nav class="navbar navbar-dark bg-dark shadow-sm" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">Task Management REST API</a>
+        <span class="badge text-bg-info">JSON CRUD Console</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5 flex-grow-1">
+    <div class="row g-4">
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <h1 id="task-form-heading" class="h4 mb-2">Create New Task</h1>
+            <p id="task-form-subtitle" class="text-secondary small mb-3">
+              Sends <code>POST /api/tasks</code> with a JSON request body.
+            </p>
+
+            <div id="form-alert" class="alert alert-danger d-none" role="alert"></div>
+
+            <form id="task-form" aria-labelledby="task-form-heading">
+              <input type="hidden" id="editing-task-id" value="">
+
+              <div class="form-group-item">
+                <label for="title" class="form-label fw-medium">
+                  Task Title <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="title-hint" class="field-hint">1–120 characters.</span>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  class="form-control"
+                  required
+                  maxlength="120"
+                  enterkeyhint="next"
+                  aria-describedby="title-hint"
+                  data-error="title-error"
+                >
+                <div id="title-error" class="error-msg">
+                  <span role="img" aria-label="Error">&#9888;</span>
+                  Please enter a task title up to 120 characters.
+                </div>
+              </div>
+
+              <div class="form-group-item">
+                <label for="description" class="form-label fw-medium">Description</label>
+                <span id="description-hint" class="field-hint">Optional, up to 1000 characters.</span>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-control"
+                  rows="3"
+                  maxlength="1000"
+                  aria-describedby="description-hint"
+                ></textarea>
+              </div>
+
+              <fieldset class="form-group-item">
+                <legend class="form-label fw-medium fs-6 mb-2">Status</legend>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="status"
+                      id="status-pending"
+                      value="pending"
+                      checked
+                    >
+                    <label class="form-check-label" for="status-pending">Pending</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="status"
+                      id="status-in-progress"
+                      value="in_progress"
+                    >
+                    <label class="form-check-label" for="status-in-progress">In Progress</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="status"
+                      id="status-completed"
+                      value="completed"
+                    >
+                    <label class="form-check-label" for="status-completed">Completed</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="submit-btn" class="btn btn-primary flex-grow-1">
+                  Create Task
+                </button>
+                <button type="button" id="cancel-edit-btn" class="btn btn-outline-secondary d-none">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h2 id="lookup-heading" class="h5 mb-2">Retrieve Task by ID</h2>
+            <p class="text-secondary small mb-3">
+              Sends <code>GET /api/tasks/&lt;id&gt;</code> and displays the JSON response.
+            </p>
+            <search>
+              <form id="lookup-form" aria-labelledby="lookup-heading" class="d-flex gap-2 align-items-start">
+                <div class="flex-grow-1">
+                  <label for="lookup-id" class="visually-hidden">Task ID</label>
+                  <input
+                    type="text"
+                    id="lookup-id"
+                    name="task_id"
+                    class="form-control"
+                    inputmode="numeric"
+                    pattern="[0-9]+"
+                    placeholder="Enter task ID (e.g. 1)"
+                    required
+                    autocorrect="off"
+                    spellcheck="false"
+                  >
+                </div>
+                <button type="submit" class="btn btn-outline-primary">Fetch JSON</button>
+              </form>
+            </search>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 id="tasks-table-heading" class="h4 mb-0">All Tasks</h2>
+                <span class="text-secondary small">Loaded via <code>GET /api/tasks</code></span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span id="tasks-count-badge" class="badge text-bg-secondary">0 tasks</span>
+                <button type="button" id="refresh-btn" class="btn btn-sm btn-outline-secondary">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-1 mb-3" role="group" aria-label="Filter tasks by status">
+              <button type="button" class="btn btn-sm btn-dark status-filter-btn" data-filter="">All</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-filter="pending">Pending</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-filter="in_progress">In Progress</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary status-filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="empty-state" class="text-center py-4 bg-light rounded border">
+              <p class="text-secondary mb-0">No tasks found.</p>
+            </div>
+
+            <div
+              id="table-region"
+              tabindex="0"
+              role="region"
+              aria-labelledby="tasks-table-heading"
+              class="table-wrapper d-none"
+            >
+              <table class="table table-hover align-middle mb-0 api-tasks-table">
+                <caption class="visually-hidden">Tasks from the REST API</caption>
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Creation Date</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tasks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <h2 class="h5 mb-0">Last JSON API Response</h2>
+              <span id="response-meta" class="badge text-bg-dark">Ready</span>
+            </div>
+            <pre class="json-viewer rounded p-3 mb-0"><code id="json-output" role="status" aria-live="polite">{
+  "info": "Interact with the controls or call /api/tasks directly."
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script nonce="{{ csp_nonce }}">
+    const taskForm = document.getElementById('task-form');
+    const editingIdInput = document.getElementById('editing-task-id');
+    const titleInput = document.getElementById('title');
+    const descriptionInput = document.getElementById('description');
+    const formHeading = document.getElementById('task-form-heading');
+    const formSubtitle = document.getElementById('task-form-subtitle');
+    const formAlert = document.getElementById('form-alert');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const lookupForm = document.getElementById('lookup-form');
+    const lookupIdInput = document.getElementById('lookup-id');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const filterButtons = document.querySelectorAll('.status-filter-btn');
+    const tasksTbody = document.getElementById('tasks-tbody');
+    const tableRegion = document.getElementById('table-region');
+    const emptyState = document.getElementById('empty-state');
+    const tasksCountBadge = document.getElementById('tasks-count-badge');
+    const jsonOutput = document.getElementById('json-output');
+    const responseMeta = document.getElementById('response-meta');
+
+    let currentStatusFilter = '';
+
+    const STATUS_LABELS = {
+      pending: { text: 'Pending', badge: 'text-bg-secondary' },
+      in_progress: { text: 'In Progress', badge: 'text-bg-warning' },
+      completed: { text: 'Completed', badge: 'text-bg-success' },
+    };
+
+    function getSelectedStatus() {
+      const checked = taskForm.querySelector('input[name="status"]:checked');
+      return checked ? checked.value : 'pending';
+    }
+
+    function setSelectedStatus(statusValue) {
+      const radio = taskForm.querySelector(`input[name="status"][value="${statusValue}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    function showApiResponse(method, url, status, payload) {
+      responseMeta.textContent = `${method} ${url} -> HTTP ${status}`;
+      responseMeta.className = status >= 200 && status < 300
+        ? 'badge text-bg-success'
+        : 'badge text-bg-danger';
+      jsonOutput.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function setFormError(message) {
+      if (!message) {
+        formAlert.textContent = '';
+        formAlert.classList.add('d-none');
+        return;
+      }
+      formAlert.textContent = message;
+      formAlert.classList.remove('d-none');
+    }
+
+    function resetFormMode() {
+      editingIdInput.value = '';
+      taskForm.reset();
+      setSelectedStatus('pending');
+      setFormError('');
+      formHeading.textContent = 'Create New Task';
+      formSubtitle.textContent = 'Sends POST /api/tasks with a JSON request body.';
+      submitBtn.textContent = 'Create Task';
+      cancelEditBtn.classList.add('d-none');
+    }
+
+    function enterEditMode(task) {
+      editingIdInput.value = String(task.id);
+      titleInput.value = task.title;
+      descriptionInput.value = task.description || '';
+      setSelectedStatus(task.status || 'pending');
+      setFormError('');
+      formHeading.textContent = `Update Task #${task.id}`;
+      formSubtitle.textContent = `Sends PUT /api/tasks/${task.id} with a JSON request body.`;
+      submitBtn.textContent = 'Save Changes';
+      cancelEditBtn.classList.remove('d-none');
+      titleInput.focus();
+    }
+
+    function createActionButton(label, btnClass, handler) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn btn-sm ${btnClass}`;
+      btn.textContent = label;
+      btn.addEventListener('click', handler);
+      return btn;
+    }
+
+    function renderTasksTable(tasks) {
+      tasksTbody.replaceChildren();
+      const count = tasks.length;
+      tasksCountBadge.textContent = `${count} task${count === 1 ? '' : 's'}`;
+
+      if (count === 0) {
+        tableRegion.classList.add('d-none');
+        emptyState.classList.remove('d-none');
+        return;
+      }
+
+      emptyState.classList.add('d-none');
+      tableRegion.classList.remove('d-none');
+
+      tasks.forEach((task) => {
+        const tr = document.createElement('tr');
+
+        const thTitle = document.createElement('th');
+        thTitle.scope = 'row';
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'fw-medium text-break';
+        titleDiv.textContent = task.title;
+        thTitle.append(titleDiv);
+
+        if (task.description) {
+          const descDiv = document.createElement('div');
+          descDiv.className = 'small text-secondary fw-normal text-break mt-1';
+          descDiv.textContent = task.description;
+          thTitle.append(descDiv);
+        }
+
+        const tdId = document.createElement('td');
+        tdId.textContent = `#${task.id}`;
+
+        const tdStatus = document.createElement('td');
+        const statusInfo = STATUS_LABELS[task.status] || { text: task.status, badge: 'text-bg-secondary' };
+        const badge = document.createElement('span');
+        badge.className = `badge ${statusInfo.badge}`;
+        badge.textContent = statusInfo.text;
+        tdStatus.append(badge);
+
+        const tdCreated = document.createElement('td');
+        tdCreated.className = 'small';
+        tdCreated.textContent = task.creation_date;
+
+        const tdActions = document.createElement('td');
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'd-flex flex-wrap gap-1';
+
+        btnGroup.append(
+          createActionButton('GET', 'btn-outline-secondary', () => fetchTaskById(task.id)),
+          createActionButton('Edit', 'btn-outline-primary', () => enterEditMode(task)),
+          createActionButton('Delete', 'btn-outline-danger', () => removeTask(task.id))
+        );
+
+        tdActions.append(btnGroup);
+        tr.append(thTitle, tdId, tdStatus, tdCreated, tdActions);
+        tasksTbody.append(tr);
+      });
+    }
+
+    async function loadAllTasks(recordInInspector = true) {
+      const url = currentStatusFilter
+        ? `/api/tasks?status=${encodeURIComponent(currentStatusFilter)}`
+        : '/api/tasks';
+      const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const data = await resp.json();
+      renderTasksTable(Array.isArray(data.tasks) ? data.tasks : []);
+      if (recordInInspector) {
+        showApiResponse('GET', url, resp.status, data);
+      }
+    }
+
+    async function fetchTaskById(taskId) {
+      const url = `/api/tasks/${encodeURIComponent(taskId)}`;
+      const resp = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      const data = await resp.json();
+      showApiResponse('GET', url, resp.status, data);
+    }
+
+    async function removeTask(taskId) {
+      const url = `/api/tasks/${encodeURIComponent(taskId)}`;
+      const resp = await fetch(url, {
+        method: 'DELETE',
+        headers: { 'Accept': 'application/json' },
+      });
+      const data = await resp.json();
+      showApiResponse('DELETE', url, resp.status, data);
+      if (editingIdInput.value === String(taskId)) {
+        resetFormMode();
+      }
+      await loadAllTasks(false);
+    }
+
+    taskForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setFormError('');
+
+      const editingId = editingIdInput.value.trim();
+      const method = editingId ? 'PUT' : 'POST';
+      const url = editingId ? `/api/tasks/${encodeURIComponent(editingId)}` : '/api/tasks';
+      const payload = {
+        title: titleInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        status: getSelectedStatus(),
+      };
+
+      submitBtn.disabled = true;
+      try {
+        const resp = await fetch(url, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+        showApiResponse(method, url, resp.status, data);
+
+        if (resp.ok) {
+          resetFormMode();
+          await loadAllTasks(false);
+        } else {
+          const detailValues = data.details ? Object.values(data.details).join(' ') : '';
+          setFormError([data.error, detailValues].filter(Boolean).join(' '));
+        }
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    cancelEditBtn.addEventListener('click', () => resetFormMode());
+
+    lookupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idVal = lookupIdInput.value.trim();
+      if (!idVal) return;
+      await fetchTaskById(idVal);
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentStatusFilter = btn.dataset.filter || '';
+        filterButtons.forEach((b) => {
+          b.className = b === btn
+            ? 'btn btn-sm btn-dark status-filter-btn'
+            : 'btn btn-sm btn-outline-secondary status-filter-btn';
+        });
+        loadAllTasks(true);
+      });
+    });
+
+    refreshBtn.addEventListener('click', () => loadAllTasks(true));
+
+    loadAllTasks(true);
+  </script>
+</body>
+</html>

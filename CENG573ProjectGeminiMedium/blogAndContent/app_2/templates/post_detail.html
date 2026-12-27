@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Community Blog{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+  <a href="{{ url_for('index') }}" class="text-decoration-none">&larr; Back to All Posts</a>
+</div>
+
+<article class="card shadow-sm border-0 mb-4">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h2 mb-2">{{ post.title }}</h1>
+    <div class="small text-secondary mb-4 pb-3 border-bottom">
+      By <span class="fw-medium text-dark">{{ post.author_username }}</span>
+      &middot; Published <time>{{ post.published_at }}</time>
+    </div>
+    <div class="post-content fs-6">{{ post.content }}</div>
+  </div>
+</article>
+
+<section id="comments" aria-labelledby="detail-comments-heading" class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <h2 id="detail-comments-heading" class="h4 mb-3">
+      Comments ({{ comments | length }})
+    </h2>
+
+    {% if comments %}
+      <div class="d-flex flex-column gap-3 mb-4">
+        {% for comment in comments %}
+          <div class="comment-card rounded p-3 border bg-light">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="small">
+                <span class="fw-semibold text-dark">{{ comment.commenter_username }}</span>
+                {% if comment.commenter_role == 'Admin' %}
+                  <span class="badge text-bg-warning ms-1">Admin</span>
+                {% endif %}
+                <span class="text-secondary">
+                  &middot; <time>{{ comment.created_at }}</time>
+                  {% if comment.updated_at != comment.created_at %}
+                    (edited {{ comment.updated_at }})
+                  {% endif %}
+                </span>
+              </div>
+
+              {% if g.user and (g.user.id == comment.user_id or g.user.role == 'Admin') %}
+                <div class="d-flex gap-1 align-items-center">
+                  {% if g.user.id == comment.user_id %}
+                    <a
+                      href="{{ url_for('edit_comment', comment_id=comment.id) }}"
+                      class="btn btn-sm btn-outline-primary comment-action-btn"
+                    >Edit</a>
+                  {% endif %}
+                  <form
+                    method="post"
+                    action="{{ url_for('delete_comment', comment_id=comment.id) }}"
+                    class="d-inline m-0"
+                    aria-label="Delete comment by {{ comment.commenter_username }}"
+                  >
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="return_to" value="detail">
+                    <button type="submit" class="btn btn-sm btn-outline-danger comment-action-btn">
+                      Delete
+                    </button>
+                  </form>
+                </div>
+              {% endif %}
+            </div>
+            <div class="comment-content">{{ comment.content }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-secondary mb-4">No comments yet. Be the first to share your thoughts.</p>
+    {% endif %}
+
+    {% if g.user %}
+      <form
+        method="post"
+        action="{{ url_for('add_comment', post_id=post.id) }}"
+        aria-label="Add a comment"
+        class="pt-3 border-top"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="return_to" value="detail">
+
+        <div class="form-group-item">
+          <label for="detail-comment-content" class="form-label fw-medium">
+            Leave a Comment <span class="text-danger" aria-hidden="true">*</span>
+          </label>
+          <span id="detail-comment-hint" class="field-hint">1–2,000 characters.</span>
+          <textarea
+            id="detail-comment-content"
+            name="content"
+            rows="3"
+            maxlength="2000"
+            required
+            class="form-control comment-textarea{% if comment_error %} is-invalid{% endif %}"
+            aria-describedby="detail-comment-hint{% if comment_error %} detail-comment-error{% endif %}"
+            {% if comment_error %}aria-invalid="true"{% endif %}
+            data-error="detail-comment-error"
+          >{{ draft_comment }}</textarea>
+          <div id="detail-comment-error" class="error-msg{% if comment_error %} d-block{% endif %}">
+            <span role="img" aria-label="Error">&#9888;</span>
+            {{ comment_error or "Enter a comment between 1 and 2,000 characters." }}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Comment</button>
+      </form>
+    {% else %}
+      <div class="pt-3 border-top">
+        <p class="text-secondary mb-0">
+          Please <a href="{{ url_for('login') }}">sign in</a> or
+          <a href="{{ url_for('register') }}">register</a> to add a comment.
+        </p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

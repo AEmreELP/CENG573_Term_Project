@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products - Store Admin Panel{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Product Management</h1>
+
+<div class="row g-4">
+  <!-- Add New Product Form -->
+  <div class="col-lg-4">
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <h2 id="add-product-heading" class="h5 mb-3">Add New Product</h2>
+
+        <form action="{{ url_for('manage_products') }}" method="POST" aria-labelledby="add-product-heading">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="field-group">
+            <label for="name" class="form-label">
+              Product name <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value="{{ form_data.name }}"
+              maxlength="120"
+              enterkeyhint="next"
+              class="form-control {{ 'is-invalid' if errors.get('name') else '' }}"
+              {% if errors.get('name') %}
+                aria-describedby="name-error"
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+            {% if errors.get('name') %}
+              <div id="name-error" class="invalid-feedback d-block">{{ errors['name'] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="field-group">
+            <label for="category" class="form-label">
+              Category <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="category"
+              name="category"
+              value="{{ form_data.category }}"
+              maxlength="60"
+              enterkeyhint="next"
+              class="form-control {{ 'is-invalid' if errors.get('category') else '' }}"
+              {% if errors.get('category') %}
+                aria-describedby="category-error"
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+            {% if errors.get('category') %}
+              <div id="category-error" class="invalid-feedback d-block">{{ errors['category'] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="field-group">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              maxlength="1000"
+              rows="3"
+              class="form-control {{ 'is-invalid' if errors.get('description') else '' }}"
+              {% if errors.get('description') %}
+                aria-describedby="description-error"
+                aria-invalid="true"
+              {% endif %}
+            >{{ form_data.description }}</textarea>
+            {% if errors.get('description') %}
+              <div id="description-error" class="invalid-feedback d-block">{{ errors['description'] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="field-group">
+                <label for="price" class="form-label">
+                  Price <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="price"
+                  name="price"
+                  value="{{ form_data.raw_price }}"
+                  inputmode="decimal"
+                  pattern="^\d+(\.\d{1,2})?$"
+                  enterkeyhint="next"
+                  class="form-control {{ 'is-invalid' if errors.get('price') else '' }}"
+                  {% if errors.get('price') %}
+                    aria-describedby="price-error"
+                    aria-invalid="true"
+                  {% endif %}
+                  required
+                >
+                {% if errors.get('price') %}
+                  <div id="price-error" class="invalid-feedback d-block">{{ errors['price'] }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="field-group">
+                <label for="stock" class="form-label">
+                  Stock <span class="required-marker" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="stock"
+                  name="stock"
+                  value="{{ form_data.raw_stock }}"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  enterkeyhint="done"
+                  class="form-control {{ 'is-invalid' if errors.get('stock') else '' }}"
+                  {% if errors.get('stock') %}
+                    aria-describedby="stock-error"
+                    aria-invalid="true"
+                  {% endif %}
+                  required
+                >
+                {% if errors.get('stock') %}
+                  <div id="stock-error" class="invalid-feedback d-block">{{ errors['stock'] }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 btn-touch">Add product</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Product Inventory Table -->
+  <div class="col-lg-8">
+    <section class="card panel-card shadow-sm bg-white">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 mb-0">Catalog Inventory</h2>
+          <span class="badge text-bg-secondary">
+            {{ products | length }} product{{ '' if products | length == 1 else 's' }}
+          </span>
+        </div>
+
+        {% if products %}
+          <div tabindex="0" role="region" aria-labelledby="products-table-caption" class="table-wrapper border">
+            <table class="table table-hover align-middle data-table products-table">
+              <caption id="products-table-caption" class="px-3 pt-2 text-secondary small">
+                Catalog products ({{ products | length }} total)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">ID</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in products %}
+                  <tr>
+                    <th scope="row">
+                      <div>{{ p['name'] }}</div>
+                      {% if p['description'] %}
+                        <div class="small text-secondary fw-normal">{{ p['description'] }}</div>
+                      {% endif %}
+                    </th>
+                    <td>#{{ p['id'] }}</td>
+                    <td><span class="badge text-bg-light border text-dark">{{ p['category'] }}</span></td>
+                    <td class="fw-semibold text-success">{{ format_price(p['price']) }}</td>
+                    <td>{{ p['stock'] }}</td>
+                    <td>
+                      <div class="d-flex flex-wrap gap-1">
+                        <a
+                          href="{{ url_for('edit_product', product_id=p['id']) }}"
+                          class="btn btn-outline-secondary btn-sm"
+                        >Edit</a>
+                        <form
+                          action="{{ url_for('delete_product', product_id=p['id']) }}"
+                          method="POST"
+                          class="m-0"
+                          aria-label="Delete {{ p['name'] }}"
+                        >
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-secondary mb-0">No products in SQLite yet. Add your first product on the left.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

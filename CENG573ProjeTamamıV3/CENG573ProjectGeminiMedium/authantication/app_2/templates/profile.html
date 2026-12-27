@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Profile: {{ profile_user.username }} - User Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <span class="badge {% if profile_user.role == 'Admin' %}text-bg-warning{% else %}text-bg-secondary{% endif %} mb-2">
+          {{ profile_user.role }}
+        </span>
+        <h1 class="h3 mb-3">User Profile: {{ profile_user.username }}</h1>
+
+        <div class="bg-light rounded p-3 mb-4 border">
+          <dl class="row mb-0">
+            <dt class="col-sm-4 text-secondary">User ID</dt>
+            <dd class="col-sm-8">#{{ profile_user.id }}</dd>
+
+            <dt class="col-sm-4 text-secondary">Username</dt>
+            <dd class="col-sm-8 fw-medium">{{ profile_user.username }}</dd>
+
+            <dt class="col-sm-4 text-secondary">Email</dt>
+            <dd class="col-sm-8">{{ profile_user.email }}</dd>
+
+            <dt class="col-sm-4 text-secondary">Role</dt>
+            <dd class="col-sm-8">{{ profile_user.role }}</dd>
+
+            <dt class="col-sm-4 text-secondary mb-0">Registered</dt>
+            <dd class="col-sm-8 mb-0">{{ profile_user.created_at }}</dd>
+          </dl>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+          {% if g.user.role == 'Admin' %}
+            <a href="{{ url_for('list_users') }}" class="btn btn-outline-primary">All Registered Users</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

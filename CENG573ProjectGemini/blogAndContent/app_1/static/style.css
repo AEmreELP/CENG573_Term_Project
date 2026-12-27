@@ -1,0 +1,80 @@
+body {
+  background-color: #f6f8fb;
+  color: #1f2328;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.content-shell {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.auth-card {
+  max-width: 28.5rem;
+  margin-inline: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+}
+
+.post-card,
+.panel-card {
+  border: 1px solid #d0d7de;
+  border-radius: 0.75rem;
+}
+
+.post-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.field-group {
+  margin-block-end: 1.2rem;
+}
+
+.field-group .form-label {
+  display: inline-block;
+  font-weight: 500;
+  margin-block-end: 0.3rem;
+}
+
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  border-color: #767676;
+}
+
+textarea.form-control {
+  min-height: 12rem;
+  resize: vertical;
+}
+
+.btn-touch,
+.input-group .btn {
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  .form-control,
+  .btn-touch,
+  .input-group .btn {
+    min-height: 52px;
+  }
+}
+
+.form-control:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:user-invalid {
+  border-color: #dc3545;
+}
+
+.required-marker {
+  color: #b02a37;
+}

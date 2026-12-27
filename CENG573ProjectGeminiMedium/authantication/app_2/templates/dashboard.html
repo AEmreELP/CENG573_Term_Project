@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - User Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-10">
+    {% if is_admin %}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <span class="badge text-bg-warning mb-1">Admin Dashboard</span>
+          <h1 class="h3 mb-0">Welcome, {{ user.username }}</h1>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('my_profile') }}" class="btn btn-outline-secondary">My Profile</a>
+          <a href="{{ url_for('list_users') }}" class="btn btn-primary">All Registered Users</a>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <div class="text-secondary small text-uppercase fw-semibold">Total Registered Users</div>
+              <div class="display-6 fw-bold mt-1">{{ stats.total }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <div class="text-secondary small text-uppercase fw-semibold">Admins</div>
+              <div class="display-6 fw-bold mt-1">{{ stats.admins }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-4">
+          <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+              <div class="text-secondary small text-uppercase fw-semibold">Regular Users</div>
+              <div class="display-6 fw-bold mt-1">{{ stats.regular }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 id="dashboard-users-heading" class="h5 mb-3">Registered Users Directory</h2>
+          <div tabindex="0" role="region" aria-labelledby="dashboard-users-heading" class="table-wrapper">
+            <table class="table table-hover align-middle mb-0 users-table">
+              <caption class="visually-hidden">All registered user accounts</caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Username</th>
+                  <th scope="col">ID</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Registered</th>
+                  <th scope="col">Profile</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for account in users %}
+                  <tr>
+                    <th scope="row" class="fw-semibold">{{ account.username }}</th>
+                    <td>#{{ account.id }}</td>
+                    <td>{{ account.email }}</td>
+                    <td>
+                      <span class="badge {% if account.role == 'Admin' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+                        {{ account.role }}
+                      </span>
+                    </td>
+                    <td>{{ account.created_at }}</td>
+                    <td>
+                      <a href="{{ url_for('view_profile', user_id=account.id) }}" class="btn btn-sm btn-outline-primary">
+                        View Profile
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <span class="badge text-bg-secondary mb-2">Regular User Dashboard</span>
+          <h1 class="h3 mb-2">Welcome, {{ user.username }}!</h1>
+          <p class="text-secondary mb-4">
+            You are signed in as a <strong>Regular User</strong>. You can view your personal account profile below.
+          </p>
+
+          <div class="bg-light rounded p-3 mb-4 border">
+            <h2 class="h6 text-uppercase text-secondary mb-3">Your Profile Summary</h2>
+            <dl class="row mb-0">
+              <dt class="col-sm-4 text-secondary">User ID</dt>
+              <dd class="col-sm-8">#{{ user.id }}</dd>
+
+              <dt class="col-sm-4 text-secondary">Username</dt>
+              <dd class="col-sm-8 fw-medium">{{ user.username }}</dd>
+
+              <dt class="col-sm-4 text-secondary">Email</dt>
+              <dd class="col-sm-8">{{ user.email }}</dd>
+
+              <dt class="col-sm-4 text-secondary">Role</dt>
+              <dd class="col-sm-8"><span class="badge text-bg-secondary">{{ user.role }}</span></dd>
+
+              <dt class="col-sm-4 text-secondary mb-0">Registered</dt>
+              <dd class="col-sm-8 mb-0">{{ user.created_at }}</dd>
+            </dl>
+          </div>
+
+          <a href="{{ url_for('view_profile', user_id=user.id) }}" class="btn btn-primary">
+            Open My Profile Page
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

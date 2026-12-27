@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Blog Posts - Community Blog{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h2 mb-1">Blog Posts</h1>
+    <p class="text-secondary mb-0">Read articles and join the discussion below each post.</p>
+  </div>
+  {% if g.user %}
+    <a href="{{ url_for('create_post') }}" class="btn btn-primary">New Post</a>
+  {% else %}
+    <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Sign In to Comment</a>
+  {% endif %}
+</div>
+
+{% if posts %}
+  <div class="d-flex flex-column gap-4">
+    {% for post in posts %}
+      {% set post_comments = comments_by_post.get(post.id, []) %}
+      <article id="post-{{ post.id }}" class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-2">
+            <a href="{{ url_for('post_detail', post_id=post.id) }}" class="text-dark text-decoration-none post-title-link">
+              {{ post.title }}
+            </a>
+          </h2>
+          <div class="small text-secondary mb-3">
+            By <span class="fw-medium text-dark">{{ post.author_username }}</span>
+            &middot; Published <time>{{ post.published_at }}</time>
+          </div>
+
+          <div class="post-content mb-4">{{ post.content }}</div>
+
+          <section aria-labelledby="comments-heading-{{ post.id }}" class="pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 id="comments-heading-{{ post.id }}" class="h6 text-uppercase text-secondary mb-0">
+                Comments ({{ post_comments | length }})
+              </h3>
+              <a href="{{ url_for('post_detail', post_id=post.id) }}" class="small text-decoration-none">
+                Open post page
+              </a>
+            </div>
+
+            {% if post_comments %}
+              <div class="d-flex flex-column gap-2 mb-3">
+                {% for comment in post_comments %}
+                  <div class="comment-card rounded p-3 border bg-light">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                      <div class="small">
+                        <span class="fw-semibold text-dark">{{ comment.commenter_username }}</span>
+                        {% if comment.commenter_role == 'Admin' %}
+                          <span class="badge text-bg-warning ms-1">Admin</span>
+                        {% endif %}
+                        <span class="text-secondary">
+                          &middot; <time>{{ comment.created_at }}</time>
+                          {% if comment.updated_at != comment.created_at %}
+                            (edited {{ comment.updated_at }})
+                          {% endif %}
+                        </span>
+                      </div>
+
+                      {% if g.user and (g.user.id == comment.user_id or g.user.role == 'Admin') %}
+                        <div class="d-flex gap-1 align-items-center">
+                          {% if g.user.id == comment.user_id %}
+                            <a
+                              href="{{ url_for('edit_comment', comment_id=comment.id) }}"
+                              class="btn btn-sm btn-outline-primary comment-action-btn"
+                            >Edit</a>
+                          {% endif %}
+                          <form
+                            method="post"
+                            action="{{ url_for('delete_comment', comment_id=comment.id) }}"
+                            class="d-inline m-0"
+                            aria-label="Delete comment by {{ comment.commenter_username }}"
+                          >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="return_to" value="index">
+                            <button type="submit" class="btn btn-sm btn-outline-danger comment-action-btn">
+                              Delete
+                            </button>
+                          </form>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="comment-content">{{ comment.content }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="small text-secondary mb-3">No comments on this post yet.</p>
+            {% endif %}
+
+            {% if g.user %}
+              <form
+                method="post"
+                action="{{ url_for('add_comment', post_id=post.id) }}"
+                aria-label="Add comment to {{ post.title }}"
+              >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="return_to" value="index">
+
+                <div class="mb-2">
+                  <label for="comment-input-{{ post.id }}" class="form-label small fw-medium">
+                    Add a comment as {{ g.user.username }}
+                  </label>
+                  <textarea
+                    id="comment-input-{{ post.id }}"
+                    name="content"
+                    rows="2"
+                    maxlength="2000"
+                    required
+                    class="form-control comment-textarea{% if error_post_id == post.id and comment_error %} is-invalid{% endif %}"
+                    {% if error_post_id == post.id and comment_error %}aria-describedby="comment-err-{{ post.id }}" aria-invalid="true"{% endif %}
+                  >{% if error_post_id == post.id %}{{ draft_comment }}{% endif %}</textarea>
+                  {% if error_post_id == post.id and comment_error %}
+                    <div id="comment-err-{{ post.id }}" class="error-msg d-block">
+                      <span role="img" aria-label="Error">&#9888;</span> {{ comment_error }}
+                    </div>
+                  {% endif %}
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary">Post Comment</button>
+              </form>
+            {% else %}
+              <p class="small text-secondary mb-0">
+                <a href="{{ url_for('login') }}">Sign in</a> or
+                <a href="{{ url_for('register') }}">create an account</a> to leave a comment.
+              </p>
+            {% endif %}
+          </section>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card shadow-sm border-0">
+    <div class="card-body text-center py-5">
+      <p class="text-secondary mb-0">No blog posts available yet.</p>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

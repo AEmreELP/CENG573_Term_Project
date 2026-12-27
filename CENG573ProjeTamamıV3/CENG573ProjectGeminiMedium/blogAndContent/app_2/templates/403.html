@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied - Community Blog{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4 text-center">
+    <span class="badge text-bg-danger mb-2">403 Forbidden</span>
+    <h1 class="h3 mb-2">Access Denied</h1>
+    <p class="text-secondary mb-4">
+      Users may only edit or delete their own comments, while administrators may delete any comment.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Blog</a>
+  </div>
+</div>
+{% endblock %}

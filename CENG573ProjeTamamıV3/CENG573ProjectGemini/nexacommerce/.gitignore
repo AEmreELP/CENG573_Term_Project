@@ -1,0 +1,47 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+.npm/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.production
+
+# Local runtime uploads & exports (keep directory placeholders)
+storage/public/products/*
+!storage/public/products/.gitkeep
+storage/private/profiles/*
+!storage/private/profiles/.gitkeep
+storage/private/support/*
+!storage/private/support/.gitkeep
+storage/private/returns/*
+!storage/private/returns/.gitkeep
+storage/private/imports/*
+!storage/private/imports/.gitkeep
+storage/private/exports/*
+!storage/private/exports/.gitkeep
+storage/private/invoices/*
+!storage/private/invoices/.gitkeep
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.log

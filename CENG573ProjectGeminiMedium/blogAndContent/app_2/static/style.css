@@ -1,0 +1,99 @@
+/* Custom styles complementing Bootstrap 5 */
+
+.form-group-item {
+  margin-block-end: 1.25rem;
+}
+
+.form-label {
+  margin-block-end: 0.2rem;
+}
+
+.field-hint {
+  display: block;
+  color: #5f6368;
+  font-size: 0.85rem;
+  margin-block-end: 0.35rem;
+}
+
+.form-control,
+.btn {
+  font-size: max(1rem, 1em);
+  min-height: 46px;
+}
+
+.comment-textarea {
+  min-height: 78px;
+}
+
+.post-editor-textarea {
+  min-height: 200px;
+}
+
+.btn-sm,
+.navbar .btn-sm {
+  min-height: 36px;
+  font-size: 0.875rem;
+}
+
+.comment-action-btn {
+  min-height: 30px;
+  padding-block: 0.15rem;
+  font-size: 0.8rem;
+}
+
+.form-control {
+  border-color: #767676;
+}
+
+.form-control:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.error-msg {
+  display: none;
+  color: #b3261e;
+  font-size: 0.875rem;
+  margin-block-start: 0.35rem;
+}
+
+.form-control:is(:user-invalid, .is-invalid) {
+  border-color: #b3261e;
+  background-color: #fce8e6;
+}
+
+.form-control:user-invalid + .error-msg,
+.password-field-group:has(.form-control:user-invalid) .error-msg {
+  display: block;
+}
+
+.form-control:user-valid {
+  border-color: #188038;
+}
+
+.post-content,
+.comment-content {
+  white-space: pre-line;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.post-title-link:hover {
+  color: #0b57d0 !important;
+  text-decoration: underline !important;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

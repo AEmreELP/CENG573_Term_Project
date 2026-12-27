@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Password Reset App{% endblock %}
+
+{% block content %}
+<div class="card welcome-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <h1 class="h3 mb-2">Welcome, {{ user['username'] }}!</h1>
+    <p class="text-secondary mb-4">You are logged in to your account.</p>
+
+    <dl class="row border rounded p-3 bg-light mb-4 mx-0">
+      <dt class="col-sm-4 text-secondary">Username</dt>
+      <dd class="col-sm-8 mb-2">{{ user['username'] }}</dd>
+
+      <dt class="col-sm-4 text-secondary">Email</dt>
+      <dd class="col-sm-8 mb-2">{{ user['email'] }}</dd>
+
+      <dt class="col-sm-4 text-secondary mb-0">Registered</dt>
+      <dd class="col-sm-8 mb-0">{{ user['created_at'] }}</dd>
+    </dl>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-outline-danger btn-touch">Log out</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

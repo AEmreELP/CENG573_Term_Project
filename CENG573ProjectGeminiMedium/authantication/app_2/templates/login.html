@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - User Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 id="login-heading" class="h3 mb-2">Sign In</h1>
+        <p class="text-secondary mb-4">Sign in to access your role-based dashboard.</p>
+
+        {% if errors.general %}
+          <div class="alert alert-danger" role="alert">
+            <span role="img" aria-label="Error">&#9888;</span> {{ errors.general }}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('login') }}" aria-labelledby="login-heading">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="form-group-item">
+            <label for="username" class="form-label fw-medium">
+              Username or Email <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-control{% if errors.username %} is-invalid{% endif %}"
+              value="{{ form_data.username }}"
+              required
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              {% if errors.username %}aria-describedby="login-username-error" aria-invalid="true"{% endif %}
+              data-error="login-username-error"
+            >
+            <div id="login-username-error" class="error-msg{% if errors.username %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.username or "Please enter your username or email." }}
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label for="password" class="form-label fw-medium">
+              Password <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field-group">
+              <div class="input-group">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control{% if errors.password %} is-invalid{% endif %}"
+                  required
+                  autocomplete="current-password"
+                  enterkeyhint="done"
+                  {% if errors.password %}aria-describedby="login-password-error" aria-invalid="true"{% endif %}
+                  data-error="login-password-error"
+                >
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary password-toggle"
+                  data-target="password"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                  aria-describedby="login-toggle-warning"
+                >Show</button>
+              </div>
+              <span id="login-toggle-warning" class="visually-hidden">
+                Warning: this will display your password on the screen.
+              </span>
+              <div id="login-password-error" class="error-msg{% if errors.password %} d-block{% endif %}">
+                <span role="img" aria-label="Error">&#9888;</span>
+                {{ errors.password or "Please enter your password." }}
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-2">Sign In</button>
+        </form>
+
+        <hr class="my-4">
+        <p class="text-center mb-0">
+          Need an account?
+          <a href="{{ url_for('register') }}">Create one</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

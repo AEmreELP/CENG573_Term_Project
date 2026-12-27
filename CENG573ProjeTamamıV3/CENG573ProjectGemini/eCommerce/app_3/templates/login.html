@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - Store Admin Panel{% endblock %}
+
+{% block content %}
+<div class="card auth-card shadow-sm bg-white mt-4">
+  <div class="card-body p-4">
+    <h1 id="login-heading" class="h3 mb-2">Administrator Login</h1>
+    <p class="small text-secondary mb-3">
+      Demo admin credentials: username <code>admin</code>, password <code>admin123</code>
+    </p>
+
+    <form action="{{ url_for('login') }}" method="POST" aria-labelledby="login-heading">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field-group">
+        <label for="username" class="form-label">
+          Admin username or email <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          value="{{ identifier }}"
+          autocomplete="username"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          class="form-control {{ 'is-invalid' if errors.get('username') else '' }}"
+          {% if errors.get('username') %}
+            aria-describedby="username-error"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >
+        {% if errors.get('username') %}
+          <div id="username-error" class="invalid-feedback d-block">{{ errors['username'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="password" class="form-label">
+          Password <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <div class="input-group">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            enterkeyhint="done"
+            class="form-control {{ 'is-invalid' if errors.get('password') else '' }}"
+            {% if errors.get('password') %}
+              aria-describedby="password-error"
+              aria-invalid="true"
+            {% endif %}
+            required
+          >
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            data-toggle-password="password"
+            aria-pressed="false"
+            aria-label="Show password"
+            aria-describedby="toggle-pw-warning"
+          >Show</button>
+        </div>
+        <span id="toggle-pw-warning" class="visually-hidden">
+          Warning: this will display your password on the screen.
+        </span>
+        {% if errors.get('password') %}
+          <div id="password-error" class="invalid-feedback d-block">{{ errors['password'] }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 btn-touch">Sign in to Admin Panel</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

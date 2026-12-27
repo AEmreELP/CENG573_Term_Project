@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block col %}col-lg-11{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <!-- Sidebar: folders -->
+  <div class="col-md-4 col-lg-3">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Folders</h2>
+        <div class="list-group mb-3">
+          <a href="{{ url_for('dashboard') }}"
+             class="list-group-item list-group-item-action {{ 'active' if current is none }}">Top level</a>
+          {% for fo in folders %}
+          <a href="{{ url_for('dashboard', folder=fo['id']) }}"
+             class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{ 'active' if current and current['id'] == fo['id'] }}">
+            <span class="text-break">&#128193; {{ fo['name'] }}</span>
+            <span class="badge bg-secondary rounded-pill">{{ fo['file_count'] }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        <form method="post" action="{{ url_for('create_folder') }}" class="d-flex gap-1">
+          <input type="text" name="name" class="form-control form-control-sm" placeholder="New folder" required maxlength="50">
+          <button type="submit" class="btn btn-sm btn-success">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main: files -->
+  <div class="col-md-8 col-lg-9">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Upload to: {{ current['name'] if current else 'Top level' }}</h2>
+        <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="row g-2">
+          <input type="hidden" name="folder_id" value="{{ current['id'] if current else '' }}">
+          <div class="col-sm-9"><input type="file" class="form-control" name="file" required></div>
+          <div class="col-sm-3 d-grid"><button type="submit" class="btn btn-primary">Upload</button></div>
+        </form>
+        <div class="form-text">Maximum size 10 MB.</div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 mb-3">{{ '&#128193; ' | safe ~ current['name'] if current else 'Top level files' }}</h2>
+        {% if files %}
+        <div class="table-responsive">
+          <table class="table table-striped align-middle mb-0">
+            <thead><tr><th>Name</th><th>Size</th><th>Uploaded</th><th>Rename</th><th>Move to</th><th></th></tr></thead>
+            <tbody>
+              {% for f in files %}
+              <tr>
+                <td class="text-break"><a href="{{ url_for('download', file_id=f['id']) }}">{{ f['name'] }}</a></td>
+                <td>{{ f['size'] | human_size }}</td>
+                <td>{{ f['uploaded_at'] }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('rename_file', file_id=f['id']) }}" class="d-flex gap-1">
+                    <input type="text" name="name" class="form-control form-control-sm" value="{{ f['name'] }}" required>
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Rename</button>
+                  </form>
+                </td>
+                <td>
+                  <form method="post" action="{{ url_for('move_file', file_id=f['id']) }}" class="d-flex gap-1">
+                    <select name="folder_id" class="form-select form-select-sm">
+                      <option value="" {{ 'selected' if f['folder_id'] is none }}>Top level</option>
+                      {% for fo in folders %}
+                      <option value="{{ fo['id'] }}" {{ 'selected' if f['folder_id'] == fo['id'] }}>{{ fo['name'] }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Move</button>
+                  </form>
+                </td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('delete_file', file_id=f['id']) }}"
+                        onsubmit="return confirm('Delete this file?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">No files here yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

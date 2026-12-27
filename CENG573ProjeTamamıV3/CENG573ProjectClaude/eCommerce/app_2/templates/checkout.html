@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Checkout</h1>
+<div class="alert alert-warning">Simulated checkout: no payment is taken and no card details are needed.</div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h5 mb-3">Your details</h2>
+      <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full name</label>
+          <input type="text" class="form-control" id="name" name="name" required maxlength="100" value="{{ request.form.get('name', '') }}">
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" required value="{{ request.form.get('email', '') }}">
+        </div>
+        <button type="submit" class="btn btn-success w-100">Place order ({{ total | money }})</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h5 mb-3">Order summary</h2>
+      <ul class="list-group list-group-flush mb-2">
+        {% for i in items %}
+        <li class="list-group-item d-flex justify-content-between px-0">
+          <span>{{ i['name'] }} &times; {{ i['quantity'] }}</span><span>{{ i['line_cents'] | money }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="d-flex justify-content-between fw-bold mb-0"><span>Total</span><span>{{ total | money }}</span></p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

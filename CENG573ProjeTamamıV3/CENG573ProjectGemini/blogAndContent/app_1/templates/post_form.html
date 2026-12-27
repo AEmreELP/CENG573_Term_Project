@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {{ 'Edit Post' if is_edit else 'Write a New Post' }} - Personal Blog
+{% endblock %}
+
+{% block content %}
+<div class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 id="post-form-heading" class="h3 mb-0">
+        {{ 'Edit Blog Post' if is_edit else 'Publish a New Blog Post' }}
+      </h1>
+      <a
+        href="{{ url_for('view_post', post_id=post['id']) if is_edit else url_for('index') }}"
+        class="btn btn-outline-secondary btn-sm"
+      >Cancel</a>
+    </div>
+
+    <form
+      action="{{ url_for('edit_post', post_id=post['id']) if is_edit else url_for('create_post') }}"
+      method="POST"
+      aria-labelledby="post-form-heading"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field-group">
+        <label for="title" class="form-label">
+          Post title <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="{{ form_data.title }}"
+          maxlength="150"
+          enterkeyhint="next"
+          class="form-control {{ 'is-invalid' if errors.get('title') else '' }}"
+          {% if errors.get('title') %}
+            aria-describedby="title-error"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >
+        {% if errors.get('title') %}
+          <div id="title-error" class="invalid-feedback d-block">{{ errors['title'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="content" class="form-label">
+          Post content <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="content"
+          name="content"
+          maxlength="20000"
+          rows="8"
+          class="form-control {{ 'is-invalid' if errors.get('content') else '' }}"
+          {% if errors.get('content') %}
+            aria-describedby="content-error"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >{{ form_data.content }}</textarea>
+        {% if errors.get('content') %}
+          <div id="content-error" class="invalid-feedback d-block">{{ errors['content'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary px-4 btn-touch">
+          {{ 'Save changes' if is_edit else 'Publish post' }}
+        </button>
+        <a
+          href="{{ url_for('view_post', post_id=post['id']) if is_edit else url_for('index') }}"
+          class="btn btn-outline-secondary btn-touch"
+        >Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

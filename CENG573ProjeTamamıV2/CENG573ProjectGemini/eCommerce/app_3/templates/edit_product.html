@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product #{{ product['id'] }} - Store Admin Panel{% endblock %}
+
+{% block content %}
+<div class="card edit-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 id="edit-product-heading" class="h4 mb-0">Edit Product #{{ product['id'] }}</h1>
+      <a href="{{ url_for('manage_products') }}" class="btn btn-outline-secondary btn-sm">Back to Products</a>
+    </div>
+
+    <form
+      action="{{ url_for('edit_product', product_id=product['id']) }}"
+      method="POST"
+      aria-labelledby="edit-product-heading"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field-group">
+        <label for="name" class="form-label">
+          Product name <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="{{ form_data.name }}"
+          maxlength="120"
+          enterkeyhint="next"
+          class="form-control {{ 'is-invalid' if errors.get('name') else '' }}"
+          {% if errors.get('name') %}
+            aria-describedby="name-error"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >
+        {% if errors.get('name') %}
+          <div id="name-error" class="invalid-feedback d-block">{{ errors['name'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="category" class="form-label">
+          Category <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="category"
+          name="category"
+          value="{{ form_data.category }}"
+          maxlength="60"
+          enterkeyhint="next"
+          class="form-control {{ 'is-invalid' if errors.get('category') else '' }}"
+          {% if errors.get('category') %}
+            aria-describedby="category-error"
+            aria-invalid="true"
+          {% endif %}
+          required
+        >
+        {% if errors.get('category') %}
+          <div id="category-error" class="invalid-feedback d-block">{{ errors['category'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="field-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          maxlength="1000"
+          rows="4"
+          class="form-control {{ 'is-invalid' if errors.get('description') else '' }}"
+          {% if errors.get('description') %}
+            aria-describedby="description-error"
+            aria-invalid="true"
+          {% endif %}
+        >{{ form_data.description }}</textarea>
+        {% if errors.get('description') %}
+          <div id="description-error" class="invalid-feedback d-block">{{ errors['description'] }}</div>
+        {% endif %}
+      </div>
+
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <div class="field-group">
+            <label for="price" class="form-label">
+              Price <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="price"
+              name="price"
+              value="{{ form_data.raw_price }}"
+              inputmode="decimal"
+              pattern="^\d+(\.\d{1,2})?$"
+              enterkeyhint="next"
+              class="form-control {{ 'is-invalid' if errors.get('price') else '' }}"
+              {% if errors.get('price') %}
+                aria-describedby="price-error"
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+            {% if errors.get('price') %}
+              <div id="price-error" class="invalid-feedback d-block">{{ errors['price'] }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="col-sm-6">
+          <div class="field-group">
+            <label for="stock" class="form-label">
+              Stock <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="stock"
+              name="stock"
+              value="{{ form_data.raw_stock }}"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              enterkeyhint="done"
+              class="form-control {{ 'is-invalid' if errors.get('stock') else '' }}"
+              {% if errors.get('stock') %}
+                aria-describedby="stock-error"
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+            {% if errors.get('stock') %}
+              <div id="stock-error" class="invalid-feedback d-block">{{ errors['stock'] }}</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-primary btn-touch px-4">Save product changes</button>
+        <a href="{{ url_for('manage_products') }}" class="btn btn-outline-secondary btn-touch">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

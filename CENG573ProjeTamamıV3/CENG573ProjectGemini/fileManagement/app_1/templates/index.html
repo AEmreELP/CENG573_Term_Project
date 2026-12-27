@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}File Upload Manager{% endblock %}
+
+{% block content %}
+<section class="card panel-card shadow-sm bg-white mb-4">
+  <div class="card-body p-4">
+    <h1 id="upload-heading" class="h4 mb-3">Upload a File</h1>
+
+    <form
+      action="{{ url_for('upload_file') }}"
+      method="POST"
+      enctype="multipart/form-data"
+      aria-labelledby="upload-heading"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field-group">
+        <label for="file" class="form-label">
+          Choose file <span class="required-marker" aria-hidden="true">*</span>
+        </label>
+        <input
+          type="file"
+          id="file"
+          name="file"
+          class="form-control {{ 'is-invalid' if upload_error else '' }}"
+          aria-describedby="file-help{{ ' file-error' if upload_error else '' }}"
+          {% if upload_error %}aria-invalid="true"{% endif %}
+          required
+        >
+        <div id="file-help" class="form-text">
+          Non-empty files up to {{ max_upload_mb }} MB. Stored locally in the server's <code>uploads/</code> folder.
+        </div>
+        {% if upload_error %}
+          <div id="file-error" class="invalid-feedback d-block" role="alert">{{ upload_error }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary px-4 btn-touch">Upload file</button>
+    </form>
+  </div>
+</section>
+
+<section class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h4 mb-0">Uploaded Files</h2>
+      <span class="badge text-bg-secondary">
+        {{ files | length }} file{{ '' if files | length == 1 else 's' }}
+      </span>
+    </div>
+
+    {% if files %}
+      <div tabindex="0" role="region" aria-labelledby="files-table-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle files-table">
+          <caption id="files-table-caption" class="px-3 pt-2 text-secondary small">
+            Uploaded files stored locally ({{ files | length }} total)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">File Name</th>
+              <th scope="col">Size</th>
+              <th scope="col">Upload Date</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in files %}
+              <tr>
+                <th scope="row">{{ f['original_name'] }}</th>
+                <td title="{{ f['file_size'] }} bytes">{{ format_file_size(f['file_size']) }}</td>
+                <td>{{ f['uploaded_at'] }}</td>
+                <td>
+                  <a
+                    href="{{ url_for('download_file', file_id=f['id']) }}"
+                    class="btn btn-outline-primary btn-sm"
+                  >Download</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">
+        No files have been uploaded yet. Select a file above and click <strong>Upload file</strong> to get started.
+      </p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - File Share{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">File Sharing Workspace</h1>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <section class="card panel-card shadow-sm bg-white h-100">
+      <div class="card-body p-4">
+        <h2 id="upload-heading" class="h5 mb-3">1. Upload a File</h2>
+        <form
+          action="{{ url_for('upload_file') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          aria-labelledby="upload-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="field-group">
+            <label for="file" class="form-label">
+              Choose file <span class="required-marker" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="file"
+              id="file"
+              name="file"
+              class="form-control {{ 'is-invalid' if upload_error else '' }}"
+              aria-describedby="file-help{{ ' file-error' if upload_error else '' }}"
+              {% if upload_error %}aria-invalid="true"{% endif %}
+              required
+            >
+            <div id="file-help" class="form-text">
+              Non-empty files up to {{ max_upload_mb }} MB.
+            </div>
+            {% if upload_error %}
+              <div id="file-error" class="invalid-feedback d-block" role="alert">{{ upload_error }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-touch">Upload file</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="col-lg-6">
+    <section class="card panel-card shadow-sm bg-white h-100">
+      <div class="card-body p-4">
+        <h2 id="share-heading" class="h5 mb-3">2. Share a File with Another User</h2>
+
+        {% if my_files %}
+          <form action="{{ url_for('share_file') }}" method="POST" aria-labelledby="share-heading">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="field-group">
+              <label for="file_id" class="form-label">
+                Your uploaded file <span class="required-marker" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="file_id"
+                name="file_id"
+                class="form-select {{ 'is-invalid' if share_errors.get('file_id') else '' }}"
+                {% if share_errors.get('file_id') %}
+                  aria-describedby="share-file-error"
+                  aria-invalid="true"
+                {% endif %}
+                required
+              >
+                <option value="">Select a file...</option>
+                {% for f in my_files %}
+                  <option
+                    value="{{ f['id'] }}"
+                    {% if share_form.file_id == (f['id'] | string) %}selected{% endif %}
+                  >
+                    {{ f['original_name'] }} ({{ format_file_size(f['file_size']) }})
+                  </option>
+                {% endfor %}
+              </select>
+              {% if share_errors.get('file_id') %}
+                <div id="share-file-error" class="invalid-feedback d-block">{{ share_errors['file_id'] }}</div>
+              {% endif %}
+            </div>
+
+            <div class="field-group">
+              <label for="recipient" class="form-label">
+                Recipient username or email <span class="required-marker" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="recipient"
+                name="recipient"
+                value="{{ share_form.recipient }}"
+                list="registered-users-list"
+                class="form-control {{ 'is-invalid' if share_errors.get('recipient') else '' }}"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                aria-describedby="recipient-help{{ ' recipient-error' if share_errors.get('recipient') else '' }}"
+                {% if share_errors.get('recipient') %}aria-invalid="true"{% endif %}
+                required
+              >
+              <datalist id="registered-users-list">
+                {% for u in other_users %}
+                  <option value="{{ u['username'] }}">{{ u['email'] }}</option>
+                {% endfor %}
+              </datalist>
+              <div id="recipient-help" class="form-text">
+                {% if other_users %}
+                  Registered users available: {{ other_users | map(attribute='username') | join(', ') }}
+                {% else %}
+                  Register another user account to test sharing files between users.
+                {% endif %}
+              </div>
+              {% if share_errors.get('recipient') %}
+                <div id="recipient-error" class="invalid-feedback d-block">{{ share_errors['recipient'] }}</div>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-success btn-touch">Share file</button>
+          </form>
+        {% else %}
+          {% if share_errors %}
+            <div class="alert alert-danger mb-3" role="alert">
+              {{ share_errors.values() | join(' ') }}
+            </div>
+          {% endif %}
+          <p class="text-secondary mb-0">
+            Upload a file first on the left, then select it here to share it with another registered user.
+          </p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="card panel-card shadow-sm bg-white mb-4">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h5 mb-0">Files Shared With Me</h2>
+      <span class="badge text-bg-primary">
+        {{ shared_with_me | length }} file{{ '' if shared_with_me | length == 1 else 's' }}
+      </span>
+    </div>
+
+    {% if shared_with_me %}
+      <div tabindex="0" role="region" aria-labelledby="shared-table-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle data-table shared-table">
+          <caption id="shared-table-caption" class="px-3 pt-2 text-secondary small">
+            Files shared with {{ g.user['username'] }} ({{ shared_with_me | length }} total)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">File Name</th>
+              <th scope="col">Shared By</th>
+              <th scope="col">Size</th>
+              <th scope="col">Shared Date</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in shared_with_me %}
+              <tr>
+                <th scope="row">{{ item['original_name'] }}</th>
+                <td>{{ item['owner_username'] }}</td>
+                <td title="{{ item['file_size'] }} bytes">{{ format_file_size(item['file_size']) }}</td>
+                <td>{{ item['shared_at'] }}</td>
+                <td>
+                  <a
+                    href="{{ url_for('download_file', file_id=item['id']) }}"
+                    class="btn btn-primary btn-sm"
+                  >Download</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">
+        No files have been shared with your account yet.
+      </p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card panel-card shadow-sm bg-white">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="h5 mb-0">My Uploaded Files</h2>
+      <span class="badge text-bg-secondary">
+        {{ my_files | length }} file{{ '' if my_files | length == 1 else 's' }}
+      </span>
+    </div>
+
+    {% if my_files %}
+      <div tabindex="0" role="region" aria-labelledby="owned-table-caption" class="table-wrapper border">
+        <table class="table table-hover align-middle data-table owned-table">
+          <caption id="owned-table-caption" class="px-3 pt-2 text-secondary small">
+            Files uploaded by {{ g.user['username'] }} ({{ my_files | length }} total)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">File Name</th>
+              <th scope="col">Size</th>
+              <th scope="col">Upload Date</th>
+              <th scope="col">Shared With</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in my_files %}
+              <tr>
+                <th scope="row">{{ f['original_name'] }}</th>
+                <td title="{{ f['file_size'] }} bytes">{{ format_file_size(f['file_size']) }}</td>
+                <td>{{ f['uploaded_at'] }}</td>
+                <td>
+                  {% set recipients = recipients_by_file.get(f['id'], []) %}
+                  {% if recipients %}
+                    {% for r_name in recipients %}
+                      <span class="badge text-bg-light border me-1">{{ r_name }}</span>
+                    {% endfor %}
+                  {% else %}
+                    <span class="text-secondary small">Not shared yet</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a
+                    href="{{ url_for('download_file', file_id=f['id']) }}"
+                    class="btn btn-outline-primary btn-sm"
+                  >Download</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-secondary mb-0">
+        You have not uploaded any files yet.
+      </p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

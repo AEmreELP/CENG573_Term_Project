@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - Store Admin{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 id="edit-product-heading" class="h3 mb-2">Edit Product #{{ product.id }}</h1>
+        <p class="text-secondary mb-4">Update product information and inventory counts.</p>
+
+        <form
+          method="post"
+          action="{{ url_for('edit_product', product_id=product.id) }}"
+          aria-labelledby="edit-product-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="form-group-item">
+            <label for="name" class="form-label fw-medium">
+              Product Name <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <span id="edit-name-hint" class="field-hint">1–120 characters.</span>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control{% if errors.name %} is-invalid{% endif %}"
+              value="{{ form_data.name }}"
+              required
+              maxlength="120"
+              aria-describedby="edit-name-hint{% if errors.name %} edit-name-error{% endif %}"
+              {% if errors.name %}aria-invalid="true"{% endif %}
+              data-error="edit-name-error"
+            >
+            <div id="edit-name-error" class="error-msg{% if errors.name %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.name or "Enter a product name up to 120 characters." }}
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label for="category" class="form-label fw-medium">
+              Category <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <span id="edit-cat-hint" class="field-hint">1–60 characters.</span>
+            <input
+              type="text"
+              id="category"
+              name="category"
+              class="form-control{% if errors.category %} is-invalid{% endif %}"
+              value="{{ form_data.category }}"
+              required
+              maxlength="60"
+              aria-describedby="edit-cat-hint{% if errors.category %} edit-cat-error{% endif %}"
+              {% if errors.category %}aria-invalid="true"{% endif %}
+              data-error="edit-cat-error"
+            >
+            <div id="edit-cat-error" class="error-msg{% if errors.category %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.category or "Enter a category up to 60 characters." }}
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label for="description" class="form-label fw-medium">Description</label>
+            <span id="edit-desc-hint" class="field-hint">Optional, up to 1000 characters.</span>
+            <textarea
+              id="description"
+              name="description"
+              class="form-control{% if errors.description %} is-invalid{% endif %}"
+              rows="3"
+              maxlength="1000"
+              aria-describedby="edit-desc-hint{% if errors.description %} edit-desc-error{% endif %}"
+              {% if errors.description %}aria-invalid="true"{% endif %}
+              data-error="edit-desc-error"
+            >{{ form_data.description }}</textarea>
+            <div id="edit-desc-error" class="error-msg{% if errors.description %} d-block{% endif %}">
+              <span role="img" aria-label="Error">&#9888;</span>
+              {{ errors.description or "Description must be 1000 characters or fewer." }}
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="form-group-item">
+                <label for="price" class="form-label fw-medium">
+                  Price <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="edit-price-hint" class="field-hint">Non-negative decimal (e.g. 29.99).</span>
+                <input
+                  type="number"
+                  id="price"
+                  name="price"
+                  class="form-control{% if errors.price %} is-invalid{% endif %}"
+                  value="{{ form_data.price }}"
+                  required
+                  min="0"
+                  step="0.01"
+                  aria-describedby="edit-price-hint{% if errors.price %} edit-price-error{% endif %}"
+                  {% if errors.price %}aria-invalid="true"{% endif %}
+                  data-error="edit-price-error"
+                >
+                <div id="edit-price-error" class="error-msg{% if errors.price %} d-block{% endif %}">
+                  <span role="img" aria-label="Error">&#9888;</span>
+                  {{ errors.price or "Enter a valid non-negative price." }}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6">
+              <div class="form-group-item">
+                <label for="stock-quantity" class="form-label fw-medium">
+                  Stock Quantity <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="edit-stock-hint" class="field-hint">Whole number &ge; 0.</span>
+                <input
+                  type="number"
+                  id="stock-quantity"
+                  name="stock_quantity"
+                  class="form-control{% if errors.stock_quantity %} is-invalid{% endif %}"
+                  value="{{ form_data.stock_quantity }}"
+                  required
+                  min="0"
+                  step="1"
+                  aria-describedby="edit-stock-hint{% if errors.stock_quantity %} edit-stock-error{% endif %}"
+                  {% if errors.stock_quantity %}aria-invalid="true"{% endif %}
+                  data-error="edit-stock-error"
+                >
+                <div id="edit-stock-error" class="error-msg{% if errors.stock_quantity %} d-block{% endif %}">
+                  <span role="img" aria-label="Error">&#9888;</span>
+                  {{ errors.stock_quantity or "Enter a non-negative integer." }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-2">
+            <a href="{{ url_for('manage_products') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary flex-grow-1">Save Product Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

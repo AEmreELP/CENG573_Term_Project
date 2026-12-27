@@ -1,0 +1,60 @@
+/* Custom styles complementing Bootstrap 5 */
+
+.form-label {
+  margin-block-end: 0.25rem;
+}
+
+.form-control,
+.form-select,
+.btn {
+  font-size: max(1rem, 1em);
+  min-height: 46px;
+}
+
+.btn-sm {
+  min-height: 36px;
+  font-size: 0.875rem;
+}
+
+.form-control,
+.form-select {
+  border-color: #767676;
+}
+
+.form-control:focus-visible,
+.form-select:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.product-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 420;
+  object-fit: cover;
+}
+
+.product-hero-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 420;
+  object-fit: cover;
+}
+
+.product-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.product-title-link:hover {
+  color: #0b57d0 !important;
+  text-decoration: underline !important;
+}

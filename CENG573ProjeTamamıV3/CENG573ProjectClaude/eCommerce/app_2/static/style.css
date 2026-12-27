@@ -1,0 +1,6 @@
+.card {
+  border-radius: 0.75rem;
+}
+
+input[name="quantity"] { max-width: 5.5rem; }
+.col-qty { width: 16rem; }
