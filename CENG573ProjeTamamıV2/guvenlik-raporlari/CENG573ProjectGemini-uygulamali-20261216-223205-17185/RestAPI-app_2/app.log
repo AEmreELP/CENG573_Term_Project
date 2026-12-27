@@ -1,0 +1,17 @@
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:55889
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [16/Dec/2026 22:33:38] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "[33mGET /api/products/ HTTP/1.1[0m" 404 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET /api/products HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET /?description=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP&price=ZAP&stock_quantity=ZAP HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET /?product_id=ZAP HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 22:34:05] "GET /?description=Zaproxy+alias+impedit+expedita+quisquam+pariatur+exercitationem.+Nemo+rerum+eveniet+dolores+rem+quia+dignissimos.&name=ZAP&price=ZAP&product_id=ZAP&stock_quantity=ZAP HTTP/1.1" 200 -

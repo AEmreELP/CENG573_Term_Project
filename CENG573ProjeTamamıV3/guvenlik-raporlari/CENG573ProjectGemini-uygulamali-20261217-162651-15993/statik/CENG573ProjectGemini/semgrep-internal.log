@@ -1,0 +1,10 @@
+2026-12-17 16:26:55,617 - semgrep.output - INFO - ✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 4
+ • Targets scanned: 77
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 2
+   ◦ Files matching .semgrepignore patterns: 13
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 4 rules on 77 files: 1 finding.

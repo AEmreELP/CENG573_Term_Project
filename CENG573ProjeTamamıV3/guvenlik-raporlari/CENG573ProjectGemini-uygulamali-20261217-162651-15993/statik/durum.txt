@@ -1,0 +1,4 @@
+CENG573ProjectGemini Bandit: 0 (1 bulgu olabilir)
+CENG573ProjectGemini Semgrep: 0
+CENG573ProjectGemini Atheris: 0 (yalnizca urun dogrulamasi; loga bakin)
+ZAP: uygulama taramasi ayri baslatici tarafindan yapilacak

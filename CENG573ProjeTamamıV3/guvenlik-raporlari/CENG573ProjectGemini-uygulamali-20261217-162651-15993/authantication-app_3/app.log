@@ -1,0 +1,20 @@
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:50753
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [17/Dec/2026 16:31:35] "[32mGET / HTTP/1.1[0m" 302 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "[32mGET / HTTP/1.1[0m" 302 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "[32mGET / HTTP/1.1[0m" 302 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "[32mGET / HTTP/1.1[0m" 302 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /forgot-password HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /register HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "POST /login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "GET /static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "POST /forgot-password HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:31:59] "POST /register HTTP/1.1" 200 -

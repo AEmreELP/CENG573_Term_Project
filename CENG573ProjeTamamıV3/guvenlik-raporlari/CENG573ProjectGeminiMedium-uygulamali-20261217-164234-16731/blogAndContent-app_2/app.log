@@ -1,0 +1,26 @@
+
+[Bootstrap] Created initial Admin account:
+  Username: admin
+  Email:    admin@example.com
+  Password: wliB5kTciGDfFw
+  (Tip: set ADMIN_PASSWORD before running app.py to specify your own password.)
+
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:51655
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [17/Dec/2026 16:49:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /register HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /posts/3 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /posts/2 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /posts/1 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "[31m[1mPOST /register HTTP/1.1[0m" 400 -
+127.0.0.1 - - [17/Dec/2026 16:49:59] "[31m[1mPOST /login HTTP/1.1[0m" 400 -

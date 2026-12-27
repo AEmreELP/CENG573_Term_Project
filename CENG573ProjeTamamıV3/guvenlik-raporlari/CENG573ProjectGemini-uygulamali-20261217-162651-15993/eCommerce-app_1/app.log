@@ -1,0 +1,36 @@
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:50930
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [17/Dec/2026 16:34:53] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Accessories HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Home+%26+Office HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Stationery HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Electronics HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/8 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/2 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/7 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/4 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/5 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/1 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/6 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /product/3 HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/notebook.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/mug.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/watch.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/headphones.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/laptop.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/backpack.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/lamp.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /static/images/keyboard.svg HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Electronics&q HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Stationery&q HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Accessories&q HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:35:22] "GET /?category=Home+%26+Office&q HTTP/1.1" 200 -

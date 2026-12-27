@@ -1,0 +1,6 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+[json]	INFO	JSON output written to file: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectGeminiMedium-uygulamali-20261217-164234-16731/statik/CENG573ProjectGeminiMedium/bandit.json

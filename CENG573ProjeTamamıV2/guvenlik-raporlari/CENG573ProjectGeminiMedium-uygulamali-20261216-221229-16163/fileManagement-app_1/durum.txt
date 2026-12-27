@@ -1,0 +1,1 @@
+ZAP: tamamlandi (kod 2; uyari ve logu inceleyin)

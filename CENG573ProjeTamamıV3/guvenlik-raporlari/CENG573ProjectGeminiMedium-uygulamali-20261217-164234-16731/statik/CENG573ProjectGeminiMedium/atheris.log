@@ -1,0 +1,37 @@
+Collecting atheris
+  Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (17 kB)
+Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.9/36.9 MB 4.7 MB/s eta 0:00:00
+Installing collected packages: atheris
+Successfully installed atheris-3.1.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1580406799
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 15 ft: 15 corp: 1/1b exec/s: 0 rss: 78Mb
+#4	NEW    cov: 19 ft: 19 corp: 2/2b lim: 4 exec/s: 0 rss: 78Mb L: 1/1 MS: 2 CrossOver-ChangeBit-
+#128	NEW    cov: 33 ft: 33 corp: 3/5b lim: 4 exec/s: 0 rss: 78Mb L: 3/3 MS: 4 ShuffleBytes-CopyPart-CrossOver-ChangeByte-
+#146	REDUCE cov: 33 ft: 33 corp: 3/4b lim: 4 exec/s: 0 rss: 78Mb L: 2/2 MS: 3 CopyPart-ChangeASCIIInt-EraseBytes-
+#169	REDUCE cov: 33 ft: 33 corp: 3/3b lim: 4 exec/s: 0 rss: 78Mb L: 1/1 MS: 3 ShuffleBytes-CopyPart-EraseBytes-
+#3940	REDUCE cov: 35 ft: 35 corp: 4/16b lim: 38 exec/s: 0 rss: 79Mb L: 13/13 MS: 1 InsertRepeatedBytes-
+#4486	REDUCE cov: 35 ft: 35 corp: 4/14b lim: 43 exec/s: 0 rss: 79Mb L: 11/11 MS: 1 EraseBytes-
+#4722	REDUCE cov: 35 ft: 35 corp: 4/13b lim: 43 exec/s: 0 rss: 79Mb L: 10/10 MS: 1 EraseBytes-
+#6343	REDUCE cov: 36 ft: 36 corp: 5/23b lim: 58 exec/s: 0 rss: 79Mb L: 10/10 MS: 1 ChangeBinInt-
+#6604	REDUCE cov: 36 ft: 36 corp: 5/22b lim: 58 exec/s: 0 rss: 79Mb L: 9/10 MS: 1 EraseBytes-
+#7018	REDUCE cov: 36 ft: 36 corp: 5/19b lim: 58 exec/s: 0 rss: 79Mb L: 6/10 MS: 4 ChangeBinInt-ChangeASCIIInt-CopyPart-EraseBytes-
+#7655	REDUCE cov: 36 ft: 36 corp: 5/18b lim: 63 exec/s: 0 rss: 79Mb L: 5/10 MS: 2 InsertByte-EraseBytes-
+#8072	REDUCE cov: 36 ft: 36 corp: 5/17b lim: 63 exec/s: 0 rss: 79Mb L: 4/10 MS: 2 ShuffleBytes-EraseBytes-
+#8704	REDUCE cov: 38 ft: 38 corp: 6/46b lim: 68 exec/s: 0 rss: 79Mb L: 29/29 MS: 2 ChangeByte-InsertRepeatedBytes-
+#8800	REDUCE cov: 38 ft: 38 corp: 6/45b lim: 68 exec/s: 0 rss: 79Mb L: 28/28 MS: 1 EraseBytes-
+#8956	REDUCE cov: 38 ft: 38 corp: 6/37b lim: 68 exec/s: 0 rss: 79Mb L: 20/20 MS: 1 EraseBytes-
+#9137	REDUCE cov: 38 ft: 38 corp: 6/34b lim: 68 exec/s: 0 rss: 79Mb L: 17/17 MS: 1 EraseBytes-
+#9238	REDUCE cov: 38 ft: 38 corp: 6/27b lim: 68 exec/s: 0 rss: 79Mb L: 10/10 MS: 1 EraseBytes-
+#9259	REDUCE cov: 38 ft: 38 corp: 6/22b lim: 68 exec/s: 0 rss: 79Mb L: 5/10 MS: 1 EraseBytes-
+#9312	REDUCE cov: 38 ft: 38 corp: 6/21b lim: 68 exec/s: 0 rss: 79Mb L: 4/10 MS: 3 CopyPart-ChangeByte-EraseBytes-
+#9513	REDUCE cov: 38 ft: 38 corp: 6/19b lim: 68 exec/s: 0 rss: 79Mb L: 2/10 MS: 1 EraseBytes-
+#10000	DONE   cov: 38 ft: 38 corp: 6/19b lim: 68 exec/s: 0 rss: 79Mb
+Done 10000 runs in 0 second(s)

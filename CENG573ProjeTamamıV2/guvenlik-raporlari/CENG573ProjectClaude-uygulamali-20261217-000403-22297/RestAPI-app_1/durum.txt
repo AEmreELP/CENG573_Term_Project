@@ -1,0 +1,1 @@
+ZAP: rapor eksik veya hedefe erisim hatali (kod 2)

@@ -1,0 +1,18 @@
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:50097
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [17/Dec/2026 16:12:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "[32mGET /admin HTTP/1.1[0m" 302 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET /page/about-us HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET /page/contact HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET /static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "GET /admin/login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:12:43] "POST /admin/login HTTP/1.1" 200 -

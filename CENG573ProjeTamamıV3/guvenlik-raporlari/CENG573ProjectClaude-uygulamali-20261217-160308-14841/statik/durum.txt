@@ -1,0 +1,4 @@
+CENG573ProjectClaude Bandit: 1 (1 bulgu olabilir)
+CENG573ProjectClaude Semgrep: 0
+CENG573ProjectClaude Atheris: 0 (yalnizca urun dogrulamasi; loga bakin)
+ZAP: uygulama taramasi ayri baslatici tarafindan yapilacak

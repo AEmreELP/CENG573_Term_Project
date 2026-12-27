@@ -1,0 +1,23 @@
+rules:
+  - id: demo-reset-token
+    languages: [python]
+    severity: WARNING
+    message: 'Inceleme adayi: parola sifirlama yanitinda demo belirteci; ortam kosulunu inceleyin.'
+    pattern: 'reset_token_demo=$X'
+  - id: totp-disabled
+    languages: [python]
+    severity: WARNING
+    message: 'Inceleme adayi: TOTP kapatiliyor; cagri yolunda yeniden dogrulama var mi kontrol edin.'
+    pattern: '$USER.totp_enabled = False'
+  - id: sandbox-payment-confirm
+    languages: [python]
+    severity: WARNING
+    message: 'Inceleme adayi: odeme onayi; saglayici ve ortam kontrolunu inceleyin.'
+    pattern: 'confirm_payment_success(...)'
+  - id: flask-user-endpoint
+    languages: [python]
+    severity: WARNING
+    message: 'Inceleme adayi: kullanici rotasi; kimlik dogrulama ve yetkiyi kontrol edin.'
+    pattern: |
+      def get_all_users(...):
+        ...

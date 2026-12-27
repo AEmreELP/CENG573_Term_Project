@@ -1,0 +1,394 @@
+Bu dosya arac ciktisidir; her uyari dogrulanmis guvenlik acigi degildir.
+
+BANDIT: 188 uyari / inceleme adayi
+1. ./authantication/app_1/app.py:112
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+2. ./authantication/app_1/app.py:114
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+3. ./authantication/app_1/app.py:116
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+4. ./authantication/app_1/app.py:191
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+5. ./authantication/app_2/app.py:223
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+6. ./authantication/app_2/app.py:225
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+7. ./authantication/app_2/app.py:227
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+8. ./authantication/app_2/app.py:320
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+9. ./authantication/app_3/app.py:293
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+10. ./authantication/app_3/app.py:426
+   LOW | B106 | Possible hardcoded password: ''
+11. ./authantication/app_3/app.py:442
+   LOW | B105 | Possible hardcoded password: 'Password reset token is required.'
+12. ./authantication/app_3/app.py:452
+   LOW | B105 | Possible hardcoded password: 'This reset token is invalid, expired, or has already been used.'
+13. ./blogAndContent/app_1/app.py:172
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+14. ./blogAndContent/app_1/app.py:174
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+15. ./blogAndContent/app_1/app.py:176
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+16. ./blogAndContent/app_1/app.py:328
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+17. ./blogAndContent/app_2/app.py:280
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+18. ./blogAndContent/app_2/app.py:282
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+19. ./blogAndContent/app_2/app.py:284
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+20. ./blogAndContent/app_2/app.py:516
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+21. ./blogAndContent/app_3/app.py:424
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+22. ./eCommerce/app_3/app.py:527
+   MEDIUM | B608 | Possible SQL injection vector through string-based query construction.
+23. ./eCommerce/app_3/app.py:564
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+24. ./fileManagement/app_2/app.py:219
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+25. ./fileManagement/app_2/app.py:221
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+26. ./fileManagement/app_2/app.py:223
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+27. ./fileManagement/app_2/app.py:397
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+28. ./fileManagement/app_3/app.py:220
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+29. ./fileManagement/app_3/app.py:222
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+30. ./fileManagement/app_3/app.py:224
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+31. ./fileManagement/app_3/app.py:488
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+32. ./nexacommerce/backend/app/integrations/redis_client.py:77
+   LOW | B110 | Try, Except, Pass detected.
+33. ./nexacommerce/backend/app/services/auth_service.py:178
+   LOW | B106 | Possible hardcoded password: 'bearer'
+34. ./nexacommerce/backend/app/services/auth_service.py:497
+   LOW | B106 | Possible hardcoded password: 'bearer'
+35. ./nexacommerce/backend/app/services/cart_service.py:35
+   LOW | B110 | Try, Except, Pass detected.
+36. ./nexacommerce/backend/scripts/seed_data.py:67
+   LOW | B105 | Possible hardcoded password: 'DemoSuperAdmin123!'
+37. ./nexacommerce/backend/scripts/seed_data.py:68
+   LOW | B105 | Possible hardcoded password: 'DemoAdmin123!'
+38. ./nexacommerce/backend/scripts/seed_data.py:69
+   LOW | B105 | Possible hardcoded password: 'DemoCustomer123!'
+39. ./nexacommerce/backend/tests/conftest.py:64
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+40. ./nexacommerce/backend/tests/test_auth.py:14
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123'
+41. ./nexacommerce/backend/tests/test_auth.py:15
+   LOW | B105 | Possible hardcoded password: 'DifferentPassword123'
+42. ./nexacommerce/backend/tests/test_auth.py:19
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+43. ./nexacommerce/backend/tests/test_auth.py:28
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123'
+44. ./nexacommerce/backend/tests/test_auth.py:29
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123'
+45. ./nexacommerce/backend/tests/test_auth.py:33
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+46. ./nexacommerce/backend/tests/test_auth.py:42
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123!'
+47. ./nexacommerce/backend/tests/test_auth.py:43
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123!'
+48. ./nexacommerce/backend/tests/test_auth.py:48
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+49. ./nexacommerce/backend/tests/test_auth.py:50
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+50. ./nexacommerce/backend/tests/test_auth.py:51
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+51. ./nexacommerce/backend/tests/test_auth.py:53
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+52. ./nexacommerce/backend/tests/test_auth.py:62
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123!'
+53. ./nexacommerce/backend/tests/test_auth.py:63
+   LOW | B105 | Possible hardcoded password: 'ValidPassword123!'
+54. ./nexacommerce/backend/tests/test_auth.py:67
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+55. ./nexacommerce/backend/tests/test_auth.py:71
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+56. ./nexacommerce/backend/tests/test_auth.py:77
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+57. ./nexacommerce/backend/tests/test_auth.py:78
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+58. ./nexacommerce/backend/tests/test_auth.py:86
+   LOW | B105 | Possible hardcoded password: 'DemoCustomer123!'
+59. ./nexacommerce/backend/tests/test_auth.py:88
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+60. ./nexacommerce/backend/tests/test_auth.py:93
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+61. ./nexacommerce/backend/tests/test_auth.py:95
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+62. ./nexacommerce/backend/tests/test_auth.py:99
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+63. ./nexacommerce/backend/tests/test_auth.py:104
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+64. ./nexacommerce/backend/tests/test_auth.py:107
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+65. ./nexacommerce/backend/tests/test_auth.py:113
+   LOW | B105 | Possible hardcoded password: 'WrongPassword999'
+66. ./nexacommerce/backend/tests/test_auth.py:116
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+67. ./nexacommerce/backend/tests/test_auth.py:118
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+68. ./nexacommerce/backend/tests/test_auth.py:119
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+69. ./nexacommerce/backend/tests/test_auth.py:130
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+70. ./nexacommerce/backend/tests/test_auth.py:132
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+71. ./nexacommerce/backend/tests/test_auth.py:138
+   LOW | B105 | Possible hardcoded password: 'UpdatedPassword456!'
+72. ./nexacommerce/backend/tests/test_auth.py:139
+   LOW | B105 | Possible hardcoded password: 'UpdatedPassword456!'
+73. ./nexacommerce/backend/tests/test_auth.py:142
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+74. ./nexacommerce/backend/tests/test_auth.py:147
+   LOW | B105 | Possible hardcoded password: 'UpdatedPassword456!'
+75. ./nexacommerce/backend/tests/test_auth.py:149
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+76. ./nexacommerce/backend/tests/test_auth.py:153
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+77. ./nexacommerce/backend/tests/test_auth.py:158
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+78. ./nexacommerce/backend/tests/test_auth.py:163
+   LOW | B105 | Possible hardcoded password: 'UpdatedPassword456!'
+79. ./nexacommerce/backend/tests/test_auth.py:165
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+80. ./nexacommerce/backend/tests/test_auth.py:171
+   LOW | B105 | Possible hardcoded password: 'UpdatedPassword456!'
+81. ./nexacommerce/backend/tests/test_auth.py:175
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+82. ./nexacommerce/backend/tests/test_authorization.py:8
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+83. ./nexacommerce/backend/tests/test_authorization.py:9
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+84. ./nexacommerce/backend/tests/test_authorization.py:10
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+85. ./nexacommerce/backend/tests/test_authorization.py:17
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+86. ./nexacommerce/backend/tests/test_authorization.py:18
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+87. ./nexacommerce/backend/tests/test_authorization.py:21
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+88. ./nexacommerce/backend/tests/test_authorization.py:22
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+89. ./nexacommerce/backend/tests/test_authorization.py:30
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+90. ./nexacommerce/backend/tests/test_authorization.py:34
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+91. ./nexacommerce/backend/tests/test_authorization.py:37
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+92. ./nexacommerce/backend/tests/test_authorization.py:39
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+93. ./nexacommerce/backend/tests/test_authorization.py:50
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+94. ./nexacommerce/backend/tests/test_authorization.py:53
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+95. ./nexacommerce/backend/tests/test_authorization.py:54
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+96. ./nexacommerce/backend/tests/test_authorization.py:55
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+97. ./nexacommerce/backend/tests/test_authorization.py:71
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+98. ./nexacommerce/backend/tests/test_authorization.py:74
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+99. ./nexacommerce/backend/tests/test_authorization.py:75
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+100. ./nexacommerce/backend/tests/test_authorization.py:76
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+101. ./nexacommerce/backend/tests/test_authorization.py:92
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+102. ./nexacommerce/backend/tests/test_cart_and_checkout.py:18
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+103. ./nexacommerce/backend/tests/test_cart_and_checkout.py:19
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+104. ./nexacommerce/backend/tests/test_cart_and_checkout.py:26
+   LOW | B105 | Possible hardcoded password: 'DemoCustomer123!'
+105. ./nexacommerce/backend/tests/test_cart_and_checkout.py:27
+   LOW | B105 | Possible hardcoded password: 'guest_test_session_abc123'
+106. ./nexacommerce/backend/tests/test_cart_and_checkout.py:30
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+107. ./nexacommerce/backend/tests/test_cart_and_checkout.py:34
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+108. ./nexacommerce/backend/tests/test_cart_and_checkout.py:38
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+109. ./nexacommerce/backend/tests/test_cart_and_checkout.py:40
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+110. ./nexacommerce/backend/tests/test_cart_and_checkout.py:41
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+111. ./nexacommerce/backend/tests/test_cart_and_checkout.py:54
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+112. ./nexacommerce/backend/tests/test_cart_and_checkout.py:56
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+113. ./nexacommerce/backend/tests/test_cart_and_checkout.py:57
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+114. ./nexacommerce/backend/tests/test_cart_and_checkout.py:61
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+115. ./nexacommerce/backend/tests/test_cart_and_checkout.py:62
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+116. ./nexacommerce/backend/tests/test_cart_and_checkout.py:66
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+117. ./nexacommerce/backend/tests/test_cart_and_checkout.py:70
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+118. ./nexacommerce/backend/tests/test_cart_and_checkout.py:71
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+119. ./nexacommerce/backend/tests/test_cart_and_checkout.py:72
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+120. ./nexacommerce/backend/tests/test_cart_and_checkout.py:80
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+121. ./nexacommerce/backend/tests/test_cart_and_checkout.py:81
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+122. ./nexacommerce/backend/tests/test_cart_and_checkout.py:84
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+123. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:10
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+124. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:12
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+125. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:13
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+126. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:14
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+127. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:18
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+128. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:23
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+129. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:27
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+130. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:29
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+131. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:30
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+132. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:35
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+133. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:36
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+134. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:59
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+135. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:62
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+136. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:63
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+137. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:71
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+138. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:75
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+139. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:76
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+140. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:84
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+141. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:85
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+142. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:89
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+143. ./nexacommerce/backend/tests/test_catalog_and_reviews.py:90
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+144. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:21
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+145. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:30
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+146. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:34
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+147. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:35
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+148. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:36
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+149. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:37
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+150. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:51
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+151. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:55
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+152. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:62
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+153. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:63
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+154. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:64
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+155. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:78
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+156. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:80
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+157. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:81
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+158. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:85
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+159. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:86
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+160. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:89
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+161. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:90
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+162. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:107
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+163. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:109
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+164. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:117
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+165. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:122
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+166. ./nexacommerce/backend/tests/test_files_imports_support_tasks.py:123
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+167. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:7
+   LOW | B107 | Possible hardcoded password: 'whsec_test_local_secret_12345'
+168. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:28
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+169. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:33
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+170. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:35
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+171. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:43
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+172. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:62
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+173. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:63
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+174. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:71
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+175. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:72
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+176. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:76
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+177. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:84
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+178. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:93
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+179. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:94
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+180. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:97
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+181. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:98
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+182. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:110
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+183. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:119
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+184. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:132
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+185. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:133
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+186. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:141
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+187. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:149
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+188. ./nexacommerce/backend/tests/test_payments_returns_refunds.py:150
+   LOW | B101 | Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+
+SEMGREP: 5 uyari / inceleme adayi
+1. RestAPI/app_1/app.py:211
+   Inceleme adayi: kullanici rotasi; kimlik dogrulama ve yetkiyi kontrol edin.
+2. nexacommerce/backend/app/api/v1/payments.py:65
+   Inceleme adayi: odeme onayi; saglayici ve ortam kontrolunu inceleyin.
+3. nexacommerce/backend/app/schemas/auth.py:114
+   Inceleme adayi: parola sifirlama yanitinda demo belirteci; ortam kosulunu inceleyin.
+4. nexacommerce/backend/app/services/auth_service.py:769
+   Inceleme adayi: TOTP kapatiliyor; cagri yolunda yeniden dogrulama var mi kontrol edin.
+5. nexacommerce/backend/app/services/payment_service.py:361
+   Inceleme adayi: odeme onayi; saglayici ve ortam kontrolunu inceleyin.
+
+ATHERIS: yalnizca urun fiyat ve stok dogrulama testi; ayrintilar atheris.log dosyasindadir.
+ZAP: ilgili uygulamanin rapor ve durum dosyalarina bakin.

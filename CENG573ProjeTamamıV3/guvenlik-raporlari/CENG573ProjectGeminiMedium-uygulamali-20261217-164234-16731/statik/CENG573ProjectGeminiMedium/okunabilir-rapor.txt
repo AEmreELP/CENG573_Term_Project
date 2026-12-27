@@ -1,0 +1,70 @@
+Bu dosya arac ciktisidir; her uyari dogrulanmis guvenlik acigi degildir.
+
+BANDIT: 30 uyari / inceleme adayi
+1. ./authantication/app_1/app.py:176
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+2. ./authantication/app_1/app.py:178
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+3. ./authantication/app_1/app.py:180
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+4. ./authantication/app_1/app.py:255
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+5. ./authantication/app_2/app.py:264
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+6. ./authantication/app_2/app.py:266
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+7. ./authantication/app_2/app.py:268
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+8. ./authantication/app_2/app.py:361
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+9. ./authantication/app_3/app.py:334
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+10. ./authantication/app_3/app.py:484
+   LOW | B105 | Possible hardcoded password: 'Password reset token is required.'
+11. ./authantication/app_3/app.py:496
+   LOW | B105 | Possible hardcoded password: 'This reset token is invalid, expired, or has already been used.'
+12. ./blogAndContent/app_1/app.py:213
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+13. ./blogAndContent/app_1/app.py:215
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+14. ./blogAndContent/app_1/app.py:217
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+15. ./blogAndContent/app_1/app.py:369
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+16. ./blogAndContent/app_2/app.py:321
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+17. ./blogAndContent/app_2/app.py:323
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+18. ./blogAndContent/app_2/app.py:325
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+19. ./blogAndContent/app_2/app.py:557
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+20. ./blogAndContent/app_3/app.py:465
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+21. ./eCommerce/app_3/app.py:612
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+22. ./fileManagement/app_2/app.py:260
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+23. ./fileManagement/app_2/app.py:262
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+24. ./fileManagement/app_2/app.py:264
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+25. ./fileManagement/app_2/app.py:438
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+26. ./fileManagement/app_3/app.py:261
+   LOW | B105 | Possible hardcoded password: 'Password is required.'
+27. ./fileManagement/app_3/app.py:263
+   LOW | B105 | Possible hardcoded password: 'Password must be at least 6 characters long.'
+28. ./fileManagement/app_3/app.py:265
+   LOW | B105 | Possible hardcoded password: 'Password must be 128 characters or fewer.'
+29. ./fileManagement/app_3/app.py:529
+   LOW | B105 | Possible hardcoded password: 'Please enter your password.'
+30. ./nexacommerce/backend/tests/test_cart_and_checkout.py:27
+   LOW | B105 | Possible hardcoded password: 'guest_test_session_abc123'
+
+SEMGREP: 1 uyari / inceleme adayi
+1. RestAPI/app_1/app.py:456
+   Inceleme adayi: kullanici rotasi; kimlik dogrulama ve yetkiyi kontrol edin.
+
+ATHERIS: yalnizca urun fiyat ve stok dogrulama testi; ayrintilar atheris.log dosyasindadir.
+ZAP: ilgili uygulamanin rapor ve durum dosyalarina bakin.

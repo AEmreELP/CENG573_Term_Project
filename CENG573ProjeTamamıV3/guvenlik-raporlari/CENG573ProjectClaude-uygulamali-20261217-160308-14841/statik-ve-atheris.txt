@@ -1,0 +1,14 @@
+Raporlar: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectClaude-uygulamali-20261217-160308-14841/statik
+
+CENG573ProjectClaude taraniyor...
+CENG573ProjectClaude Bandit: 1 (1 bulgu olabilir)
+CENG573ProjectClaude Semgrep: 0
+CENG573ProjectClaude Atheris: 0 (yalnizca urun dogrulamasi; loga bakin)
+Okunabilir uyari listesi: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectClaude-uygulamali-20261217-160308-14841/statik/CENG573ProjectClaude/okunabilir-rapor.txt
+BANDIT: 143 uyari / inceleme adayi
+SEMGREP: 0 uyari / inceleme adayi
+ZAP: uygulama taramasi ayri baslatici tarafindan yapilacak
+
+Tamamlandi. Durum ve raporlar: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectClaude-uygulamali-20261217-160308-14841/statik
+ZAP raporlari calisan portlara aittir; hangi projeye ait olduklarini siz kontrol edin.
+Semgrep eslesmeleri inceleme adayidir; Atheris sadece urun dogrulama fonksiyonlarini test eder.

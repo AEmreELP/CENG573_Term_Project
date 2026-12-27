@@ -1,0 +1,10 @@
+Bu dosya arac ciktisidir; her uyari dogrulanmis guvenlik acigi degildir.
+
+BANDIT: 0 uyari / inceleme adayi
+
+SEMGREP: 1 uyari / inceleme adayi
+1. nexacommerce/backend/app/services/auth_service.py:711
+   Inceleme adayi: TOTP kapatiliyor; cagri yolunda yeniden dogrulama var mi kontrol edin.
+
+ATHERIS: yalnizca urun fiyat ve stok dogrulama testi; ayrintilar atheris.log dosyasindadir.
+ZAP: ilgili uygulamanin rapor ve durum dosyalarina bakin.

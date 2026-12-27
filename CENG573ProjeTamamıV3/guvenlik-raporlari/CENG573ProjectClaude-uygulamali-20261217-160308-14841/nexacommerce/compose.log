@@ -1,0 +1,179 @@
+ Image scan179751258814841-backend Building 
+ Image scan179751258814841-worker Building 
+ Image scan179751258814841-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.84kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 345B done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 287B done
+#3 DONE 0.0s
+
+#4 [frontend internal] load metadata for docker.io/library/nginx:1.28-alpine
+#4 DONE 0.1s
+
+#5 [worker internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.1s
+
+#6 [worker internal] load .dockerignore
+#6 transferring context: 84B done
+#6 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 DONE 0.0s
+
+#8 [worker 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#8 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#8 DONE 0.0s
+
+#7 [backend internal] load build context
+#7 transferring context: 40.19kB done
+#7 DONE 0.0s
+
+#9 [worker 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [worker 3/6] COPY requirements.txt .
+#10 CACHED
+
+#11 [worker 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#11 CACHED
+
+#12 [backend 5/6] COPY . .
+#12 DONE 0.0s
+
+#13 [worker 6/6] RUN useradd --create-home app && mkdir -p /data/storage && chown -R app /data/storage
+#13 DONE 0.1s
+
+#14 [worker] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:c176b212a0378846eaf32662f2b0deebec880d7273c3cfec96f9758d901324de done
+#14 exporting config sha256:8f23219b983b6c11da68d10c6376003d692dc963326c5ebd24d32ffe39ab635b done
+#14 exporting attestation manifest sha256:62f17011b76b3553db8a0131292a65931752c0b2fc1a2099018d584190169c8e done
+#14 exporting manifest list sha256:26c85986038a6426766eef147232ad4f936715048edafa468dd7c3d213264878 done
+#14 naming to docker.io/library/scan179751258814841-worker:latest done
+#14 unpacking to docker.io/library/scan179751258814841-worker:latest 0.0s done
+#14 DONE 0.1s
+
+#15 [backend] exporting to image
+#15 exporting layers 0.0s done
+#15 exporting manifest sha256:33f4c0bc25cf51647bc688991a28a1e7df300d61e62e183c1f398910ff187a5b done
+#15 exporting config sha256:7d2b94aa565136dc9ec96dddbe5e58af30a0d2c93f41905e7564b64987980b7f done
+#15 exporting attestation manifest sha256:9f516a9cfc7d7202c2275b817b7d6f333981fe9461cc0b05a70cb8c2e7667e00 done
+#15 exporting manifest list sha256:a42d4ea67ec38d9c37ca329ffba4912f8269a893c260a2e9f69851fb154f8f67 done
+#15 naming to docker.io/library/scan179751258814841-backend:latest done
+#15 unpacking to docker.io/library/scan179751258814841-backend:latest 0.0s done
+#15 DONE 0.1s
+
+#16 [worker] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [backend] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#18 ...
+
+#19 [auth] library/node:pull token for registry-1.docker.io
+#19 DONE 0.0s
+
+#18 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#18 DONE 7.7s
+
+#20 [frontend internal] load .dockerignore
+#20 transferring context: 58B done
+#20 DONE 0.0s
+
+#21 [frontend internal] load build context
+#21 transferring context: 1.30kB done
+#21 DONE 0.0s
+
+#22 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#22 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 done
+#22 DONE 0.0s
+
+#23 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#23 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 done
+#23 DONE 0.0s
+
+#24 [frontend stage-1 2/3] COPY --from=build /app/dist /usr/share/nginx/html
+#24 CACHED
+
+#25 [frontend build 3/6] COPY package.json package-lock.json ./
+#25 CACHED
+
+#26 [frontend build 6/6] RUN npm run build
+#26 CACHED
+
+#27 [frontend build 2/6] WORKDIR /app
+#27 CACHED
+
+#28 [frontend build 4/6] RUN npm ci
+#28 CACHED
+
+#29 [frontend build 5/6] COPY . .
+#29 CACHED
+
+#30 [frontend stage-1 3/3] COPY spa.conf /etc/nginx/conf.d/default.conf
+#30 CACHED
+
+#31 [frontend] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:dd40506b975f7eeab83bc38e8a95c9d1d0b129e0834149f24cacdcdd78cffc52 done
+#31 exporting config sha256:7915544e5634d15fdc4160c60cf1127dcbe18984174393816fc5df2735aa3180 done
+#31 exporting attestation manifest sha256:7a5084d07f454e5c5ee61380fded5492df0b152470e043e7f95950d2f125767d done
+#31 exporting manifest list sha256:2bf50a2ca85c6c0dfc691fab7c108c9b93476af8ff6862ba964d54c483e23559 done
+#31 naming to docker.io/library/scan179751258814841-frontend:latest done
+#31 unpacking to docker.io/library/scan179751258814841-frontend:latest done
+#31 DONE 0.0s
+
+#32 [frontend] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image scan179751258814841-frontend Built 
+ Image scan179751258814841-backend Built 
+ Image scan179751258814841-worker Built 
+ Volume scan179751258814841_pgdata Creating 
+ Volume scan179751258814841_uploads Creating 
+ Network scan179751258814841_default Creating 
+ Volume scan179751258814841_uploads Created 
+ Volume scan179751258814841_pgdata Created 
+ Network scan179751258814841_default Created 
+ Container scan179751258814841-postgres-1 Creating 
+ Container scan179751258814841-redis-1 Creating 
+ Container scan179751258814841-mailpit-1 Creating 
+ Container scan179751258814841-frontend-1 Creating 
+ Container scan179751258814841-frontend-1 Created 
+ Container scan179751258814841-mailpit-1 Created 
+ Container scan179751258814841-redis-1 Created 
+ Container scan179751258814841-postgres-1 Created 
+ Container scan179751258814841-backend-1 Creating 
+ Container scan179751258814841-backend-1 Created 
+ Container scan179751258814841-worker-1 Creating 
+ Container scan179751258814841-nginx-1 Creating 
+ Container scan179751258814841-worker-1 Created 
+ Container scan179751258814841-nginx-1 Created 
+ Container scan179751258814841-redis-1 Starting 
+ Container scan179751258814841-mailpit-1 Starting 
+ Container scan179751258814841-postgres-1 Starting 
+ Container scan179751258814841-frontend-1 Starting 
+ Container scan179751258814841-redis-1 Started 
+ Container scan179751258814841-redis-1 Waiting 
+ Container scan179751258814841-mailpit-1 Started 
+ Container scan179751258814841-postgres-1 Started 
+ Container scan179751258814841-postgres-1 Waiting 
+ Container scan179751258814841-frontend-1 Started 
+ Container scan179751258814841-redis-1 Healthy 
+ Container scan179751258814841-postgres-1 Healthy 
+ Container scan179751258814841-backend-1 Starting 
+ Container scan179751258814841-backend-1 Started 
+ Container scan179751258814841-backend-1 Waiting 
+ Container scan179751258814841-backend-1 Healthy 
+ Container scan179751258814841-worker-1 Starting 
+ Container scan179751258814841-nginx-1 Starting 
+ Container scan179751258814841-worker-1 Started 
+ Container scan179751258814841-nginx-1 Started 

@@ -1,0 +1,23 @@
+
+[Bootstrap] Created initial REST API operator account:
+  Username: api_admin
+  Password: tX1AAe3MEzBNjblu
+  (Tip: set API_ADMIN_PASSWORD before starting app.py to specify your own password.)
+
+ * Serving Flask app 'app:app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:51314
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [17/Dec/2026 16:43:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "[33mGET /sitemap.xml HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "[33mGET /robots.txt HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "[31m[1mGET /api/users HTTP/1.1[0m" 401 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "[33mGET /api/users/ HTTP/1.1[0m" 404 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET /?email=zaproxy@example.com&full_name=ZAP&username=ZAP HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET /?record_id=ZAP HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:43:42] "GET /?email=zaproxy@example.com&full_name=ZAP&record_id=ZAP&username=ZAP HTTP/1.1" 200 -

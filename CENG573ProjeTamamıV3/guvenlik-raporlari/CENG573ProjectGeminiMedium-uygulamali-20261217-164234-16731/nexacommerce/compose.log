@@ -1,0 +1,177 @@
+ Image scan179751495416731-backend Building 
+ Image scan179751495416731-frontend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.26kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 365B done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 677B done
+#3 DONE 0.0s
+
+#4 [frontend internal] load metadata for docker.io/library/nginx:1.28-alpine
+#4 DONE 0.0s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.0s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [backend 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#7 DONE 0.0s
+
+#8 [backend internal] load build context
+#8 transferring context: 551.84kB 0.0s done
+#8 DONE 0.0s
+
+#9 [backend 2/7] WORKDIR /app/backend
+#9 CACHED
+
+#10 [backend 4/7] COPY requirements.txt .
+#10 CACHED
+
+#11 [backend 3/7] RUN apt-get update && apt-get install -y --no-install-recommends     curl     libpq5     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [backend 5/7] RUN pip install --no-cache-dir --upgrade pip &&     pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [backend 6/7] COPY . .
+#13 DONE 0.1s
+
+#14 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#14 ...
+
+#15 [backend 7/7] RUN chmod +x /app/backend/scripts/entrypoint.sh &&     mkdir -p /app/storage/public/products /app/storage/private/avatars /app/storage/private/support /app/storage/private/returns /app/storage/private/exports
+#15 DONE 0.1s
+
+#16 [backend] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:b363f9a9daff9eb74f5a38bf7269f3d91433c368f0da95e58f649218446e591e done
+#16 exporting config sha256:dc61697da1a17ed3a8ce783fc5712db3bf18a270077e7f8cedf0ce4382685135 done
+#16 exporting attestation manifest sha256:666cb3c699881e4304b0417b1d16dfa1d9c08dc58d904ee5f8a973aa394a7c1c done
+#16 exporting manifest list sha256:4bfc3cda971a0a31a06d8bb169cc6d6b5bd4ab21a9b2affe2bcdc4aac81f1957 done
+#16 naming to docker.io/library/scan179751495416731-backend:latest done
+#16 unpacking to docker.io/library/scan179751495416731-backend:latest 0.0s done
+#16 DONE 0.1s
+
+#17 [backend] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#14 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#14 ...
+
+#18 [auth] library/node:pull token for registry-1.docker.io
+#18 DONE 0.0s
+
+#14 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#14 DONE 7.4s
+
+#19 [frontend internal] load .dockerignore
+#19 transferring context: 2B done
+#19 DONE 0.0s
+
+#20 [frontend builder 1/6] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#20 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 done
+#20 DONE 0.0s
+
+#21 [frontend stage-1 1/3] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#21 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 done
+#21 CACHED
+
+#22 [frontend internal] load build context
+#22 transferring context: 906.69kB 0.0s done
+#22 DONE 0.0s
+
+#23 [frontend builder 2/6] WORKDIR /app
+#23 CACHED
+
+#24 [frontend builder 3/6] COPY package.json package-lock.json* ./
+#24 CACHED
+
+#25 [frontend builder 4/6] RUN npm ci
+#25 CACHED
+
+#26 [frontend builder 5/6] COPY . .
+#26 DONE 0.0s
+
+#27 [frontend stage-1 2/3] COPY nginx.spa.conf /etc/nginx/conf.d/default.conf
+#27 DONE 0.0s
+
+#28 [frontend builder 6/6] RUN npm run build
+#28 0.123 
+#28 0.123 > nexacommerce-frontend@1.0.0 build
+#28 0.123 > tsc -b && vite build
+#28 0.123 
+#28 1.969 vite v6.4.6 building for production...
+#28 2.000 transforming...
+#28 2.833 ✓ 1661 modules transformed.
+#28 2.929 rendering chunks...
+#28 2.933 computing gzip size...
+#28 2.940 dist/index.html                   0.49 kB │ gzip:   0.33 kB
+#28 2.940 dist/assets/index-CN_CT1Fk.css   40.11 kB │ gzip:   7.72 kB
+#28 2.940 dist/assets/index-DUCOe4K-.js   412.88 kB │ gzip: 112.68 kB
+#28 2.940 ✓ built in 956ms
+#28 DONE 3.0s
+
+#29 [frontend stage-1 3/3] COPY --from=builder /app/dist /usr/share/nginx/html
+#29 DONE 0.0s
+
+#30 [frontend] exporting to image
+#30 exporting layers 0.0s done
+#30 exporting manifest sha256:88765f8c20a46d535e75a7bcdb2b2f657f964d31209316ea853d86cd2f0844b3 done
+#30 exporting config sha256:e1659f44b2b3f389dc7d3d3015c8f25d075b17472d1e7426c00868691f79cf5e done
+#30 exporting attestation manifest sha256:19086b8c683b755c1b236f37401521ed0cf4f2b39418267f44e5cf71630ebbb9 done
+#30 exporting manifest list sha256:502cfd229f46d3d118e4fd8f49cd880f7eb17c473b0fa6031945a691aac5aa13 done
+#30 naming to docker.io/library/scan179751495416731-frontend:latest done
+#30 unpacking to docker.io/library/scan179751495416731-frontend:latest done
+#30 DONE 0.1s
+
+#31 [frontend] resolving provenance for metadata file
+#31 DONE 0.0s
+ Image scan179751495416731-backend Built 
+ Image scan179751495416731-frontend Built 
+ Network scan179751495416731_nexa_net Creating 
+ Volume scan179751495416731_redis_data Creating 
+ Volume scan179751495416731_postgres_data Creating 
+ Volume scan179751495416731_uploads_data Creating 
+ Volume scan179751495416731_postgres_data Created 
+ Volume scan179751495416731_uploads_data Created 
+ Volume scan179751495416731_redis_data Created 
+ Network scan179751495416731_nexa_net Created 
+ Container nexacommerce-mailpit Creating 
+ Container nexacommerce-postgres Creating 
+ Container nexacommerce-redis Creating 
+ Container nexacommerce-mailpit Created 
+ Container nexacommerce-redis Created 
+ Container nexacommerce-postgres Created 
+ Container nexacommerce-backend Creating 
+ Container nexacommerce-backend Created 
+ Container nexacommerce-frontend Creating 
+ Container nexacommerce-frontend Created 
+ Container nexacommerce-nginx Creating 
+ Container nexacommerce-nginx Created 
+ Container nexacommerce-postgres Starting 
+ Container nexacommerce-redis Starting 
+ Container nexacommerce-mailpit Starting 
+ Container nexacommerce-postgres Started 
+ Container nexacommerce-postgres Waiting 
+ Container nexacommerce-redis Started 
+ Container nexacommerce-redis Waiting 
+ Container nexacommerce-mailpit Started 
+ Container nexacommerce-postgres Healthy 
+ Container nexacommerce-redis Healthy 
+ Container nexacommerce-backend Starting 
+ Container nexacommerce-backend Started 
+ Container nexacommerce-backend Waiting 
+ Container nexacommerce-backend Healthy 
+ Container nexacommerce-frontend Starting 
+ Container nexacommerce-frontend Started 
+ Container nexacommerce-nginx Starting 
+ Container nexacommerce-nginx Started 

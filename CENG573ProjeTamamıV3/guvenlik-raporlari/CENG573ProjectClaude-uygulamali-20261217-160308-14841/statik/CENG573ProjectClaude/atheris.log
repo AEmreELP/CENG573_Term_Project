@@ -1,0 +1,18 @@
+Collecting atheris
+  Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (17 kB)
+Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.9/36.9 MB 5.5 MB/s eta 0:00:00
+Installing collected packages: atheris
+Successfully installed atheris-3.1.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3267518029
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 21 ft: 21 corp: 1/1b exec/s: 0 rss: 81Mb
+#218	NEW    cov: 35 ft: 35 corp: 2/6b lim: 6 exec/s: 0 rss: 81Mb L: 5/5 MS: 1 InsertRepeatedBytes-
+#10000	DONE   cov: 35 ft: 35 corp: 2/6b lim: 98 exec/s: 0 rss: 81Mb
+Done 10000 runs in 0 second(s)

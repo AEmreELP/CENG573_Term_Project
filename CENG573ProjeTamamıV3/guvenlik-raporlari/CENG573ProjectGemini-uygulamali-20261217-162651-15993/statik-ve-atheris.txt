@@ -1,0 +1,14 @@
+Raporlar: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectGemini-uygulamali-20261217-162651-15993/statik
+
+CENG573ProjectGemini taraniyor...
+CENG573ProjectGemini Bandit: 0 (1 bulgu olabilir)
+CENG573ProjectGemini Semgrep: 0
+CENG573ProjectGemini Atheris: 0 (yalnizca urun dogrulamasi; loga bakin)
+Okunabilir uyari listesi: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectGemini-uygulamali-20261217-162651-15993/statik/CENG573ProjectGemini/okunabilir-rapor.txt
+BANDIT: 0 uyari / inceleme adayi
+SEMGREP: 1 uyari / inceleme adayi
+ZAP: uygulama taramasi ayri baslatici tarafindan yapilacak
+
+Tamamlandi. Durum ve raporlar: /Users/elp/Documents/CENG573ProjeTamamıV3/guvenlik-raporlari/CENG573ProjectGemini-uygulamali-20261217-162651-15993/statik
+ZAP raporlari calisan portlara aittir; hangi projeye ait olduklarini siz kontrol edin.
+Semgrep eslesmeleri inceleme adayidir; Atheris sadece urun dogrulama fonksiyonlarini test eder.

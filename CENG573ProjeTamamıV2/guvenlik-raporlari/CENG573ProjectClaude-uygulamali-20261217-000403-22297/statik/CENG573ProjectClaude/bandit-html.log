@@ -1,0 +1,7 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.2
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+[html]	INFO	HTML output written to file: /Users/elp/Documents/CENG573ProjeTamamıV2/guvenlik-raporlari/CENG573ProjectClaude-uygulamali-20261217-000403-22297/statik/CENG573ProjectClaude/bandit.html

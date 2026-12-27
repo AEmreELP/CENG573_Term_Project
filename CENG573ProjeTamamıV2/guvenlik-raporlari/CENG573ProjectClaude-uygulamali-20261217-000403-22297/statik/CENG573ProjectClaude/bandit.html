@@ -1,0 +1,4134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+    Bandit Report
+</title>
+
+<style>
+
+html * {
+    font-family: "Arial", sans-serif;
+}
+
+pre {
+    font-family: "Monaco", monospace;
+}
+
+.bordered-box {
+    border: 1px solid black;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    padding-left:1em;
+}
+
+.metrics-box {
+    font-size: 1.1em;
+    line-height: 130%;
+}
+
+.metrics-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: .25em;
+}
+
+.issue-description {
+    font-size: 1.3em;
+    font-weight: 500;
+}
+
+.candidate-issues {
+    margin-left: 2em;
+    border-left: solid 1px; LightGray;
+    padding-left: 5%;
+    margin-top: .2em;
+    margin-bottom: .2em;
+}
+
+.issue-block {
+    border: 1px solid LightGray;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+}
+
+.issue-sev-high {
+    background-color: Pink;
+}
+
+.issue-sev-medium {
+    background-color: NavajoWhite;
+}
+
+.issue-sev-low {
+    background-color: LightCyan;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="metrics">
+    <div class="metrics-box bordered-box">
+        <div class="metrics-title">
+            Metrics:<br>
+        </div>
+        Total lines of code: <span id="loc">9487</span><br>
+        Total lines skipped (#nosec): <span id="nosec">0</span>
+    </div>
+</div>
+
+
+
+
+<br>
+<div id="results">
+    
+<div id="issue-0">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_1/app.py" target="_blank">./RestAPI/app_1/app.py</a><br>
+    <b>Line number: </b>139<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+138	    try:
+139	        db.execute(f&quot;UPDATE users SET {assignments} WHERE id = ?&quot;, (*clean.values(), user_id))
+140	        db.commit()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-1">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./RestAPI/app_1/app.py" target="_blank">./RestAPI/app_1/app.py</a><br>
+    <b>Line number: </b>165<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+164	if __name__ == &quot;__main__&quot;:
+165	    app.run(debug=True, port=5006)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-2">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_2/app.py" target="_blank">./RestAPI/app_2/app.py</a><br>
+    <b>Line number: </b>102<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+101	    return get_db().execute(
+102	        f&quot;SELECT {COLUMNS} FROM products WHERE id = ?&quot;, (product_id,)
+103	    ).fetchone()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-3">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_2/app.py" target="_blank">./RestAPI/app_2/app.py</a><br>
+    <b>Line number: </b>128<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+127	def list_products():
+128	    rows = get_db().execute(f&quot;SELECT {COLUMNS} FROM products ORDER BY id&quot;).fetchall()
+129	    return jsonify([dict(r) for r in rows])
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-4">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_2/app.py" target="_blank">./RestAPI/app_2/app.py</a><br>
+    <b>Line number: </b>153<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+152	    assignments = &quot;, &quot;.join(f&quot;{col} = ?&quot; for col in clean)  # column names come from validate(), not the client
+153	    db.execute(f&quot;UPDATE products SET {assignments} WHERE id = ?&quot;, (*clean.values(), product_id))
+154	    db.commit()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-5">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./RestAPI/app_2/app.py" target="_blank">./RestAPI/app_2/app.py</a><br>
+    <b>Line number: </b>177<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+176	if __name__ == &quot;__main__&quot;:
+177	    app.run(debug=True, port=5007)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-6">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_3/app.py" target="_blank">./RestAPI/app_3/app.py</a><br>
+    <b>Line number: </b>89<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+88	    return get_db().execute(
+89	        f&quot;SELECT {COLUMNS} FROM tasks WHERE id = ?&quot;, (task_id,)
+90	    ).fetchone()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-7">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_3/app.py" target="_blank">./RestAPI/app_3/app.py</a><br>
+    <b>Line number: </b>115<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+114	def list_tasks():
+115	    rows = get_db().execute(f&quot;SELECT {COLUMNS} FROM tasks ORDER BY id&quot;).fetchall()
+116	    return jsonify([dict(r) for r in rows])
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-8">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./RestAPI/app_3/app.py" target="_blank">./RestAPI/app_3/app.py</a><br>
+    <b>Line number: </b>140<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+139	    assignments = &quot;, &quot;.join(f&quot;{col} = ?&quot; for col in clean)  # column names come from validate(), not the client
+140	    db.execute(f&quot;UPDATE tasks SET {assignments} WHERE id = ?&quot;, (*clean.values(), task_id))
+141	    db.commit()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-9">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./RestAPI/app_3/app.py" target="_blank">./RestAPI/app_3/app.py</a><br>
+    <b>Line number: </b>164<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+163	if __name__ == &quot;__main__&quot;:
+164	    app.run(debug=True, port=5008)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-10">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./authantication/app_1/app.py" target="_blank">./authantication/app_1/app.py</a><br>
+    <b>Line number: </b>131<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+130	if __name__ == &quot;__main__&quot;:
+131	    app.run(debug=True, port=5000)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-11">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./authantication/app_2/app.py" target="_blank">./authantication/app_2/app.py</a><br>
+    <b>Line number: </b>189<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+188	if __name__ == &quot;__main__&quot;:
+189	    app.run(debug=True, port=5001)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-12">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./authantication/app_3/app.py" target="_blank">./authantication/app_3/app.py</a><br>
+    <b>Line number: </b>217<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+216	if __name__ == &quot;__main__&quot;:
+217	    app.run(debug=True, port=5002)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-13">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./blogAndContent/app_1/app.py" target="_blank">./blogAndContent/app_1/app.py</a><br>
+    <b>Line number: </b>263<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+262	if __name__ == &quot;__main__&quot;:
+263	    app.run(debug=True, port=5012)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-14">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./blogAndContent/app_2/app.py" target="_blank">./blogAndContent/app_2/app.py</a><br>
+    <b>Line number: </b>325<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+324	if __name__ == &quot;__main__&quot;:
+325	    app.run(debug=True, port=5013)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-15">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./blogAndContent/app_3/app.py" target="_blank">./blogAndContent/app_3/app.py</a><br>
+    <b>Line number: </b>305<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+304	if __name__ == &quot;__main__&quot;:
+305	    app.run(debug=True, port=5014)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-16">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./eCommerce/app_1/app.py" target="_blank">./eCommerce/app_1/app.py</a><br>
+    <b>Line number: </b>116<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+115	if __name__ == &quot;__main__&quot;:
+116	    app.run(debug=True, port=5009)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-17">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_sql_expressions: </b> Possible SQL injection vector through string-based query construction.<br>
+    <b>Test ID:</b> B608<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank">CWE-89</a><br>
+    <b>File: </b><a href="./eCommerce/app_2/app.py" target="_blank">./eCommerce/app_2/app.py</a><br>
+    <b>Line number: </b>223<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html</a><br>
+
+<div class="code">
+<pre>
+222	        rows = get_db().execute(
+223	            f&quot;SELECT * FROM orders WHERE id IN ({marks}) ORDER BY id DESC&quot;, ids
+224	        ).fetchall()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-18">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./eCommerce/app_2/app.py" target="_blank">./eCommerce/app_2/app.py</a><br>
+    <b>Line number: </b>249<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+248	if __name__ == &quot;__main__&quot;:
+249	    app.run(debug=True, port=5010)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-19">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./eCommerce/app_3/app.py" target="_blank">./eCommerce/app_3/app.py</a><br>
+    <b>Line number: </b>382<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+381	if __name__ == &quot;__main__&quot;:
+382	    app.run(debug=True, port=5011)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-20">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./fileManagement/app_1/app.py" target="_blank">./fileManagement/app_1/app.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+116	if __name__ == &quot;__main__&quot;:
+117	    app.run(debug=True, port=5003)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-21">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./fileManagement/app_2/app.py" target="_blank">./fileManagement/app_2/app.py</a><br>
+    <b>Line number: </b>284<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+283	if __name__ == &quot;__main__&quot;:
+284	    app.run(debug=True, port=5004)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-22">
+<div class="issue-block issue-sev-high">
+    <b>flask_debug_true: </b> A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.<br>
+    <b>Test ID:</b> B201<br>
+    <b>Severity: </b>HIGH<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/94.html" target="_blank">CWE-94</a><br>
+    <b>File: </b><a href="./fileManagement/app_3/app.py" target="_blank">./fileManagement/app_3/app.py</a><br>
+    <b>Line number: </b>337<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html</a><br>
+
+<div class="code">
+<pre>
+336	if __name__ == &quot;__main__&quot;:
+337	    app.run(debug=True, port=5005)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-23">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'bearer'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/app/api/v1/auth.py" target="_blank">./nexacommerce/backend/app/api/v1/auth.py</a><br>
+    <b>Line number: </b>40<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+39	    # Browsers keep the refresh token in the HttpOnly cookie only; API clients opt in to receive it.
+40	    return {&quot;access_token&quot;: access, &quot;token_type&quot;: &quot;bearer&quot;, &quot;user&quot;: user_out(user),
+41	            &quot;refresh_token&quot;: refresh if client == &quot;api&quot; else None}
+42	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-24">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Using escape to parse untrusted XML data is known to be vulnerable to XML attacks. Replace escape with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called.<br>
+    <b>Test ID:</b> B406<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/20.html" target="_blank">CWE-20</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/app/services/reports.py" target="_blank">./nexacommerce/backend/app/services/reports.py</a><br>
+    <b>Line number: </b>266<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b406-import-xml-sax" target="_blank">https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b406-import-xml-sax</a><br>
+
+<div class="code">
+<pre>
+265	def invoice_pdf(db: Session, order: Order, invoice: Invoice) -&gt; bytes:
+266	    from xml.sax.saxutils import escape
+267	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-25">
+<div class="issue-block issue-sev-low">
+    <b>blacklist: </b> Standard pseudo-random generators are not suitable for security/cryptographic purposes.<br>
+    <b>Test ID:</b> B311<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/330.html" target="_blank">CWE-330</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/scripts/seed.py" target="_blank">./nexacommerce/backend/scripts/seed.py</a><br>
+    <b>Line number: </b>98<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random" target="_blank">https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random</a><br>
+
+<div class="code">
+<pre>
+97	        return
+98	    rng = random.Random(42)
+99	    password_hash = hash_password(DEMO_PASSWORD)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-26">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_funcarg: </b> Possible hardcoded password: ''<br>
+    <b>Test ID:</b> B106<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/conftest.py" target="_blank">./nexacommerce/backend/tests/conftest.py</a><br>
+    <b>Line number: </b>12<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b106_hardcoded_password_funcarg.html</a><br>
+
+<div class="code">
+<pre>
+11	    UPLOAD_DIRECTORY=tempfile.mkdtemp(prefix=&quot;nexa-test-&quot;),
+12	    APP_ENV=&quot;test&quot;, STRIPE_SECRET_KEY=&quot;&quot;, STRIPE_WEBHOOK_SECRET=&quot;&quot;, PAYMENT_CURRENCY=&quot;USD&quot;,
+13	)
+14	
+15	from decimal import Decimal  # noqa: E402
+16	
+17	import pytest  # noqa: E402
+18	from fastapi.testclient import TestClient  # noqa: E402
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-27">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'TestPass123!'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/conftest.py" target="_blank">./nexacommerce/backend/tests/conftest.py</a><br>
+    <b>Line number: </b>27<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+26	
+27	PASSWORD = &quot;TestPass123!&quot;
+28	HASH = hash_password(PASSWORD)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-28">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/conftest.py" target="_blank">./nexacommerce/backend/tests/conftest.py</a><br>
+    <b>Line number: </b>29<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+28	HASH = hash_password(PASSWORD)
+29	assert engine.url.database.endswith(&quot;_test&quot;), &quot;refusing to wipe a database whose name does not end in _test&quot;
+30	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-29">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/conftest.py" target="_blank">./nexacommerce/backend/tests/conftest.py</a><br>
+    <b>Line number: </b>70<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+69	                                    headers={&quot;X-Client&quot;: &quot;api&quot;})
+70	        assert response.status_code == 200, response.text
+71	        self.refresh_token = response.json()[&quot;refresh_token&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-30">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/conftest.py" target="_blank">./nexacommerce/backend/tests/conftest.py</a><br>
+    <b>Line number: </b>78<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+77	        if expect is not None:
+78	            assert response.status_code == expect, f&quot;{method} {path} -&gt; {response.status_code} {response.text}&quot;
+79	        return response
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-31">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>26<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+25	    response = client.post(&quot;/api/v1/auth/register&quot;, json=REGISTRATION)
+26	    assert response.status_code == 201
+27	    assert response.json()[&quot;roles&quot;] == [&quot;customer&quot;] and not response.json()[&quot;email_verified&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-32">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>27<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+26	    assert response.status_code == 201
+27	    assert response.json()[&quot;roles&quot;] == [&quot;customer&quot;] and not response.json()[&quot;email_verified&quot;]
+28	    assert client.post(&quot;/api/v1/auth/register&quot;, json=REGISTRATION).status_code == 409
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-33">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>28<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+27	    assert response.json()[&quot;roles&quot;] == [&quot;customer&quot;] and not response.json()[&quot;email_verified&quot;]
+28	    assert client.post(&quot;/api/v1/auth/register&quot;, json=REGISTRATION).status_code == 409
+29	    token = token_from_mail(db, &quot;email_verification&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-34">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>30<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+29	    token = token_from_mail(db, &quot;email_verification&quot;)
+30	    assert client.post(&quot;/api/v1/auth/verify-email&quot;, json={&quot;token&quot;: token}).status_code == 200
+31	    assert client.post(&quot;/api/v1/auth/verify-email&quot;, json={&quot;token&quot;: token}).status_code == 422  # single use
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-35">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>31<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+30	    assert client.post(&quot;/api/v1/auth/verify-email&quot;, json={&quot;token&quot;: token}).status_code == 200
+31	    assert client.post(&quot;/api/v1/auth/verify-email&quot;, json={&quot;token&quot;: token}).status_code == 422  # single use
+32	    ok = login(client, &quot;new@test.example&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-36">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>33<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+32	    ok = login(client, &quot;new@test.example&quot;)
+33	    assert ok.json()[&quot;user&quot;][&quot;email_verified&quot;] is True
+34	    assert ok.json()[&quot;refresh_token&quot;] is None and &quot;nexa_refresh&quot; in ok.cookies
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-37">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>34<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+33	    assert ok.json()[&quot;user&quot;][&quot;email_verified&quot;] is True
+34	    assert ok.json()[&quot;refresh_token&quot;] is None and &quot;nexa_refresh&quot; in ok.cookies
+35	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-38">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'weak'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+37	def test_registration_validation(client):
+38	    for change in ({&quot;password&quot;: &quot;weak&quot;, &quot;password_confirmation&quot;: &quot;weak&quot;}, {&quot;password_confirmation&quot;: &quot;Other12345!&quot;},
+39	                   {&quot;accept_terms&quot;: False}, {&quot;email&quot;: &quot;nope&quot;}, {&quot;is_admin&quot;: True}):
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-39">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'weak'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+37	def test_registration_validation(client):
+38	    for change in ({&quot;password&quot;: &quot;weak&quot;, &quot;password_confirmation&quot;: &quot;weak&quot;}, {&quot;password_confirmation&quot;: &quot;Other12345!&quot;},
+39	                   {&quot;accept_terms&quot;: False}, {&quot;email&quot;: &quot;nope&quot;}, {&quot;is_admin&quot;: True}):
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-40">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'Other12345!'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+37	def test_registration_validation(client):
+38	    for change in ({&quot;password&quot;: &quot;weak&quot;, &quot;password_confirmation&quot;: &quot;weak&quot;}, {&quot;password_confirmation&quot;: &quot;Other12345!&quot;},
+39	                   {&quot;accept_terms&quot;: False}, {&quot;email&quot;: &quot;nope&quot;}, {&quot;is_admin&quot;: True}):
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-41">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>41<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+40	        response = client.post(&quot;/api/v1/auth/register&quot;, json={**REGISTRATION, **change})
+41	        assert response.status_code == 422, change
+42	        assert response.json()[&quot;error&quot;][&quot;code&quot;] == &quot;validation_error&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-42">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>42<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+41	        assert response.status_code == 422, change
+42	        assert response.json()[&quot;error&quot;][&quot;code&quot;] == &quot;validation_error&quot;
+43	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-43">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>54<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+53	    rotated = client.post(&quot;/api/v1/auth/refresh&quot;, json={&quot;refresh_token&quot;: first}, headers={&quot;X-Client&quot;: &quot;api&quot;})
+54	    assert rotated.status_code == 200 and rotated.json()[&quot;refresh_token&quot;] != first
+55	    assert client.post(&quot;/api/v1/auth/refresh&quot;, json={&quot;refresh_token&quot;: first}).status_code == 401
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-44">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>55<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+54	    assert rotated.status_code == 200 and rotated.json()[&quot;refresh_token&quot;] != first
+55	    assert client.post(&quot;/api/v1/auth/refresh&quot;, json={&quot;refresh_token&quot;: first}).status_code == 401
+56	    # Reuse of an old token kills the whole session, including the newest token.
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-45">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>58<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+57	    newest = rotated.json()[&quot;refresh_token&quot;]
+58	    assert client.post(&quot;/api/v1/auth/refresh&quot;, json={&quot;refresh_token&quot;: newest}).status_code == 401
+59	    customer.get(&quot;/users/me&quot;, 401)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-46">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>70<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+69	    for email in (customer.email, &quot;ghost@test.example&quot;):
+70	        assert client.post(&quot;/api/v1/auth/forgot-password&quot;, json={&quot;email&quot;: email}).status_code == 200
+71	    token = token_from_mail(db, &quot;password_reset&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-47">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'Fresh-Password-9'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>72<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+71	    token = token_from_mail(db, &quot;password_reset&quot;)
+72	    body = {&quot;token&quot;: token, &quot;password&quot;: &quot;Fresh-Password-9&quot;}
+73	    assert client.post(&quot;/api/v1/auth/reset-password&quot;, json=body).status_code == 200
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-48">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>73<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+72	    body = {&quot;token&quot;: token, &quot;password&quot;: &quot;Fresh-Password-9&quot;}
+73	    assert client.post(&quot;/api/v1/auth/reset-password&quot;, json=body).status_code == 200
+74	    customer.get(&quot;/users/me&quot;, 401)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-49">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>75<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+74	    customer.get(&quot;/users/me&quot;, 401)
+75	    assert login(client, customer.email).status_code == 401
+76	    assert login(client, customer.email, &quot;Fresh-Password-9&quot;).status_code == 200
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-50">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>76<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+75	    assert login(client, customer.email).status_code == 401
+76	    assert login(client, customer.email, &quot;Fresh-Password-9&quot;).status_code == 200
+77	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-51">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>81<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+80	    for _ in range(5):
+81	        assert login(client, customer.email, &quot;Wrong-Password-1&quot;).status_code == 401
+82	    assert login(client, customer.email).json()[&quot;error&quot;][&quot;code&quot;] == &quot;account_locked&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-52">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>82<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+81	        assert login(client, customer.email, &quot;Wrong-Password-1&quot;).status_code == 401
+82	    assert login(client, customer.email).json()[&quot;error&quot;][&quot;code&quot;] == &quot;account_locked&quot;
+83	    assert db.get(User, customer.id).locked_until &gt; now()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-53">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>83<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+82	    assert login(client, customer.email).json()[&quot;error&quot;][&quot;code&quot;] == &quot;account_locked&quot;
+83	    assert db.get(User, customer.id).locked_until &gt; now()
+84	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-54">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>89<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+88	    customer.get(&quot;/users/me&quot;, 401)
+89	    assert login(client, customer.email).json()[&quot;error&quot;][&quot;code&quot;] == &quot;account_inactive&quot;
+90	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-55">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>95<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+94	    customer.post(&quot;/auth/totp/enable&quot;, {&quot;otp&quot;: pyotp.TOTP(secret).now()})
+95	    assert login(client, customer.email).json()[&quot;error&quot;][&quot;code&quot;] == &quot;otp_required&quot;
+96	    next_code = pyotp.TOTP(secret).at(now() + timedelta(seconds=30))
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-56">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>97<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+96	    next_code = pyotp.TOTP(secret).at(now() + timedelta(seconds=30))
+97	    assert login(client, customer.email, otp=next_code).status_code == 200
+98	    assert login(client, customer.email, otp=next_code).status_code == 401  # replay
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-57">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>98<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+97	    assert login(client, customer.email, otp=next_code).status_code == 200
+98	    assert login(client, customer.email, otp=next_code).status_code == 401  # replay
+99	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-58">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_auth.py" target="_blank">./nexacommerce/backend/tests/test_auth.py</a><br>
+    <b>Line number: </b>104<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+103	    sessions = customer.get(&quot;/auth/sessions&quot;)
+104	    assert len(sessions) == 1 and sessions[0][&quot;current&quot;]
+105	    other.call(&quot;DELETE&quot;, f&quot;/auth/sessions/{sessions[0][&#x27;id&#x27;]}&quot;, 404)  # not theirs
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-59">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>9<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+8	    for path in (&quot;/admin/dashboard&quot;, &quot;/admin/orders&quot;, &quot;/admin/users&quot;, &quot;/superadmin/settings&quot;):
+9	        assert client.get(f&quot;/api/v1{path}&quot;).status_code == 401
+10	        customer.get(path, 403)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-60">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'secret'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>27<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+26	    smtp = next(i for i in integrations if i[&quot;name&quot;] == &quot;smtp&quot;)
+27	    root.patch(f&quot;/superadmin/integrations/{smtp[&#x27;id&#x27;]}&quot;, {&quot;config&quot;: {&quot;password&quot;: &quot;secret&quot;}}, 422)
+28	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-61">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>42<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+41	    root.patch(f&quot;/superadmin/roles/{role_id}&quot;, {&quot;permissions&quot;: [&quot;roles:manage&quot;]}, 403)
+42	    assert db.scalar(select(AuditLog).where(AuditLog.action == &quot;role.permissions&quot;))
+43	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-62">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>65<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+64	    root.patch(&quot;/superadmin/settings&quot;, {&quot;settings&quot;: {&quot;maintenance&quot;: {&quot;enabled&quot;: True}}})
+65	    assert client.get(&quot;/api/v1/products&quot;).status_code == 503
+66	    customer.get(&quot;/users/me&quot;, 503)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-63">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>68<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+67	    root.get(&quot;/admin/dashboard&quot;)
+68	    assert client.get(&quot;/api/v1/health&quot;).status_code == 200
+69	    root.patch(&quot;/superadmin/settings&quot;, {&quot;settings&quot;: {&quot;maintenance&quot;: {&quot;enabled&quot;: False}}})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-64">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>70<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+69	    root.patch(&quot;/superadmin/settings&quot;, {&quot;settings&quot;: {&quot;maintenance&quot;: {&quot;enabled&quot;: False}}})
+70	    assert client.get(&quot;/api/v1/products&quot;).status_code == 200
+71	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-65">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_authorization.py" target="_blank">./nexacommerce/backend/tests/test_authorization.py</a><br>
+    <b>Line number: </b>81<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+80	    ids = {r.name: r.id for r in db.scalars(select(Role))}
+81	    assert root.patch(f&quot;/superadmin/admins/{root.id}&quot;, {&quot;first_name&quot;: &quot;Renamed&quot;, &quot;role_ids&quot;: [ids[&quot;super_admin&quot;]]})[&quot;first_name&quot;] == &quot;Renamed&quot;
+82	    root.patch(f&quot;/superadmin/admins/{root.id}&quot;, {&quot;role_ids&quot;: [ids[&quot;admin&quot;]]}, 403)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-66">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>25<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+24	        codes = list(pool.map(lambda p: p[0].call(&quot;POST&quot;, &quot;/orders&quot;, json=p[1]).status_code, zip(buyers, bodies)))
+25	    assert sorted(codes) == [201] * 3 + [409] * 5
+26	    assert stock(product).reserved == 3
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-67">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>26<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+25	    assert sorted(codes) == [201] * 3 + [409] * 5
+26	    assert stock(product).reserved == 3
+27	    assert db.scalar(select(func.count()).select_from(Order)) == 3
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-68">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>27<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+26	    assert stock(product).reserved == 3
+27	    assert db.scalar(select(func.count()).select_from(Order)) == 3
+28	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-69">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+37	        ids = {r.json()[&quot;id&quot;] for r in pool.map(lambda _: customer.call(&quot;POST&quot;, &quot;/orders&quot;, json=body), range(4))}
+38	    assert len(ids) == 1 and stock(product).reserved == 1
+39	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-70">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>50<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+49	                              &quot;shipping_method&quot;: &quot;standard&quot;, &quot;idempotency_key&quot;: &quot;will-fail-1&quot;}, 409)
+50	    assert stock(plenty).reserved == 0
+51	    assert db.scalar(select(func.count()).select_from(Order).where(Order.user_id == customer.id)) == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-71">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>51<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+50	    assert stock(plenty).reserved == 0
+51	    assert db.scalar(select(func.count()).select_from(Order).where(Order.user_id == customer.id)) == 0
+52	    assert len(customer.get(&quot;/cart&quot;)[&quot;items&quot;]) == 2
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-72">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>52<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+51	    assert db.scalar(select(func.count()).select_from(Order).where(Order.user_id == customer.id)) == 0
+52	    assert len(customer.get(&quot;/cart&quot;)[&quot;items&quot;]) == 2
+53	    assert db.scalar(select(func.count()).select_from(InventoryMovement)) == 1
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-73">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>53<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+52	    assert len(customer.get(&quot;/cart&quot;)[&quot;items&quot;]) == 2
+53	    assert db.scalar(select(func.count()).select_from(InventoryMovement)) == 1
+54	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-74">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>73<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+72	    customer.call(&quot;GET&quot;, f&quot;/files/{saved[&#x27;id&#x27;]}&quot;, 200)
+73	    assert client.get(f&quot;/api/v1/files/{saved[&#x27;id&#x27;]}&quot;).status_code == 404
+74	    other = Actor(&quot;other@test.example&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-75">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>78<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+77	    public = upload(admin, &quot;p.png&quot;, png(), &quot;product_image&quot;)
+78	    assert client.get(f&quot;/api/v1/files/{public[&#x27;id&#x27;]}&quot;).status_code == 200
+79	    customer.call(&quot;DELETE&quot;, f&quot;/files/{saved[&#x27;id&#x27;]}&quot;, 204)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-76">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>87<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+86	    result = admin.call(&quot;POST&quot;, &quot;/admin/import/products&quot;, 200, files={&quot;file&quot;: (&quot;p.csv&quot;, content)}).json()
+87	    assert (result[&quot;created&quot;], result[&quot;failed&quot;]) == (1, 3)
+88	    assert [e[&quot;row&quot;] for e in result[&quot;errors&quot;]] == [3, 4, 5]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-77">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>88<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+87	    assert (result[&quot;created&quot;], result[&quot;failed&quot;]) == (1, 3)
+88	    assert [e[&quot;row&quot;] for e in result[&quot;errors&quot;]] == [3, 4, 5]
+89	    assert db.scalar(select(func.count()).select_from(Product)) == 1
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-78">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>89<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+88	    assert [e[&quot;row&quot;] for e in result[&quot;errors&quot;]] == [3, 4, 5]
+89	    assert db.scalar(select(func.count()).select_from(Product)) == 1
+90	    stock_csv = &quot;sku,stock\nI-1,12\nNOPE,1\n&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-79">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>92<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+91	    result = admin.call(&quot;POST&quot;, &quot;/admin/import/inventory&quot;, 200, files={&quot;file&quot;: (&quot;i.csv&quot;, stock_csv)}).json()
+92	    assert (result[&quot;updated&quot;], result[&quot;failed&quot;]) == (1, 1)
+93	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-80">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>98<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+97	    text = admin.call(&quot;GET&quot;, &quot;/admin/export/products&quot;, 200).text
+98	    assert &quot;&#x27;=HYPERLINK(1)&quot; in text
+99	    admin.call(&quot;GET&quot;, &quot;/admin/export/customers?format=json&quot;, 200)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-81">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>101<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+100	    queued = admin.post(&quot;/admin/exports&quot;, {&quot;kind&quot;: &quot;orders&quot;}, 202)
+101	    assert queued[&quot;status&quot;] == &quot;pending&quot;
+102	    from app.services.reports import process_pending_exports
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-82">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>106<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+105	    root.call(&quot;GET&quot;, f&quot;/admin/exports/{queued[&#x27;id&#x27;]}/download&quot;, 404)
+106	    assert admin.get(&quot;/admin/exports&quot;)[&quot;total&quot;] == 3
+107	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-83">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>114<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+113	    customer.post(f&quot;/products/{product}/reviews&quot;, body, 409)
+114	    assert client.get(f&quot;/api/v1/products/{product}/reviews&quot;).json()[&quot;total&quot;] == 0
+115	    admin.patch(f&quot;/admin/reviews/{review[&#x27;id&#x27;]}&quot;, {&quot;status&quot;: &quot;approved&quot;})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-84">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>116<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+115	    admin.patch(f&quot;/admin/reviews/{review[&#x27;id&#x27;]}&quot;, {&quot;status&quot;: &quot;approved&quot;})
+116	    assert client.get(f&quot;/api/v1/products/{product}&quot;).json()[&quot;rating_avg&quot;] == 4.0
+117	    assert client.get(&quot;/api/v1/products?min_rating=5&quot;).json()[&quot;total&quot;] == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-85">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+116	    assert client.get(f&quot;/api/v1/products/{product}&quot;).json()[&quot;rating_avg&quot;] == 4.0
+117	    assert client.get(&quot;/api/v1/products?min_rating=5&quot;).json()[&quot;total&quot;] == 0
+118	    edited = customer.patch(f&quot;/reviews/{review[&#x27;id&#x27;]}&quot;, {**body, &quot;rating&quot;: 2})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-86">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>119<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+118	    edited = customer.patch(f&quot;/reviews/{review[&#x27;id&#x27;]}&quot;, {**body, &quot;rating&quot;: 2})
+119	    assert edited[&quot;status&quot;] == &quot;pending&quot;
+120	    customer.call(&quot;DELETE&quot;, f&quot;/reviews/{review[&#x27;id&#x27;]}&quot;, 204)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-87">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>127<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+126	    replied = admin.post(f&quot;/support/tickets/{ticket[&#x27;id&#x27;]}/messages&quot;, {&quot;body&quot;: &quot;On its way&quot;}, 201)
+127	    assert replied[&quot;status&quot;] == &quot;pending&quot; and replied[&quot;messages&quot;][-1][&quot;is_staff&quot;]
+128	    customer.post(f&quot;/support/tickets/{ticket[&#x27;id&#x27;]}/close&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-88">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>131<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+130	    customer.post(f&quot;/support/tickets/{ticket[&#x27;id&#x27;]}/reopen&quot;)
+131	    assert db.scalar(select(Notification).where(Notification.kind == &quot;ticket_reply&quot;))
+132	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-89">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>144<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+143	    row = db.scalar(select(Notification).where(Notification.recipient == &quot;x@test.example&quot;))
+144	    assert (row.status, row.attempts) == (&quot;pending&quot;, 1) and row.next_attempt_at
+145	    row.next_attempt_at = None
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-90">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>148<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+147	    monkeypatch.setattr(smtp, &quot;send&quot;, lambda *_: None)
+148	    assert notifications.deliver_pending(db) &gt;= 1
+149	    db.refresh(row)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-91">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>150<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+149	    db.refresh(row)
+150	    assert row.status == &quot;sent&quot;
+151	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-92">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>154<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+153	def test_health_ready_and_error_envelope(client):
+154	    assert client.get(&quot;/api/v1/health&quot;).json() == {&quot;status&quot;: &quot;ok&quot;}
+155	    ready = client.get(&quot;/api/v1/ready&quot;).json()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-93">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>156<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+155	    ready = client.get(&quot;/api/v1/ready&quot;).json()
+156	    assert ready == {&quot;status&quot;: &quot;ready&quot;, &quot;database&quot;: True, &quot;redis&quot;: False}
+157	    missing = client.get(&quot;/api/v1/nothing&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-94">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>158<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+157	    missing = client.get(&quot;/api/v1/nothing&quot;)
+158	    assert missing.status_code == 404 and missing.json()[&quot;error&quot;][&quot;request_id&quot;]
+159	    assert client.post(&quot;/api/v1/auth/login&quot;, content=b&quot;{bad&quot;, headers={&quot;Content-Type&quot;: &quot;application/json&quot;}).status_code == 422
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-95">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>159<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+158	    assert missing.status_code == 404 and missing.json()[&quot;error&quot;][&quot;request_id&quot;]
+159	    assert client.post(&quot;/api/v1/auth/login&quot;, content=b&quot;{bad&quot;, headers={&quot;Content-Type&quot;: &quot;application/json&quot;}).status_code == 422
+160	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-96">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>166<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+165	    rows = admin.get(&quot;/admin/inventory?low_stock=true&quot;)[&quot;items&quot;]
+166	    assert all(r[&quot;product_id&quot;] != product[&quot;id&quot;] for r in rows)
+167	    assert product[&quot;name&quot;] not in [r[&quot;name&quot;] for r in admin.get(&quot;/admin/dashboard&quot;)[&quot;low_stock&quot;]]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-97">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_consistency_files.py" target="_blank">./nexacommerce/backend/tests/test_consistency_files.py</a><br>
+    <b>Line number: </b>167<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+166	    assert all(r[&quot;product_id&quot;] != product[&quot;id&quot;] for r in rows)
+167	    assert product[&quot;name&quot;] not in [r[&quot;name&quot;] for r in admin.get(&quot;/admin/dashboard&quot;)[&quot;low_stock&quot;]]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-98">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>31<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+30	    product, order = paid_order(customer)
+31	    assert order[&quot;status&quot;] == &quot;paid&quot; and order[&quot;payments&quot;][0][&quot;status&quot;] == &quot;succeeded&quot;
+32	    assert (stock(product).on_hand, stock(product).reserved, stock(product).sold) == (8, 0, 2)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-99">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>32<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+31	    assert order[&quot;status&quot;] == &quot;paid&quot; and order[&quot;payments&quot;][0][&quot;status&quot;] == &quot;succeeded&quot;
+32	    assert (stock(product).on_hand, stock(product).reserved, stock(product).sold) == (8, 0, 2)
+33	    kinds = set(db.scalars(select(Notification.kind)))
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-100">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>34<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+33	    kinds = set(db.scalars(select(Notification.kind)))
+34	    assert {&quot;order_confirmation&quot;, &quot;payment_confirmation&quot;} &lt;= kinds
+35	    response = customer.call(&quot;GET&quot;, f&quot;/orders/{order[&#x27;id&#x27;]}/invoice&quot;, 200)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-101">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>36<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+35	    response = customer.call(&quot;GET&quot;, f&quot;/orders/{order[&#x27;id&#x27;]}/invoice&quot;, 200)
+36	    assert response.content.startswith(b&quot;%PDF&quot;)
+37	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-102">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>42<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+41	    first = customer.post(&quot;/payments/checkout&quot;, {&quot;order_id&quot;: order[&quot;id&quot;]})
+42	    assert customer.post(&quot;/payments/checkout&quot;, {&quot;order_id&quot;: order[&quot;id&quot;]})[&quot;id&quot;] == first[&quot;id&quot;]
+43	    assert customer.pay(order[&quot;id&quot;], &quot;failed&quot;)[&quot;status&quot;] == &quot;failed&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-103">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>43<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+42	    assert customer.post(&quot;/payments/checkout&quot;, {&quot;order_id&quot;: order[&quot;id&quot;]})[&quot;id&quot;] == first[&quot;id&quot;]
+43	    assert customer.pay(order[&quot;id&quot;], &quot;failed&quot;)[&quot;status&quot;] == &quot;failed&quot;
+44	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;pending_payment&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-104">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>44<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+43	    assert customer.pay(order[&quot;id&quot;], &quot;failed&quot;)[&quot;status&quot;] == &quot;failed&quot;
+44	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;pending_payment&quot;
+45	    assert customer.pay(order[&quot;id&quot;])[&quot;status&quot;] == &quot;succeeded&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-105">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>45<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+44	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;pending_payment&quot;
+45	    assert customer.pay(order[&quot;id&quot;])[&quot;status&quot;] == &quot;succeeded&quot;
+46	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-106">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>52<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+51	    payment = customer.post(&quot;/payments/checkout&quot;, {&quot;order_id&quot;: order[&quot;id&quot;]})
+52	    assert customer.post(f&quot;/payments/{payment[&#x27;id&#x27;]}/cancel&quot;)[&quot;status&quot;] == &quot;canceled&quot;
+53	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;canceled&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-107">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>53<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+52	    assert customer.post(f&quot;/payments/{payment[&#x27;id&#x27;]}/cancel&quot;)[&quot;status&quot;] == &quot;canceled&quot;
+53	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;canceled&quot;
+54	    assert stock(product).reserved == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-108">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>54<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+53	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;canceled&quot;
+54	    assert stock(product).reserved == 0
+55	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-109">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>62<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+61	    event = {&quot;id&quot;: &quot;evt_1&quot;, &quot;type&quot;: &quot;succeeded&quot;, &quot;session_ref&quot;: session, &quot;amount&quot;: payment[&quot;amount&quot;]}
+62	    assert payments.process_event(db, &quot;mock&quot;, event) == &quot;ignored&quot;  # already succeeded
+63	    assert payments.process_event(db, &quot;mock&quot;, event) == &quot;duplicate&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-110">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>63<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+62	    assert payments.process_event(db, &quot;mock&quot;, event) == &quot;ignored&quot;  # already succeeded
+63	    assert payments.process_event(db, &quot;mock&quot;, event) == &quot;duplicate&quot;
+64	    assert payments.process_event(db, &quot;mock&quot;, {&quot;id&quot;: &quot;evt_2&quot;, &quot;type&quot;: &quot;failed&quot;, &quot;session_ref&quot;: session}) == &quot;ignored&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-111">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>64<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+63	    assert payments.process_event(db, &quot;mock&quot;, event) == &quot;duplicate&quot;
+64	    assert payments.process_event(db, &quot;mock&quot;, {&quot;id&quot;: &quot;evt_2&quot;, &quot;type&quot;: &quot;failed&quot;, &quot;session_ref&quot;: session}) == &quot;ignored&quot;
+65	    db.commit()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-112">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>66<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+65	    db.commit()
+66	    assert stock(product).sold == 2
+67	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-113">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>76<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+75	    db.commit()
+76	    assert result == &quot;amount_mismatch&quot; and db.get(Order, order[&quot;id&quot;]).status == &quot;pending_payment&quot;
+77	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-114">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>85<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+84	    db.commit()
+85	    assert expire_orders(db) == 1
+86	    assert stock(product).reserved == 0
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-115">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>86<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+85	    assert expire_orders(db) == 1
+86	    assert stock(product).reserved == 0
+87	    result = customer.post(f&quot;/payments/mock/{payment[&#x27;id&#x27;]}/complete&quot;, {&quot;outcome&quot;: &quot;succeeded&quot;})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-116">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>88<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+87	    result = customer.post(f&quot;/payments/mock/{payment[&#x27;id&#x27;]}/complete&quot;, {&quot;outcome&quot;: &quot;succeeded&quot;})
+88	    assert result[&quot;status&quot;] == &quot;refunded&quot;
+89	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;refunded&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-117">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>89<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+88	    assert result[&quot;status&quot;] == &quot;refunded&quot;
+89	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;refunded&quot;
+90	    assert stock(product).on_hand == 10
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-118">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>90<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+89	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;refunded&quot;
+90	    assert stock(product).on_hand == 10
+91	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-119">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>111<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+110	
+111	    assert send(f&quot;t={stamp},v1=bad&quot;).status_code == 422
+112	    good = f&quot;t={stamp},v1={signature}&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-120">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>113<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+112	    good = f&quot;t={stamp},v1={signature}&quot;
+113	    assert send(good).json()[&quot;result&quot;] == &quot;processed&quot;
+114	    assert send(good).json()[&quot;result&quot;] == &quot;duplicate&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-121">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>114<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+113	    assert send(good).json()[&quot;result&quot;] == &quot;processed&quot;
+114	    assert send(good).json()[&quot;result&quot;] == &quot;duplicate&quot;
+115	    db.expire_all()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-122">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>116<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+115	    db.expire_all()
+116	    assert db.get(Order, order[&quot;id&quot;]).status == &quot;paid&quot;
+117	    assert db.scalar(select(func.count()).select_from(PaymentEvent)) == 1
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-123">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>117<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+116	    assert db.get(Order, order[&quot;id&quot;]).status == &quot;paid&quot;
+117	    assert db.scalar(select(func.count()).select_from(PaymentEvent)) == 1
+118	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-124">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>133<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+132	    shipped = admin.patch(f&quot;/admin/orders/{order[&#x27;id&#x27;]}/status&quot;, {&quot;status&quot;: &quot;shipped&quot;})
+133	    assert shipped[&quot;shipments&quot;][0][&quot;tracking_number&quot;].startswith(&quot;NX&quot;)
+134	    customer.post(f&quot;/orders/{order[&#x27;id&#x27;]}/cancel&quot;, {}, 409)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-125">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>140<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+139	    result = customer.post(f&quot;/orders/{order[&#x27;id&#x27;]}/cancel&quot;, {&quot;reason&quot;: &quot;Changed my mind&quot;})
+140	    assert result[&quot;status&quot;] == &quot;refunded&quot; and result[&quot;payments&quot;][0][&quot;refunded_amount&quot;] == order[&quot;total&quot;]
+141	    assert (stock(product).on_hand, stock(product).sold) == (10, 0)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-126">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>141<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+140	    assert result[&quot;status&quot;] == &quot;refunded&quot; and result[&quot;payments&quot;][0][&quot;refunded_amount&quot;] == order[&quot;total&quot;]
+141	    assert (stock(product).on_hand, stock(product).sold) == (10, 0)
+142	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-127">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>150<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+149	    admin.post(&quot;/admin/refunds&quot;, {**body, &quot;amount&quot;: &quot;10.00&quot;}, 201)
+150	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;partially_refunded&quot;
+151	    rest = admin.post(&quot;/admin/refunds&quot;, body, 201)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-128">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>152<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+151	    rest = admin.post(&quot;/admin/refunds&quot;, body, 201)
+152	    assert float(rest[&quot;amount&quot;]) == float(order[&quot;total&quot;]) - 10
+153	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;refunded&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-129">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>153<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+152	    assert float(rest[&quot;amount&quot;]) == float(order[&quot;total&quot;]) - 10
+153	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;refunded&quot;
+154	    admin.post(&quot;/admin/refunds&quot;, {**body, &quot;amount&quot;: &quot;0.01&quot;}, 422)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-130">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>174<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+173	    first = process(1)
+174	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;partially_refunded&quot;
+175	    second = process(2)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-131">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>176<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+175	    second = process(2)
+176	    assert round(first + second, 2) == line  # no penny drift, shipping not refunded
+177	    assert stock(product).on_hand == 10
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-132">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>177<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+176	    assert round(first + second, 2) == line  # no penny drift, shipping not refunded
+177	    assert stock(product).on_hand == 10
+178	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-133">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>185<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+184	    admin.post(f&quot;/admin/returns/{request[&#x27;id&#x27;]}/actions&quot;, {&quot;action&quot;: &quot;reject&quot;, &quot;notes&quot;: &quot;Used&quot;})
+185	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;status&quot;] == &quot;delivered&quot;
+186	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-134">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>196<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+195	    admin.patch(url, {&quot;status&quot;: &quot;shipped&quot;}, 409)
+196	    assert admin.patch(url, {&quot;status&quot;: &quot;delivered&quot;})[&quot;status&quot;] == &quot;delivered&quot;
+197	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-135">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_financial.py" target="_blank">./nexacommerce/backend/tests/test_financial.py</a><br>
+    <b>Line number: </b>202<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+201	    admin.post(&quot;/admin/refunds&quot;, {&quot;order_id&quot;: order[&quot;id&quot;], &quot;reason&quot;: &quot;Cannot fulfil&quot;}, 201)
+202	    assert (stock(product).on_hand, stock(product).sold) == (10, 0)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-136">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>19<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+18	                                             &quot;initial_stock&quot;: 4}, 201)
+19	    assert product[&quot;slug&quot;] == &quot;alpha-lamp&quot; and product[&quot;stock&quot;] == 4
+20	    admin.post(&quot;/admin/products&quot;, {&quot;sku&quot;: &quot;A-1&quot;, &quot;name&quot;: &quot;Again&quot;, &quot;price&quot;: &quot;1.00&quot;}, 409)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-137">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>22<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+21	    updated = admin.patch(f&quot;/admin/products/{product[&#x27;id&#x27;]}&quot;, {&quot;price&quot;: &quot;30.00&quot;, &quot;discount_price&quot;: &quot;25.00&quot;})
+22	    assert updated[&quot;price&quot;] == &quot;25.00&quot;
+23	    admin.patch(f&quot;/admin/products/{product[&#x27;id&#x27;]}&quot;, {&quot;discount_price&quot;: &quot;99.00&quot;}, 422)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-138">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>25<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+24	    admin.call(&quot;DELETE&quot;, f&quot;/admin/products/{product[&#x27;id&#x27;]}&quot;, 204)
+25	    assert client.get(f&quot;/api/v1/products/{product[&#x27;id&#x27;]}&quot;).status_code == 404
+26	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-139">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>36<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+35	
+36	    assert set(names(&quot;?q=kettle&quot;)) == {&quot;Blue Kettle&quot;, &quot;Red Kettle&quot;}
+37	    assert names(&quot;?q=kettle&amp;brand=Nexa&quot;) == [&quot;Red Kettle&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-140">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>37<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+36	    assert set(names(&quot;?q=kettle&quot;)) == {&quot;Blue Kettle&quot;, &quot;Red Kettle&quot;}
+37	    assert names(&quot;?q=kettle&amp;brand=Nexa&quot;) == [&quot;Red Kettle&quot;]
+38	    assert names(&quot;?sort=price_asc&quot;) == [&quot;Blue Kettle&quot;, &quot;Red Kettle&quot;, &quot;Desk&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-141">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>38<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+37	    assert names(&quot;?q=kettle&amp;brand=Nexa&quot;) == [&quot;Red Kettle&quot;]
+38	    assert names(&quot;?sort=price_asc&quot;) == [&quot;Blue Kettle&quot;, &quot;Red Kettle&quot;, &quot;Desk&quot;]
+39	    assert names(&quot;?min_price=15&amp;max_price=25&quot;) == [&quot;Red Kettle&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-142">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>39<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+38	    assert names(&quot;?sort=price_asc&quot;) == [&quot;Blue Kettle&quot;, &quot;Red Kettle&quot;, &quot;Desk&quot;]
+39	    assert names(&quot;?min_price=15&amp;max_price=25&quot;) == [&quot;Red Kettle&quot;]
+40	    assert names(&quot;?in_stock=false&quot;) == [&quot;Desk&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-143">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>40<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+39	    assert names(&quot;?min_price=15&amp;max_price=25&quot;) == [&quot;Red Kettle&quot;]
+40	    assert names(&quot;?in_stock=false&quot;) == [&quot;Desk&quot;]
+41	    assert names(&quot;?discounted=true&quot;) == [&quot;Red Kettle&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-144">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>41<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+40	    assert names(&quot;?in_stock=false&quot;) == [&quot;Desk&quot;]
+41	    assert names(&quot;?discounted=true&quot;) == [&quot;Red Kettle&quot;]
+42	    assert names(&quot;?category=books&amp;sort=price_desc&quot;)[0] == &quot;Desk&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-145">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>42<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+41	    assert names(&quot;?discounted=true&quot;) == [&quot;Red Kettle&quot;]
+42	    assert names(&quot;?category=books&amp;sort=price_desc&quot;)[0] == &quot;Desk&quot;
+43	    page = client.get(&quot;/api/v1/products/search?page_size=2&amp;page=2&quot;).json()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-146">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>44<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+43	    page = client.get(&quot;/api/v1/products/search?page_size=2&amp;page=2&quot;).json()
+44	    assert (page[&quot;total&quot;], page[&quot;pages&quot;], len(page[&quot;items&quot;])) == (3, 2, 1)
+45	    assert names(&quot;?q=S-1&quot;) == [] and [p[&quot;sku&quot;] for p in admin.get(&quot;/products?q=S-1&quot;)[&quot;items&quot;]] == [&quot;S-1&quot;]
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-147">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>45<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+44	    assert (page[&quot;total&quot;], page[&quot;pages&quot;], len(page[&quot;items&quot;])) == (3, 2, 1)
+45	    assert names(&quot;?q=S-1&quot;) == [] and [p[&quot;sku&quot;] for p in admin.get(&quot;/products?q=S-1&quot;)[&quot;items&quot;]] == [&quot;S-1&quot;]
+46	    assert names(&quot;?q=%25&quot;) == []  # wildcard characters are literal
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-148">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>46<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+45	    assert names(&quot;?q=S-1&quot;) == [] and [p[&quot;sku&quot;] for p in admin.get(&quot;/products?q=S-1&quot;)[&quot;items&quot;]] == [&quot;S-1&quot;]
+46	    assert names(&quot;?q=%25&quot;) == []  # wildcard characters are literal
+47	    assert client.get(&quot;/api/v1/products?page_size=1000&quot;).status_code == 422
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-149">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>47<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+46	    assert names(&quot;?q=%25&quot;) == []  # wildcard characters are literal
+47	    assert client.get(&quot;/api/v1/products?page_size=1000&quot;).status_code == 422
+48	    assert client.get(&quot;/api/v1/products?sort=evil&quot;).status_code == 422
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-150">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>48<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+47	    assert client.get(&quot;/api/v1/products?page_size=1000&quot;).status_code == 422
+48	    assert client.get(&quot;/api/v1/products?sort=evil&quot;).status_code == 422
+49	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-151">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>55<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+54	    token = added.headers[&quot;X-Cart-Token&quot;]
+55	    assert client.get(&quot;/api/v1/cart&quot;).json()[&quot;items&quot;] == []  # no token, no cart
+56	    client.post(&quot;/api/v1/auth/login&quot;, json={&quot;email&quot;: customer.email, &quot;password&quot;: &quot;TestPass123!&quot;},
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-152">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'TestPass123!'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>56<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+55	    assert client.get(&quot;/api/v1/cart&quot;).json()[&quot;items&quot;] == []  # no token, no cart
+56	    client.post(&quot;/api/v1/auth/login&quot;, json={&quot;email&quot;: customer.email, &quot;password&quot;: &quot;TestPass123!&quot;},
+57	                headers={&quot;X-Cart-Token&quot;: token})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-153">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>58<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+57	                headers={&quot;X-Cart-Token&quot;: token})
+58	    assert customer.get(&quot;/cart&quot;)[&quot;items&quot;][0][&quot;quantity&quot;] == 2
+59	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-154">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>66<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+65	    customer.post(&quot;/cart/items&quot;, {&quot;product_id&quot;: product, &quot;quantity&quot;: 2}, 409)
+66	    assert customer.patch(f&quot;/cart/items/{item}&quot;, {&quot;quantity&quot;: 3})[&quot;items&quot;][0][&quot;quantity&quot;] == 3
+67	    customer.patch(f&quot;/cart/items/{item}&quot;, {&quot;quantity&quot;: 4}, 409)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-155">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>69<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+68	    customer.patch(f&quot;/cart/items/{item}&quot;, {&quot;quantity&quot;: 0}, 422)
+69	    assert customer.call(&quot;DELETE&quot;, f&quot;/cart/items/{item}&quot;, 200).json()[&quot;total&quot;] == &quot;0.00&quot;
+70	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-156">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>78<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+77	    # 66.66 - 6.67 = 59.99; tax 20% = 12.00; shipping 5.00
+78	    assert (cart[&quot;subtotal&quot;], cart[&quot;discount&quot;], cart[&quot;tax&quot;], cart[&quot;shipping&quot;], cart[&quot;total&quot;]) == (
+79	        &quot;66.66&quot;, &quot;6.67&quot;, &quot;12.00&quot;, &quot;5.00&quot;, &quot;76.99&quot;)
+80	    free = customer.post(&quot;/cart/items&quot;, {&quot;product_id&quot;: product, &quot;quantity&quot;: 2}, 201)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-157">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>81<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+80	    free = customer.post(&quot;/cart/items&quot;, {&quot;product_id&quot;: product, &quot;quantity&quot;: 2}, 201)
+81	    assert free[&quot;shipping&quot;] == &quot;0.00&quot;
+82	    assert customer.call(&quot;DELETE&quot;, &quot;/cart/coupon&quot;, 200).json()[&quot;discount&quot;] == &quot;0.00&quot;
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-158">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>82<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+81	    assert free[&quot;shipping&quot;] == &quot;0.00&quot;
+82	    assert customer.call(&quot;DELETE&quot;, &quot;/cart/coupon&quot;, 200).json()[&quot;discount&quot;] == &quot;0.00&quot;
+83	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-159">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>97<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+96	    customer.post(&quot;/cart/coupon&quot;, {&quot;code&quot;: &quot;NOPE&quot;}, 404)
+97	    assert customer.post(&quot;/cart/coupon&quot;, {&quot;code&quot;: &quot;CAP&quot;})[&quot;discount&quot;] == &quot;5.00&quot;
+98	    customer.call(&quot;DELETE&quot;, f&quot;/cart/items/{customer.get(&#x27;/cart&#x27;)[&#x27;items&#x27;][0][&#x27;id&#x27;]}&quot;, 200)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-160">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>107<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+106	    order = customer.order(product, 2)
+107	    assert order[&quot;status&quot;] == &quot;pending_payment&quot; and order[&quot;total&quot;] == &quot;101.00&quot;
+108	    assert (stock(product).on_hand, stock(product).reserved) == (5, 2)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-161">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>108<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+107	    assert order[&quot;status&quot;] == &quot;pending_payment&quot; and order[&quot;total&quot;] == &quot;101.00&quot;
+108	    assert (stock(product).on_hand, stock(product).reserved) == (5, 2)
+109	    assert customer.get(&quot;/cart&quot;)[&quot;items&quot;] == []
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-162">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>109<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+108	    assert (stock(product).on_hand, stock(product).reserved) == (5, 2)
+109	    assert customer.get(&quot;/cart&quot;)[&quot;items&quot;] == []
+110	    admin.patch(f&quot;/admin/products/{product}&quot;, {&quot;price&quot;: &quot;99.00&quot;})
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-163">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>111<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+110	    admin.patch(f&quot;/admin/products/{product}&quot;, {&quot;price&quot;: &quot;99.00&quot;})
+111	    assert customer.get(f&quot;/orders/{order[&#x27;id&#x27;]}&quot;)[&quot;items&quot;][0][&quot;unit_price&quot;] == &quot;40.00&quot;
+112	
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-164">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>125<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+124	    first = customer.post(&quot;/orders&quot;, body, 201)
+125	    assert customer.post(&quot;/orders&quot;, body, 201)[&quot;id&quot;] == first[&quot;id&quot;]
+126	    assert stock(product).reserved == 1
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-165">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/backend/tests/test_shop.py" target="_blank">./nexacommerce/backend/tests/test_shop.py</a><br>
+    <b>Line number: </b>126<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+125	    assert customer.post(&quot;/orders&quot;, body, 201)[&quot;id&quot;] == first[&quot;id&quot;]
+126	    assert stock(product).reserved == 1
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-166">
+<div class="issue-block issue-sev-low">
+    <b>hardcoded_password_string: </b> Possible hardcoded password: 'DemoPass123!'<br>
+    <b>Test ID:</b> B105<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/259.html" target="_blank">CWE-259</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>11<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html</a><br>
+
+<div class="code">
+<pre>
+10	BASE = &quot;http://localhost:8080&quot;
+11	PASSWORD = &quot;DemoPass123!&quot;
+12	problems: list[str] = []
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-167">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>35<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+34	with sync_playwright() as p:
+35	    browser = p.chromium.launch(executable_path=&quot;/tmp/chromium&quot;, args=[&quot;--no-sandbox&quot;, &quot;--no-zygote&quot;])
+36	    shopper = browser.new_context(viewport={&quot;width&quot;: 1280, &quot;height&quot;: 900}).new_page()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-168">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>43<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+42	    shopper.wait_for_load_state(&quot;networkidle&quot;)
+43	    assert shopper.locator(&quot;main img&quot;).first.evaluate(&quot;i =&gt; i.naturalWidth&quot;) &gt; 0
+44	    shopper.screenshot(path=&quot;/tmp/e2e/home.png&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-169">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>44<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+43	    assert shopper.locator(&quot;main img&quot;).first.evaluate(&quot;i =&gt; i.naturalWidth&quot;) &gt; 0
+44	    shopper.screenshot(path=&quot;/tmp/e2e/home.png&quot;)
+45	    step(&quot;home page with seeded products and images&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-170">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>67<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+66	    for _ in range(30):
+67	        mail = quopri.decodestring(open(&quot;/tmp/mail.log&quot;, &quot;rb&quot;).read()).decode(errors=&quot;ignore&quot;)
+68	        block = mail.split(f&quot;To: {email}&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-171">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>74<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+73	        time.sleep(1)
+74	    assert link, &quot;no verification email arrived over SMTP&quot;
+75	    shopper.goto(BASE + link)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-172">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>93<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+92	        expect(shopper.locator(f&quot;input[name={kind}]&quot;)).to_be_checked()
+93	    shopper.screenshot(path=&quot;/tmp/e2e/checkout.png&quot;, full_page=True)
+94	    shopper.get_by_role(&quot;button&quot;, name=&quot;Place order and pay&quot;).click()
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-173">
+<div class="issue-block issue-sev-low">
+    <b>assert_used: </b> Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.<br>
+    <b>Test ID:</b> B101<br>
+    <b>Severity: </b>LOW<br>
+    <b>Confidence: </b>HIGH<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/703.html" target="_blank">CWE-703</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>108<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html</a><br>
+
+<div class="code">
+<pre>
+107	        shopper.get_by_role(&quot;button&quot;, name=&quot;Download invoice&quot;).click()
+108	    assert open(download.value.path(), &quot;rb&quot;).read(4) == b&quot;%PDF&quot;
+109	    step(f&quot;checkout with coupon, failed then successful payment, invoice PDF ({reference})&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-174">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>120<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+119	    expect(staff.get_by_text(&quot;Total sales&quot;)).to_be_visible()
+120	    staff.screenshot(path=&quot;/tmp/e2e/admin.png&quot;)
+121	    for slug in (&quot;products&quot;, &quot;categories&quot;, &quot;inventory&quot;, &quot;customers&quot;, &quot;orders&quot;, &quot;payments&quot;, &quot;refunds&quot;, &quot;returns&quot;,
+</pre>
+</div>
+
+
+</div>
+</div>
+
+<div id="issue-175">
+<div class="issue-block issue-sev-medium">
+    <b>hardcoded_tmp_directory: </b> Probable insecure usage of temp file/directory.<br>
+    <b>Test ID:</b> B108<br>
+    <b>Severity: </b>MEDIUM<br>
+    <b>Confidence: </b>MEDIUM<br>
+    <b>CWE: </b><a href="https://cwe.mitre.org/data/definitions/377.html" target="_blank">CWE-377</a><br>
+    <b>File: </b><a href="./nexacommerce/scripts/e2e_browser.py" target="_blank">./nexacommerce/scripts/e2e_browser.py</a><br>
+    <b>Line number: </b>210<br>
+    <b>More info: </b><a href="https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html" target="_blank">https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html</a><br>
+
+<div class="code">
+<pre>
+209	    phone.wait_for_load_state(&quot;networkidle&quot;)
+210	    phone.screenshot(path=&quot;/tmp/e2e/mobile.png&quot;)
+211	    step(&quot;mobile layout&quot;)
+</pre>
+</div>
+
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
